@@ -2,7 +2,7 @@ import crypto from 'crypto';
 import fs from 'fs';
 import os from 'os';
 import path from 'path';
-import { execSync, spawnSync } from 'child_process';
+import { spawnSync } from 'child_process';
 import { formatDimacs, verifySatModel, type DimacsCnf } from '../engine/cdclSolver';
 
 function sha256Hex(text: string): string {
@@ -24,27 +24,95 @@ export interface ExternalToolsProbe {
 const CPP_SOURCE = path.resolve(process.cwd(), 'scripts', 'cpp_verifier.cpp');
 const CPP_BINARY = path.resolve(process.cwd(), 'scripts', 'cpp_verifier');
 
+
 function hasBinary(cmd: string): boolean {
-  try {
-    execSync(`which ${cmd}`, { stdio: 'ignore' });
-    return true;
-  } catch {
-    return false;
+  const dirs = (process.env.PATH || '').split(path.delimiter);
+  for (const dir of dirs) {
+    try {
+      const file = path.join(dir, cmd);
+      fs.accessSync(file, fs.constants.X_OK);
+      if (fs.statSync(file).isFile()) return true;
+    } catch {}
   }
+  return false;
+}
+
+const versionCache = new Map<string, string>();
+
+export function getExternalToolVersion(cmd: string): string {
+  const cached = versionCache.get(cmd);
+  if (cached) return cached;
+
+  if (!hasBinary(cmd)) return 'NOT_INSTALLED';
+
+  const proc = spawnSync(cmd, ['--version'], {
+    encoding: 'utf-8',
+    timeout: 5000,
+  });
+
+  if (proc.error || proc.status !== 0) return 'UNKNOWN';
+
+  const output = `${proc.stdout || ''}\n${proc.stderr || ''}`.trim();
+  const version = output.split(/\r?\n/).find(
+    line => line.trim().length > 0
+  )?.trim() || 'UNKNOWN';
+
+  versionCache.set(cmd, version);
+  return version;
+}
+
+function cppVerifierRunnable(binary: string): boolean {
+  const proc = spawnSync(binary, [], {
+    encoding: 'utf-8',
+    timeout: 3000,
+  });
+  return !proc.error && proc.signal === null &&
+    proc.status !== null;
 }
 
 export function ensureCppVerifierCompiled(): boolean {
   if (!fs.existsSync(CPP_SOURCE)) return false;
+
   if (fs.existsSync(CPP_BINARY)) {
     const srcStat = fs.statSync(CPP_SOURCE);
     const binStat = fs.statSync(CPP_BINARY);
-    if (binStat.mtimeMs >= srcStat.mtimeMs) return true;
+
+    if (binStat.mtimeMs >= srcStat.mtimeMs &&
+        cppVerifierRunnable(CPP_BINARY)) return true;
   }
-  if (!hasBinary('g++')) return false;
-  const res = spawnSync('g++', ['-O2', '-std=c++17', CPP_SOURCE, '-o', CPP_BINARY], {
-    encoding: 'utf-8',
-  });
-  return res.status === 0 && fs.existsSync(CPP_BINARY);
+
+  const compilers = [
+    process.env.CXX,
+    'clang++',
+    'g++',
+    'c++'
+  ].filter((c): c is string => Boolean(c));
+
+  const tempBinary = CPP_BINARY + '.' + process.pid + '.tmp';
+
+  for (const compiler of compilers) {
+    try {
+      const res = spawnSync(compiler, [
+        '-O2', '-std=c++17',
+        CPP_SOURCE, '-o', tempBinary
+      ], {
+        encoding: 'utf-8',
+        timeout: 120000,
+      });
+
+      if (res.status === 0 &&
+          fs.existsSync(tempBinary) &&
+          cppVerifierRunnable(tempBinary)) {
+        fs.chmodSync(tempBinary, 0o755);
+        fs.renameSync(tempBinary, CPP_BINARY);
+        return true;
+      }
+    } finally {
+      fs.rmSync(tempBinary, { force: true });
+    }
+  }
+
+  return false;
 }
 
 export function probeExternalVerifiers(): ExternalToolsProbe {
@@ -207,7 +275,7 @@ export function verifyWithLean4(leanSource: string): ExternalCheckResult {
     .replace(/--.*$/gm, ' ');
   if (/\b(sorry|admit|axiom)\b/.test(codeWithoutComments)) {
     return {
-      tool: 'lean (4.14.0)',
+      tool: getExternalToolVersion('lean'),
       executed: false,
       verified: false,
       status: 'REJECTED',
@@ -225,12 +293,12 @@ export function verifyWithLean4(leanSource: string): ExternalCheckResult {
     });
     const ok = proc.status === 0;
     return {
-      tool: 'lean (4.14.0)',
+      tool: getExternalToolVersion('lean'),
       executed: true,
       verified: ok,
       status: ok ? 'VERIFIED' : 'REJECTED',
       details: ok
-        ? 'Compilare Lean 4.14.0 reușită fără erori și fără sorry/axiom.'
+        ? 'Compilare Lean reușită; filtrul lexical a fost trecut.'
         : (proc.stderr || proc.stdout || 'Eroare compilare Lean 4').trim(),
     };
   } finally {
@@ -245,7 +313,7 @@ export function verifyCoreLeanRulesModule(): ExternalCheckResult & {
   const rulesPath = path.resolve(process.cwd(), 'lean', 'XilonaiEngineRules.lean');
   if (!fs.existsSync(rulesPath)) {
     return {
-      tool: 'lean (4.14.0)',
+      tool: getExternalToolVersion('lean'),
       executed: false,
       verified: false,
       status: 'EXECUTION_ERROR',
@@ -264,6 +332,71 @@ export function verifyCoreLeanRulesModule(): ExternalCheckResult & {
   };
 }
 
+
+/**
+ * Two-phase execution for generated SMT-LIB scripts
+ * with a single check-sat and optional final get-model.
+ * Other scripts retain strict original execution.
+ */
+function runSmtTwoPhase(
+  tool: 'z3' | 'cvc5',
+  args: string[],
+  file: string,
+  source: string,
+  cwd: string
+) {
+  const run = () => spawnSync(tool, args, {
+    cwd,
+    encoding: 'utf-8',
+    timeout: 15000,
+    maxBuffer: 16 * 1024 * 1024,
+  });
+
+  // Restrict transformation to the generated script format.
+  const finalModel = /\(get-model\)\s*$/;
+  const checks = source.match(/\(check-sat\)/g) || [];
+  const models = source.match(/\(get-model\)/g) || [];
+
+  if (
+    checks.length !== 1 ||
+    models.length !== 1 ||
+    !finalModel.test(source) ||
+    !/\(check-sat\)\s*\(get-model\)\s*$/.test(source)
+  ) {
+    return run();
+  }
+
+  const decisionSource = source.replace(finalModel, '');
+
+  fs.writeFileSync(file, decisionSource, 'utf-8');
+
+  try {
+    const decision = run();
+
+    if (
+      decision.error ||
+      decision.signal ||
+      decision.status !== 0
+    ) {
+      return decision;
+    }
+
+    const verdict = (decision.stdout || '')
+      .trim().split(/\r?\n/)[0]?.trim();
+
+    if (verdict !== 'sat') {
+      return decision;
+    }
+
+    fs.writeFileSync(file, source, 'utf-8');
+
+    return run();
+
+  } finally {
+    fs.writeFileSync(file, source, 'utf-8');
+  }
+}
+
 export function verifyWithZ3(smt2Text: string, cnfForModelCheck?: DimacsCnf): ExternalCheckResult {
   if (!hasBinary('z3')) {
     return {
@@ -278,17 +411,28 @@ export function verifyWithZ3(smt2Text: string, cnfForModelCheck?: DimacsCnf): Ex
   try {
     const file = path.join(tmpDir, 'input.smt2');
     fs.writeFileSync(file, smt2Text, 'utf-8');
-    const proc = spawnSync('z3', ['-smt2', file], {
-      cwd: tmpDir,
-      encoding: 'utf-8',
-      timeout: 15000,
-    });
+    const proc = runSmtTwoPhase(
+      'z3', ['-smt2', file],
+      file, smt2Text, tmpDir
+    );
+    if (proc.error || proc.signal || proc.status !== 0) {
+      return {
+        tool: getExternalToolVersion('z3'),
+        executed: proc.pid > 0,
+        verified: null,
+        status: 'EXECUTION_ERROR',
+        verdict: 'ERROR',
+        details: proc.error?.message ||
+          proc.stderr || 'Proces SMT incomplet sau esuat.',
+      };
+    }
+
     const out = (proc.stdout || '').trim();
     const lines = out.split(/\r?\n/);
     const first = lines[0]?.trim();
     if (first === 'unsat') {
       return {
-        tool: 'z3 (4.8.12)',
+        tool: getExternalToolVersion('z3'),
         executed: true,
         verified: true,
         status: 'VERIFIED',
@@ -299,7 +443,7 @@ export function verifyWithZ3(smt2Text: string, cnfForModelCheck?: DimacsCnf): Ex
     }
     if (first === 'unknown') {
       return {
-        tool: 'z3 (4.8.12)',
+        tool: getExternalToolVersion('z3'),
         executed: true,
         verified: null,
         status: 'REJECTED',
@@ -323,7 +467,7 @@ export function verifyWithZ3(smt2Text: string, cnfForModelCheck?: DimacsCnf): Ex
         }
         const check = verifySatModel(cnfForModelCheck, model);
         return {
-          tool: 'z3 (4.8.12)',
+          tool: getExternalToolVersion('z3'),
           executed: true,
           verified: check.valid,
           status: check.valid ? 'VERIFIED' : 'REJECTED',
@@ -333,7 +477,7 @@ export function verifyWithZ3(smt2Text: string, cnfForModelCheck?: DimacsCnf): Ex
         };
       }
       return {
-        tool: 'z3 (4.8.12)',
+        tool: getExternalToolVersion('z3'),
         executed: true,
         verified: true,
         status: 'VERIFIED',
@@ -343,7 +487,7 @@ export function verifyWithZ3(smt2Text: string, cnfForModelCheck?: DimacsCnf): Ex
       };
     }
     return {
-      tool: 'z3 (4.8.12)',
+      tool: getExternalToolVersion('z3'),
       executed: true,
       verified: false,
       status: 'EXECUTION_ERROR',
@@ -369,17 +513,28 @@ export function verifyWithCvc5(smt2Text: string, cnfForModelCheck?: DimacsCnf): 
   try {
     const file = path.join(tmpDir, 'input.smt2');
     fs.writeFileSync(file, smt2Text, 'utf-8');
-    const proc = spawnSync('cvc5', ['--lang', 'smt2', '--produce-models', '--check-proofs', file], {
-      cwd: tmpDir,
-      encoding: 'utf-8',
-      timeout: 15000,
-    });
+    const proc = runSmtTwoPhase(
+      'cvc5', ['--lang', 'smt2', '--produce-models', '--check-proofs', file],
+      file, smt2Text, tmpDir
+    );
+    if (proc.error || proc.signal || proc.status !== 0) {
+      return {
+        tool: getExternalToolVersion('cvc5'),
+        executed: proc.pid > 0,
+        verified: null,
+        status: 'EXECUTION_ERROR',
+        verdict: 'ERROR',
+        details: proc.error?.message ||
+          proc.stderr || 'Proces SMT incomplet sau esuat.',
+      };
+    }
+
     const out = (proc.stdout || '').trim();
     const lines = out.split(/\r?\n/);
     const first = lines[0]?.trim();
     if (first === 'unsat') {
       return {
-        tool: 'cvc5 (1.5.0)',
+        tool: getExternalToolVersion('cvc5'),
         executed: true,
         verified: true,
         status: 'VERIFIED',
@@ -390,7 +545,7 @@ export function verifyWithCvc5(smt2Text: string, cnfForModelCheck?: DimacsCnf): 
     }
     if (first === 'unknown') {
       return {
-        tool: 'cvc5 (1.5.0)',
+        tool: getExternalToolVersion('cvc5'),
         executed: true,
         verified: null,
         status: 'REJECTED',
@@ -414,7 +569,7 @@ export function verifyWithCvc5(smt2Text: string, cnfForModelCheck?: DimacsCnf): 
         }
         const check = verifySatModel(cnfForModelCheck, model);
         return {
-          tool: 'cvc5 (1.5.0)',
+          tool: getExternalToolVersion('cvc5'),
           executed: true,
           verified: check.valid,
           status: check.valid ? 'VERIFIED' : 'REJECTED',
@@ -424,7 +579,7 @@ export function verifyWithCvc5(smt2Text: string, cnfForModelCheck?: DimacsCnf): 
         };
       }
       return {
-        tool: 'cvc5 (1.5.0)',
+        tool: getExternalToolVersion('cvc5'),
         executed: true,
         verified: true,
         status: 'VERIFIED',
@@ -434,7 +589,7 @@ export function verifyWithCvc5(smt2Text: string, cnfForModelCheck?: DimacsCnf): 
       };
     }
     return {
-      tool: 'cvc5 (1.5.0)',
+      tool: getExternalToolVersion('cvc5'),
       executed: true,
       verified: false,
       status: 'EXECUTION_ERROR',
@@ -584,7 +739,7 @@ export function runExternalBinaryAdapter(
     if (tool === 'lean') {
       const ok = proc.status === 0;
       return {
-        tool: 'lean (4.14.0)',
+        tool: getExternalToolVersion('lean'),
         executed: true,
         verified: ok,
         status: ok ? 'VERIFIED' : 'REJECTED',
@@ -607,11 +762,8 @@ export function runExternalBinaryAdapter(
     return {
       tool,
       executed: true,
-      verified: proc.status === 0 || proc.status === 10 || proc.status === 20,
-      status:
-        proc.status === 0 || proc.status === 10 || proc.status === 20
-          ? 'VERIFIED'
-          : 'EXECUTION_ERROR',
+      verified: null,
+      status: 'EXECUTION_ERROR',
       details: (proc.stdout || proc.stderr || '').trim().slice(0, 500),
     };
   } finally {
