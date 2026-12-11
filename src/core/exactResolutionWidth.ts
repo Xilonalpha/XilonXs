@@ -1,9 +1,12 @@
+import type { ResolutionTraceStep } from './resolutionTraceVerifier';
+
 export interface ResolutionWidthResult {
   status: 'REFUTED' | 'NO_REFUTATION_AT_WIDTH' | 'UNKNOWN';
   width: number;
   clausesGenerated: number;
   pairsExamined: number;
   proof: number[][] | null;
+  trace: ResolutionTraceStep[] | null;
   saturationCertificate: number[][] | null;
 }
 
@@ -20,6 +23,7 @@ export function exactResolutionWidth(
   }
 
   const clauses: number[][] = [];
+  const trace: ResolutionTraceStep[] = [];
   const seen = new Set<string>();
   let pairs = 0;
 
@@ -31,12 +35,15 @@ export function exactResolutionWidth(
     clausesGenerated: clauses.length,
     pairsExamined: pairs,
     proof: status === 'REFUTED' ? clauses : null,
+    trace: status === 'REFUTED' ? trace : null,
     saturationCertificate:
       status === 'NO_REFUTATION_AT_WIDTH'
         ? clauses : null
   });
 
-  function add(raw: number[]): boolean {
+  function add(raw: number[], origin?: {
+    left: number; right: number; pivot: number
+  }): boolean {
     if (raw.some(x => !Number.isSafeInteger(x) || x === 0)) {
       throw new Error('Invalid literal');
     }
@@ -54,6 +61,9 @@ export function exactResolutionWidth(
 
     seen.add(key);
     clauses.push(c);
+    trace.push(origin
+      ? { clause: c, axiom: false, ...origin }
+      : { clause: c, axiom: true });
     return true;
   }
 
@@ -65,8 +75,24 @@ export function exactResolutionWidth(
     }
   }
 
+  const literalIndex = new Map<number, number[]>();
+
   for (let i = 0; i < clauses.length; i++) {
-    for (let j = 0; j < i; j++) {
+    const candidates = new Set<number>();
+
+    for (const lit of clauses[i]) {
+      for (const j of literalIndex.get(-lit) ?? []) {
+        candidates.add(j);
+      }
+    }
+
+    for (const lit of clauses[i]) {
+      const bucket = literalIndex.get(lit) ?? [];
+      bucket.push(i);
+      literalIndex.set(lit, bucket);
+    }
+
+    for (const j of [...candidates].sort((a,b) => a-b)) {
       if (++pairs > maxPairs) {
         return result('UNKNOWN');
       }
@@ -81,7 +107,7 @@ export function exactResolutionWidth(
         add([
           ...a.filter(x => x !== pivot),
           ...b.filter(x => x !== -pivot)
-        ]);
+        ], { left: i, right: j, pivot });
 
         if (seen.has('')) return result('REFUTED');
 

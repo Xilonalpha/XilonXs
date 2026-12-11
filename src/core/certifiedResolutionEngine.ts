@@ -1,5 +1,5 @@
 import { exactResolutionWidth } from './exactResolutionWidth';
-import { verifyResolutionRefutation } from './resolutionWidthVerifier';
+import { verifyResolutionTrace } from './resolutionTraceVerifier';
 import { verifyWidthLowerBound } from './resolutionLowerBound';
 
 export function certifiedResolutionSearch(
@@ -35,8 +35,8 @@ export function certifiedResolutionSearch(
     }
 
     if (r.status === 'REFUTED') {
-      const valid = verifyResolutionRefutation(
-        input, r.proof ?? [], width
+      const valid = verifyResolutionTrace(
+        input, r.trace ?? [], width
       );
 
       const exact = valid && lowerBound === width;
