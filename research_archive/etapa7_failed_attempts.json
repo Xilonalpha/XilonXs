@@ -1,0 +1,30 @@
+{
+  "campaignId": "ETAPA7-2026-12-10T17-12-10-908Z",
+  "timestamp": "2026-12-10T17:13:02.886Z",
+  "failedAndNegativeAttempts": [
+    {
+      "id": "ET7-BARRIER-SIERP-01",
+      "direction": "Sierpiński 5/n (clasa n ≡ 1 mod M)",
+      "hypothesisTested": "Există o formulă universală funcțională / polinomială (x(k), y(k), z(k)) care rezolvă 5/(Mk+1) = 1/x + 1/y + 1/z pentru toți k ≥ 0.",
+      "whyFailedOrRejected": "Demonstrat matematic imposibil în Lean 4 (`XilonaiEtapa7.sierpinski_mod1_no_r1_r2_covering`): la k = 0 rezultă n = 1, unde 5/1 = 1/x + 1/y + 1/z nu are soluții în numere naturale pozitive (`sierpinski_n_eq1_impossible`, deoarece 1/x + 1/y + 1/z ≤ 3 < 5).",
+      "evidenceSummary": "Teoremă formală completă fără sorry în `lean/XilonaiEtapa7Theorems.lean`.",
+      "preservedArtifactRef": "lean/XilonaiEtapa7Theorems.lean#sierpinski_mod1_no_r1_r2_covering"
+    },
+    {
+      "id": "ET7-BARRIER-SIERP-02",
+      "direction": "Sierpiński 5/n (nucleul exact 42 clase Core13 × Core17)",
+      "hypothesisTested": "Acoperirea restului de 42 clase coprime din Core13 × Core17 (mod 278460) prin reguli R2 suplimentare cu w ≤ 40 sau prin perechi liniare cu anularea gradelor ≥ 1.",
+      "whyFailedOrRejected": "Căutarea exhaustivă R2 (w ≤ 40) pe nucleul Core13 × Core17 returnează 0 reguli suplimentare; în plus, `sierpinski_linear_pair_remainder_nonpos` demonstrează că orice pereche de polinoame liniare care anulează termenii de grad ≥ 1 forțează 5·b₁·b₂ ≤ 0.",
+      "evidenceSummary": "Nucleul exact {1,2,3,7,9,10} mod 13 × {1,2,5,6,7,9,15} mod 17 necesită fie prime suplimentare (ridicare mod 278460·p), fie metode nepolinomiale pentru reziduul n ≡ 1.",
+      "preservedArtifactRef": "src/core/discoverySearchesEtapa7.ts#runSierpinskiMod278460Analysis"
+    },
+    {
+      "id": "ET7-BOUNDARY-SPDR-01",
+      "direction": "Addition Chains (Scholz–Brauer / Non-Star / Non-Hansen)",
+      "hypothesisTested": "Revendicarea originalității mondiale a ridicării Scholz–Brauer pentru n = 12509 și familia 12509 · 2^k.",
+      "whyFailedOrRejected": "Respins în urma auditului literaturii primare: Donald Knuth (1969) a identificat n = 12509 drept cel mai mic non-star; Walter Hansen (1959) a demonstrat deja inegalitatea Scholz–Brauer pentru lanțurile Hansen (care includ 12509 · 2^k); cel mai mic număr non-Hansen este n = 5,784,689 (Neill Clift, 2005/2011).",
+      "evidenceSummary": "Contribuția SPDR ∀ k ≥ 0 este clasificată onest ca EXTENSIE_REZULTAT_CUNOSCUT (compilator constructiv formalizat strict in-bounds în Lean 4), nu BINGO MONDIAL.",
+      "preservedArtifactRef": "src/core/discoverySearchesEtapa7.ts#runSpdrUniversalEtapa7Study"
+    }
+  ]
+}

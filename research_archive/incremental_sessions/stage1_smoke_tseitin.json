@@ -1,0 +1,185 @@
+{
+  "sessionId": "stage1_smoke_tseitin",
+  "problemHash": "1fc6d8e5b5c71f6a66cf85428a5f51e231d9d60c382c6322962710144084b140",
+  "numVars": 12,
+  "numBaseClauses": 32,
+  "status": "UNSAT",
+  "model": null,
+  "totalConflicts": 54,
+  "reusedCertifiedBranches": 2,
+  "nodes": {
+    "node_root": {
+      "nodeId": "node_root",
+      "parentId": null,
+      "decisionLiteral": null,
+      "decisionLevel": 0,
+      "status": "OPEN",
+      "learnedClausesCount": 0,
+      "rupSteps": [],
+      "childrenIds": [
+        "node_root_L1",
+        "node_root_R1"
+      ]
+    },
+    "node_root_L1": {
+      "nodeId": "node_root_L1",
+      "parentId": "node_root",
+      "decisionLiteral": 1,
+      "decisionLevel": 1,
+      "status": "OPEN",
+      "learnedClausesCount": 0,
+      "rupSteps": [],
+      "childrenIds": [
+        "node_root_L1_L8",
+        "node_root_L1_R8"
+      ]
+    },
+    "node_root_R1": {
+      "nodeId": "node_root_R1",
+      "parentId": "node_root",
+      "decisionLiteral": -1,
+      "decisionLevel": 1,
+      "status": "OPEN",
+      "learnedClausesCount": 0,
+      "rupSteps": [],
+      "childrenIds": [
+        "node_root_R1_L8",
+        "node_root_R1_R8"
+      ]
+    },
+    "node_root_R1_L8": {
+      "nodeId": "node_root_R1_L8",
+      "parentId": "node_root_R1",
+      "decisionLiteral": 8,
+      "decisionLevel": 2,
+      "status": "CERTIFIED_UNSAT",
+      "learnedClausesCount": 7,
+      "rupSteps": [
+        "4 11 10 3 1 -8 0",
+        "3 10 2 1 -8 0",
+        "4 -11 10 -3 1 -8 0",
+        "2 1 -8 0",
+        "4 -11 3 1 -8 0",
+        "3 1 -8 0",
+        "4 1 -8 0",
+        "1 -8 0"
+      ],
+      "childrenIds": []
+    },
+    "node_root_R1_R8": {
+      "nodeId": "node_root_R1_R8",
+      "parentId": "node_root_R1",
+      "decisionLiteral": -8,
+      "decisionLevel": 2,
+      "status": "CERTIFIED_UNSAT",
+      "learnedClausesCount": 7,
+      "rupSteps": [
+        "4 11 10 3 1 8 0",
+        "3 10 2 1 8 0",
+        "4 -11 10 -3 1 8 0",
+        "2 1 8 0",
+        "4 -11 3 1 8 0",
+        "3 1 8 0",
+        "4 1 8 0",
+        "1 8 0"
+      ],
+      "childrenIds": []
+    },
+    "node_root_L1_L8": {
+      "nodeId": "node_root_L1_L8",
+      "parentId": "node_root_L1",
+      "decisionLiteral": 8,
+      "decisionLevel": 2,
+      "status": "CERTIFIED_UNSAT",
+      "learnedClausesCount": 7,
+      "rupSteps": [
+        "4 11 -10 3 -1 -8 0",
+        "3 -10 2 -1 -8 0",
+        "4 -11 -10 -3 -1 -8 0",
+        "2 -1 -8 0",
+        "4 -11 3 -1 -8 0",
+        "3 -1 -8 0",
+        "4 -1 -8 0",
+        "-1 -8 0"
+      ],
+      "childrenIds": []
+    },
+    "node_root_L1_R8": {
+      "nodeId": "node_root_L1_R8",
+      "parentId": "node_root_L1",
+      "decisionLiteral": -8,
+      "decisionLevel": 2,
+      "status": "CERTIFIED_UNSAT",
+      "learnedClausesCount": 7,
+      "rupSteps": [
+        "4 11 -10 3 -1 8 0",
+        "3 -10 2 -1 8 0",
+        "4 -11 -10 -3 -1 8 0",
+        "2 -1 8 0",
+        "4 -11 3 -1 8 0",
+        "3 -1 8 0",
+        "4 -1 8 0",
+        "-1 8 0"
+      ],
+      "childrenIds": []
+    }
+  },
+  "rootId": "node_root",
+  "openQueue": [],
+  "globalLearnedClauses": [
+    [
+      1,
+      8
+    ],
+    [
+      1,
+      -8
+    ],
+    [
+      -1,
+      8
+    ],
+    [
+      -1,
+      -8
+    ]
+  ],
+  "globalRupSteps": [
+    "4 11 10 3 1 8 0",
+    "3 10 2 1 8 0",
+    "4 -11 10 -3 1 8 0",
+    "2 1 8 0",
+    "4 -11 3 1 8 0",
+    "3 1 8 0",
+    "4 1 8 0",
+    "1 8 0",
+    "4 11 10 3 1 -8 0",
+    "3 10 2 1 -8 0",
+    "4 -11 10 -3 1 -8 0",
+    "2 1 -8 0",
+    "4 -11 3 1 -8 0",
+    "3 1 -8 0",
+    "4 1 -8 0",
+    "1 -8 0",
+    "4 11 -10 3 -1 8 0",
+    "3 -10 2 -1 8 0",
+    "4 -11 -10 -3 -1 8 0",
+    "2 -1 8 0",
+    "4 -11 3 -1 8 0",
+    "3 -1 8 0",
+    "4 -1 8 0",
+    "-1 8 0",
+    "4 11 -10 3 -1 -8 0",
+    "3 -10 2 -1 -8 0",
+    "4 -11 -10 -3 -1 -8 0",
+    "2 -1 -8 0",
+    "4 -11 3 -1 -8 0",
+    "3 -1 -8 0",
+    "4 -1 -8 0",
+    "-1 -8 0",
+    "-1 0",
+    "1 0",
+    "0"
+  ],
+  "updatedAt": "2026-12-10T08:50:57.732Z"
+}

@@ -1,0 +1,6 @@
+{
+  "name": "P versus NP — Direcție de Cercetare și Verificare Formală",
+  "description": "Platformă de analiză computațională și laborator interactiv pentru problema P versus NP: algoritmi și complexitate, optimizare matematică, grafuri, verificatoare independente, certificate matematice și descrierea oficială.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

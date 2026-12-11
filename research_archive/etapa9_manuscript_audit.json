@@ -1,0 +1,129 @@
+{
+  "generatedAt": "2026-12-10T19:43:12.367Z",
+  "totalManuscriptsAudited": 11,
+  "passedManuscripts": 11,
+  "totalDiscrepancies": 0,
+  "items": [
+    {
+      "filename": "manuscript_01_sierpinski_5n_mod1260_mordell.md",
+      "sha256": "c7e0fb5c68175283dacbeb0baaffa38b23e354b5bf713b7f6a822d825b67cdf1",
+      "bytes": 4472,
+      "hasRetractedK0Overclaim": false,
+      "hasWrongPhpOn3StepsClaim": false,
+      "hasSpeculativePvsNpClaim": false,
+      "hasUnjustifiedBingoMondial": false,
+      "discrepancies": [],
+      "passed": true
+    },
+    {
+      "filename": "manuscript_02_bsw_cut_parity_cyclic_tseitin_zm.md",
+      "sha256": "c450df5d7982222ce84d46d49e1406f6be3a1bbc6ec75417f017f5287046fb82",
+      "bytes": 3140,
+      "hasRetractedK0Overclaim": false,
+      "hasWrongPhpOn3StepsClaim": false,
+      "hasSpeculativePvsNpClaim": false,
+      "hasUnjustifiedBingoMondial": false,
+      "discrepancies": [],
+      "passed": true
+    },
+    {
+      "filename": "manuscript_03_spdr_nonstar_addition_chains.md",
+      "sha256": "c11de88cdbde06fe9c9036a5602cca13332359f6371a564da1643b18e75bdd10",
+      "bytes": 3470,
+      "hasRetractedK0Overclaim": false,
+      "hasWrongPhpOn3StepsClaim": false,
+      "hasSpeculativePvsNpClaim": false,
+      "hasUnjustifiedBingoMondial": false,
+      "discrepancies": [],
+      "passed": true
+    },
+    {
+      "filename": "manuscript_04_sierpinski_5n_mod278460_impossibility.md",
+      "sha256": "4ff867862de78d9b699934bffcfbd132656ed6f0eb9c623fa2f67495a2f8cc6a",
+      "bytes": 6225,
+      "hasRetractedK0Overclaim": false,
+      "hasWrongPhpOn3StepsClaim": false,
+      "hasSpeculativePvsNpClaim": false,
+      "hasUnjustifiedBingoMondial": false,
+      "discrepancies": [],
+      "passed": true
+    },
+    {
+      "filename": "manuscript_05_bsw_general_zm_tseitin_resolution_lean4.md",
+      "sha256": "f1aad5bbdcf92c09ab603f5d3035f802f3e4a05626518166086e1ae62cd882d5",
+      "bytes": 3772,
+      "hasRetractedK0Overclaim": false,
+      "hasWrongPhpOn3StepsClaim": false,
+      "hasSpeculativePvsNpClaim": false,
+      "hasUnjustifiedBingoMondial": false,
+      "discrepancies": [],
+      "passed": true
+    },
+    {
+      "filename": "manuscript_06_spdr_universal_all_k_hansen_clift.md",
+      "sha256": "34a31939aa8e0e2d5446eef2fe6c6b6c7716df2566e19bcf32a7e5b652af2ab3",
+      "bytes": 3874,
+      "hasRetractedK0Overclaim": false,
+      "hasWrongPhpOn3StepsClaim": false,
+      "hasSpeculativePvsNpClaim": false,
+      "hasUnjustifiedBingoMondial": false,
+      "discrepancies": [],
+      "passed": true
+    },
+    {
+      "filename": "manuscript_07_etapa8_adversarial_audit_sierpinski_kge1_core42.md",
+      "sha256": "d84d2fa7e757e53852405eb8be84e5f68dd7f1665a8b64142788e8e453f8d682",
+      "bytes": 6428,
+      "hasRetractedK0Overclaim": false,
+      "hasWrongPhpOn3StepsClaim": false,
+      "hasSpeculativePvsNpClaim": false,
+      "hasUnjustifiedBingoMondial": false,
+      "discrepancies": [],
+      "passed": true
+    },
+    {
+      "filename": "manuscript_08_bsw_treelike_size_width_farkas_q_pvsnp.md",
+      "sha256": "0d20f5605479f419cbce19c679c47c59f2bd3c59a5dbb4b1bc6c4019569e50cf",
+      "bytes": 4769,
+      "hasRetractedK0Overclaim": false,
+      "hasWrongPhpOn3StepsClaim": false,
+      "hasSpeculativePvsNpClaim": false,
+      "hasUnjustifiedBingoMondial": false,
+      "discrepancies": [],
+      "passed": true
+    },
+    {
+      "filename": "manuscript_09_addition_chains_strict_bounds_dag_topology.md",
+      "sha256": "dbb7da8abeb93f3d865d886947d946bff633204b0c6c4b82cb8315a5c620f59b",
+      "bytes": 3709,
+      "hasRetractedK0Overclaim": false,
+      "hasWrongPhpOn3StepsClaim": false,
+      "hasSpeculativePvsNpClaim": false,
+      "hasUnjustifiedBingoMondial": false,
+      "discrepancies": [],
+      "passed": true
+    },
+    {
+      "filename": "manuscript_10_etapa9_sierpinski_zk_obstructions_and_audit.md",
+      "sha256": "9fd39a023184baba2e2270b6bb1f256e12fd1718dd7a6088977492c07aeeb224",
+      "bytes": 8817,
+      "hasRetractedK0Overclaim": false,
+      "hasWrongPhpOn3StepsClaim": false,
+      "hasSpeculativePvsNpClaim": false,
+      "hasUnjustifiedBingoMondial": false,
+      "discrepancies": [],
+      "passed": true
+    },
+    {
+      "filename": "manuscript_11_etapa9_proof_complexity_pc_fourier_and_autonomous_lab.md",
+      "sha256": "3a82bdf5f8d0aeaef4649edccdfeffe0ff2ca4b4e7db7c9ead388984fa744123",
+      "bytes": 8247,
+      "hasRetractedK0Overclaim": false,
+      "hasWrongPhpOn3StepsClaim": false,
+      "hasSpeculativePvsNpClaim": false,
+      "hasUnjustifiedBingoMondial": false,
+      "discrepancies": [],
+      "passed": true
+    }
+  ]
+}

@@ -1,0 +1,213 @@
+{
+  "generatedAt": "2026-12-10T19:43:49.126Z",
+  "suite": "etapa9CriticalKernelAdversarialSuite",
+  "totalChecks": 29,
+  "passedChecks": 29,
+  "failedChecks": 0,
+  "allPassed": true,
+  "checks": [
+    {
+      "id": "TCB_01_REJECT_FAKE_1_EQ_2",
+      "section": "SECTION_1_TCB_KERNEL",
+      "description": "Rejects forged parametric certificate claiming 1 = 2",
+      "passed": true,
+      "details": "status=INVALID, failed=4"
+    },
+    {
+      "id": "TCB_02_ACCEPT_GENUINE_MERSENNE_CERT",
+      "section": "SECTION_1_TCB_KERNEL",
+      "description": "Accepts genuine Mersenne parametric certificate via AST + Lean check",
+      "passed": true,
+      "details": "status=VALID, passedChecks=9"
+    },
+    {
+      "id": "TCB_03_ACCEPT_GENUINE_SPARSE_CERT",
+      "section": "SECTION_1_TCB_KERNEL",
+      "description": "Accepts genuine sparse 2^a + 2^b parametric certificate",
+      "passed": true,
+      "details": "status=VALID, passedChecks=7"
+    },
+    {
+      "id": "TCB_04_REJECT_TAMPERED_PARAMETRIC_CERT",
+      "section": "SECTION_1_TCB_KERNEL",
+      "description": "Rejects tampered closedFormBound / SHA-256 on parametric cert",
+      "passed": true,
+      "details": "status=INVALID, firstErr=closedFormBound alterat: \"1 = 2\" !== \"(k - 1) + ℓ*(k)\""
+    },
+    {
+      "id": "TCB_05_ACCEPT_GENUINE_UNSAT_TREE",
+      "section": "SECTION_1_TCB_KERNEL",
+      "description": "Accepts genuine PHP(3,2) incremental proof tree via full local RUP check",
+      "passed": true,
+      "details": "treeStatus=UNSAT, tcbStatus=VALID"
+    },
+    {
+      "id": "TCB_06_REJECT_FORGED_CERTIFIED_UNSAT_LEAF",
+      "section": "SECTION_1_TCB_KERNEL",
+      "description": "Rejects forged CERTIFIED_UNSAT leaf with invalid local RUP despite trailing \"0\"",
+      "passed": true,
+      "details": "status=INVALID, err=Demonstrația RUP locală din frunza CERTIFIED_UNSAT n0 este matematic INVALIDĂ."
+    },
+    {
+      "id": "TCB_07_REJECT_SAT_WITHOUT_WITNESS",
+      "section": "SECTION_1_TCB_KERNEL",
+      "description": "Rejects SAT tree missing verifiable assignment model",
+      "passed": true,
+      "details": "status=INVALID"
+    },
+    {
+      "id": "TCB_08_REJECT_SAT_WITH_FALSIFYING_WITNESS",
+      "section": "SECTION_1_TCB_KERNEL",
+      "description": "Rejects SAT tree whose model falsifies a clause",
+      "passed": true,
+      "details": "status=INVALID"
+    },
+    {
+      "id": "TCB_09_ACCEPT_SAT_WITH_VERIFIED_WITNESS",
+      "section": "SECTION_1_TCB_KERNEL",
+      "description": "Accepts SAT tree with verified satisfying assignment",
+      "passed": true,
+      "details": "status=VALID"
+    },
+    {
+      "id": "TCB_10_REJECT_ZERO_BRANCH_LITERAL",
+      "section": "SECTION_1_TCB_KERNEL",
+      "description": "Rejects literal 0 / -0 in incremental tree branching",
+      "passed": true,
+      "details": "status=INVALID"
+    },
+    {
+      "id": "TCB_11_STRICT_RUP_SYNTAX_REJECTIONS",
+      "section": "SECTION_1_TCB_KERNEL",
+      "description": "Rejects blank line, missing 0, -0, 00 and accepts canonical \"0\"",
+      "passed": true,
+      "details": "blank=false, noZero=false, neg0=false, 00=false, valid0=true"
+    },
+    {
+      "id": "TCB_12_SAFE_BIGINT_NO_UNHANDLED_THROW",
+      "section": "SECTION_1_TCB_KERNEL",
+      "description": "Rejects all malformed BigInt strings with status=INVALID and zero unhandled exceptions",
+      "passed": true,
+      "details": "threw=false, allRejected=true"
+    },
+    {
+      "id": "TCB_13_UNKNOWN_ON_IN_PROGRESS_TREE",
+      "section": "SECTION_1_TCB_KERNEL",
+      "description": "Returns explicit UNKNOWN for incomplete / IN_PROGRESS proof tree",
+      "passed": true,
+      "details": "status=UNKNOWN"
+    },
+    {
+      "id": "SYM_01_REJECT_VACUOUS_EMPTY_ARRAYS",
+      "section": "SECTION_2_SYMBOLIC_PROVER",
+      "description": "Rejects empty arrays instead of vacuous Array.every() === true",
+      "passed": true,
+      "details": "mersenneThrew=true, sparseThrew=true"
+    },
+    {
+      "id": "SYM_02_REJECT_OUT_OF_DOMAIN_PARAMS",
+      "section": "SECTION_2_SYMBOLIC_PROVER",
+      "description": "Rejects out-of-domain parameters (k=0, k=-2, a<=b, b=0)",
+      "passed": true,
+      "details": "k0=true, kNeg=true, a<=b=true, b=0=true"
+    },
+    {
+      "id": "SYM_03_REJECT_MUTATED_FAMILY_IDENTITY",
+      "section": "SECTION_2_SYMBOLIC_PROVER",
+      "description": "Rejects arbitrary mutation of parametric schemaName (\"1 = 2\")",
+      "passed": true,
+      "details": "threw=true, msg=Familia parametrică \"1 = 2\" este neautorizată; demonstratorul Brauer e"
+    },
+    {
+      "id": "SYM_04_MERSENNE_CARRY_REGRESSION_123",
+      "section": "SECTION_2_SYMBOLIC_PROVER",
+      "description": "Mersenne telescoping on optimal chain [1,2,3]: non-doubling carries (1-0=1) holds while buggy total carries (1-1=0) fails",
+      "passed": true,
+      "details": "corrected=true, buggy=false, dCarries=1, ndCarries=0"
+    },
+    {
+      "id": "SYM_05_NO_HARDCODED_UNIVERSAL_WITHOUT_LEAN",
+      "section": "SECTION_2_SYMBOLIC_PROVER",
+      "description": "Symbolic prover derives epistemicStatus & lean4UniversalRulesVerified live from Lean 4.14.0",
+      "passed": true,
+      "details": "epistemic=FORMALLY_VERIFIED, leanLive=true"
+    },
+    {
+      "id": "AC_01_SMALL_STEPS_NEQ_NON_DOUBLINGS_1235",
+      "section": "SECTION_3_ADDITION_CHAINS",
+      "description": "On [1,2,3,5], smallStepsCount (1) is strictly separated from nonDoublingCount (2) and bigNonDoublingStepsCount (1)",
+      "passed": true,
+      "details": "small=1, nonDoub=2, bigNonDoub=1, optProved=false"
+    },
+    {
+      "id": "AC_02_EXACT_HANSEN_NON_STAR_12347",
+      "section": "SECTION_3_ADDITION_CHAINS",
+      "description": "Correctly identifies [1,2,3,4,7] as Hansen (true) AND non-star (false)",
+      "passed": true,
+      "details": "isStar=false, isHansen=true"
+    },
+    {
+      "id": "AC_03_CERTIFIED_OPTIMAL_IDA_STAR_AND_UNKNOWN_BUDGET",
+      "section": "SECTION_3_ADDITION_CHAINS",
+      "description": "Certifies l(15)=5 exhaustively (OPTIMAL_CERTIFIED) and returns UNKNOWN when search budget is exhausted",
+      "passed": true,
+      "details": "opt15=OPTIMAL_CERTIFIED(len=5), tinyBudget=UNKNOWN"
+    },
+    {
+      "id": "OMXF_01_SEPARATE_CRYPTO_FROM_MATH_TRUTH",
+      "section": "SECTION_4_OMXF_HARDENING",
+      "description": "Sealed OMXF doc has cryptographicIntegrityValid=true AND mathematicallyVerified=false until re-verified",
+      "passed": true,
+      "details": "valid=true, crypto=true, mathVerified=false"
+    },
+    {
+      "id": "OMXF_02_REVERIFY_CATCHES_CORRUPTED_INNER_CERT",
+      "section": "SECTION_4_OMXF_HARDENING",
+      "description": "importAndReverifyOmxfDocument rejects sealed OMXF doc whose inner certificate SHA-256 is forged",
+      "passed": true,
+      "details": "crypto=true, math=false, failedCerts=1"
+    },
+    {
+      "id": "OMXF_03_REJECT_ALL_MALFORMED_DOCS",
+      "section": "SECTION_4_OMXF_HARDENING",
+      "description": "Rejects null theorems, incompatible schemaUri, invalid ISO date, empty certificate, and unbacked verified:true",
+      "passed": true,
+      "details": "rejections=[true, true, true, true, true]"
+    },
+    {
+      "id": "EPI_01_ALL_8_STATES_AND_PROMOTION_GUARD",
+      "section": "SECTION_5_EPISTEMIC_STATE_MACHINE",
+      "description": "All 8 epistemic states derive cleanly; unauthorized promotion is blocked; counterexample forces INVALID",
+      "passed": true,
+      "details": "statesOk=true, unauthBlocked=true, cxForcedInvalid=true"
+    },
+    {
+      "id": "SCHINZEL_01_LITERATURE_AND_RATIONAL_ANALYSIS",
+      "section": "SECTION_6_SCHINZEL_2000_AND_REGISTRY",
+      "description": "Schinzel (2000) cited in primary bibliography & Sierpiński analysis; rational Int(Z) & shifted sub-progression examples verified",
+      "passed": true,
+      "details": "bib=true, comp=true, rationalExamples=true"
+    },
+    {
+      "id": "EXT_01_CADICAL_DRAT_TRIM_AND_TAMPER_REJECT",
+      "section": "SECTION_7_EXTERNAL_CROSSCHECK",
+      "description": "CaDiCaL + drat-trim certifies PHP(3,2) UNSAT and strict DRAT verifier rejects trailing garbage after ⊥",
+      "passed": true,
+      "details": "cadical=UNSAT, dratTrim=true, tamperedVerified=false"
+    },
+    {
+      "id": "EXT_02_STANDALONE_PC_ACCEPTS_GENUINE_REJECTS_TAMPERED",
+      "section": "SECTION_7_EXTERNAL_CROSSCHECK",
+      "description": "Standalone PC verifier accepts valid PHP(3,2) PC(F2) certificate and rejects tampered conclusion",
+      "passed": true,
+      "details": "valid=true, tamperedVerified=false"
+    },
+    {
+      "id": "EXT_03_Z3_AND_CVC5_ACCEPT_VALID_REJECT_FORGED",
+      "section": "SECTION_7_EXTERNAL_CROSSCHECK",
+      "description": "Both Z3 4.8.12 and cvc5 1.5.0 verify valid 5/7=1/2+1/5+1/70 (UNSAT negation) and reject forged 5/7=1/2+1/5+1/71 (SAT negation)",
+      "passed": true,
+      "details": "z3=(UNSAT,SAT), cvc5=(UNSAT,SAT)"
+    }
+  ]
+}

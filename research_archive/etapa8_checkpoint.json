@@ -1,0 +1,11 @@
+{
+  "campaignId": "ETAPA8-2026-12-10T17-13-04-163Z",
+  "phase": "PHASE_4_ETAPA8_COMPLETE",
+  "updatedAt": "2026-12-10T17:14:20.909Z",
+  "totalTheoremsAudited": 288,
+  "manuscriptsPassed": 9,
+  "totalDiscrepancies": 0,
+  "reportMdPath": "/app/applet/research_archive/ETAPA8_SCIENTIFIC_REPORT.md",
+  "reportJsonPath": "/app/applet/research_archive/ETAPA8_SCIENTIFIC_REPORT.json",
+  "theoremRegistryPath": "/app/applet/research_archive/etapa8_adversarial_theorem_registry.json"
+}

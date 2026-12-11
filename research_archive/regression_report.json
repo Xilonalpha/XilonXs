@@ -1,0 +1,33 @@
+{
+  "timestamp": "2026-12-10T19:43:17.733Z",
+  "totalChecks": 5,
+  "passedChecks": 5,
+  "failedChecks": 0,
+  "suites": [
+    {
+      "name": "verifySatModel_soundness",
+      "passed": true,
+      "details": "7 cazuri limită SAT verificate atât în TypeScript cât și în Python 3.11"
+    },
+    {
+      "name": "cdcl_vs_bruteforce_differential",
+      "passed": true,
+      "details": "300 formule testate (116 SAT, 184 UNSAT), 100% acord cu enumerarea brută și 30 cross-check-uri Python"
+    },
+    {
+      "name": "rup_verifier_negative_tests",
+      "passed": true,
+      "details": "Falsificări (trunchiere, clauze ne-RUP, linii invalide) respinse 100%; literali duplicați în CNF tratați corect"
+    },
+    {
+      "name": "exact_q_farkas_verification",
+      "passed": true,
+      "details": "Aritmetică BigRat fără rotunjire + 42 sisteme (18 fezabile, 24 Farkas) confirmate în TS și Python fractions.Fraction"
+    },
+    {
+      "name": "lean4_no_sorry_integrity",
+      "passed": true,
+      "details": "Zero apariții `sorry`; instanțele mari emit exclusiv specificații `Prop` fără revendicare de demonstrație"
+    }
+  ]
+}

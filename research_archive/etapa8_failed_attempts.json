@@ -1,0 +1,38 @@
+{
+  "campaignId": "ETAPA8-2026-12-10T17-13-04-163Z",
+  "timestamp": "2026-12-10T17:14:20.902Z",
+  "failedAndOpenRecords": [
+    {
+      "id": "ET8-RETRACT-SIERP-K0",
+      "direction": "Sierpiński 5/n — Corecție Semantică k = 0 vs k ≥ 1",
+      "hypothesisTested": "Folosirea `XilonaiEtapa7.sierpinski_mod1_no_r1_r2_covering` (instanțiată la k = 0, n = 1) pentru a exclude acoperirile universale pe domeniul conjecturii Sierpiński (k ≥ 1, n ≥ 2).",
+      "whyFailedOrRejected": "Respins ca supra-revendicare semantică în urma auditului extern: k = 0 corespunde lui n = 1, în afara domeniului n ≥ 2. Pentru polinoame ℤ[k] cu anulare de pol (P(0) = Q(0) = 0), 1/P(k) + 1/Q(k) poate atinge limita +5 la k → 0 păstrând P(k), Q(k) > 0 pentru k ≥ 1.",
+      "evidenceSummary": "Corectat complet în `XilonaiEtapa8.sierpinski_mod1_no_nonneg_poly_covering_ge` (toate ℕ[k], ∀ k ≥ K₀) și `sierpinski_mod1_no_int_poly_nonzero_const_covering_ge` (ℤ[k], c₀ ≠ 0). Cazul general k ≥ 1 rămâne explicit PROBLEMĂ DESCHISĂ.",
+      "preservedArtifactRef": "lean/XilonaiEtapa8Theorems.lean#sierpinski_mod1_no_nonneg_poly_covering_ge"
+    },
+    {
+      "id": "ET8-OPEN-SIERP-GENERAL-KGE1",
+      "direction": "Sierpiński 5/n — Problemă Deschisă Autentică",
+      "hypothesisTested": "Demonstrarea imposibilității acoperirilor pe k ≥ 1 (n ≥ 2) pentru funcții arbitrare sau polinoame ℤ[k] cu P(0) = Q(0) = 0, respectiv rezolvarea conjecturii Sierpiński pentru toți n ≥ 2.",
+      "whyFailedOrRejected": "Nicio acoperire modulară finită (chiar 99.974%+ din clasele coprime) nu elimină infinitatea de numere prime din n ≡ 1 (mod M); metoda evaluării polinomiale la k = 0 nu exclude anularea de pol în ℤ[k].",
+      "evidenceSummary": "Marcat onest ca PROBLEMA_DESCHISA în registrul cu 7 niveluri și în Manuscrisele 04 și 07.",
+      "preservedArtifactRef": "src/core/discoverySearchesEtapa8.ts#runSierpinskiEtapa8Research"
+    },
+    {
+      "id": "ET8-BOUNDARY-FARKAS-NVAR",
+      "direction": "Optimizare Liniară — Completitudine Farkas Multi-Variabilă în Lean Init",
+      "hypothesisTested": "Formalizarea completitudinii Lemei lui Farkas (existența lui y ≥ 0 pentru orice sistem Ax ≤ b nesatisfiabil) în dimensiune arbitrară n ≥ 2 în Lean 4 `Init`-only.",
+      "whyFailedOrRejected": "În Etapa 8 s-au formalizat complet: (1) soundness multi-linie peste `ℚ` (`farkas_rational_certificate_soundness`) și (2) Lema COMPLETĂ a Alternativei 1D peste `ℚ` (`farkas_1d_complete_alternative_Q`). Completitudinea n-variabile necesită formalizarea completă a eliminării Fourier–Motzkin sau a algoritmului Simplex cu regulă Bland peste `RatQ` și rămâne neformalizată.",
+      "evidenceSummary": "Declarat transparent în auditul special Farkas și în Manuscrisul 08.",
+      "preservedArtifactRef": "lean/XilonaiEtapa8Theorems.lean#farkas_1d_complete_alternative_Q"
+    },
+    {
+      "id": "ET8-BOUNDARY-BSW-DAG-AND-PVSNP",
+      "direction": "Proof Complexity & P versus NP",
+      "hypothesisTested": "Extinderea limitei inferioare Tree-Like BSW la Rezoluție DAG generală / sisteme Frege și tragerea de concluzii privind P ≠ NP.",
+      "whyFailedOrRejected": "BSW DAG necesită metoda restricțiilor aleatoare (neformalizată încă în Lean `Init`), iar limitele inferioare în sisteme slabe (Resolution, PC, CP) NU rezolvă P vs NP datorită programului Cook–Reckhow și celor 3 bariere (Relativization, Natural Proofs, Algebrization).",
+      "evidenceSummary": "Documentat explicit în `ETAPA8_SCIENTIFIC_REPORT.md` și Manuscrisul 08.",
+      "preservedArtifactRef": "lean/XilonaiEtapa8Theorems.lean#bsw_treelike_size_width_lower_bound"
+    }
+  ]
+}

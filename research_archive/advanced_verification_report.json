@@ -1,0 +1,48 @@
+{
+  "generatedAt": "2026-12-10T17:14:26.994Z",
+  "externalToolsProbe": {
+    "cppNativeVerifier": true,
+    "python3": true,
+    "cadical": true,
+    "kissat": true,
+    "z3": true,
+    "cvc5": true,
+    "dratTrim": true,
+    "lratCheck": true,
+    "lean4": true
+  },
+  "allPassed": true,
+  "totalChecks": 71,
+  "suites": [
+    {
+      "name": "lean4_real_compilation_and_sorry_rejection",
+      "passed": true,
+      "checks": 9,
+      "details": "Lean 4.14.0 compiled SAT (unsorted & Petersen-30v), UNSAT (PHP_2, Tseitin_4), rejected sorry/axiom/false theorem."
+    },
+    {
+      "name": "external_cadical_kissat_drat_lrat_differential_and_forgeries",
+      "passed": true,
+      "checks": 25,
+      "details": "CaDiCaL & Kissat matched 100% across SAT/UNSAT; PHP_5 verified by 6 checkers; all DRAT/LRAT forgeries rejected."
+    },
+    {
+      "name": "z3_real_smt2_verification",
+      "passed": true,
+      "checks": 3,
+      "details": "Z3 4.8.12 verified UNSAT (PHP_2, K4_3col) & SAT with independent verifySatModel check (Tseitin_6)."
+    },
+    {
+      "name": "addition_chains_kummer_legendre_and_unbounded_lifting",
+      "passed": true,
+      "checks": 25,
+      "details": "Knuth optimal chains, 256-bit carry cascade, Kummer=Legendre across primes 2..7, Mersenne lift k=300 + Lean 4, and H(n)>2s counterexample verified."
+    },
+    {
+      "name": "graph_isomorphism_pc_q_and_registry_deduplication",
+      "passed": true,
+      "checks": 9,
+      "details": "Petersen permutation bijection & C6 vs 2*K3 non-isomorphism verified; PC(Q) derived 1=0 on PHP_2/OP_3; deduplication skipped 100% duplicates."
+    }
+  ]
+}

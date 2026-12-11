@@ -1,0 +1,46 @@
+{
+  "campaignId": "ETAPA6-2026-12-10T17-10-45-308Z",
+  "timestamp": "2026-12-10T17:11:18.087Z",
+  "failedAndNegativeAttempts": [
+    {
+      "id": "FAIL-SIERP-01",
+      "direction": "Sierpiński 5/n",
+      "hypothesisTested": "Există o acoperire unitară R1 cu c = 4 (d = 1) sau cu p ∈ {11, 13, 17, 19, 31} pentru n ≡ 1 (mod 1260).",
+      "whyFailedOrRejected": "Respins matematic: pentru c = 4 și n ≡ 1 (mod 4), x = (n+4)/5 ≡ 1 (mod 4) ⇒ nx + 1 ≡ 2 (mod 4), deci 4 ∤ nx+1; iar pentru p ∈ {11,13,17,19,31}, simbolul Legendre (-5/p) = -1 exclude soluțiile congruenței pătratice n² ≡ -5 (mod p).",
+      "evidenceSummary": "Verificat simbolic și explicit în `mordellQuadraticObstructions`.",
+      "preservedArtifactRef": "src/core/discoverySearchesEtapa6.ts#runSierpinskiAndErdosStrausDiscovery"
+    },
+    {
+      "id": "FAIL-LEAN-01",
+      "direction": "Formalizare Lean 4 (45k+31 & Fin 1260)",
+      "hypothesisTested": "Regula R1 `45k+31` admite o singură expresie polinomială în `Nat` fără diviziune, iar `Fin 1260` poate fi decis direct prin `decide` liniar.",
+      "whyFailedOrRejected": "Eșuat la compilarea inițială: `45k²+71k+28` necesită diviziune exactă cu 4 (demonstrată fără diviziune prin spargerea în 4 cazuri `k % 4 ∈ {0,1,2,3}`), iar `decide` pe `Fin 1260` depășea `maxRecDepth` (remediat prin factorizarea `Fin 35 × Fin 36`).",
+      "evidenceSummary": "Rezolvare completă în `lean/XilonaiEtapa6Theorems.lean` (Exit 0, 0 sorry).",
+      "preservedArtifactRef": "lean/XilonaiEtapa6Theorems.lean"
+    },
+    {
+      "id": "FAIL-AC-01",
+      "direction": "Addition Chains (SPDR pe lanțuri ne-stea)",
+      "hypothesisTested": "Ridicarea Brauer ne-fuzionată (fără partajarea prefixului 2^u - 1) respectă automat marginea ≤ (n - 1) + r pentru orice lanț ne-stea valid.",
+      "whyFailedOrRejected": "Contraexemplu găsit: pe lanțul Clift n = 12509 ridicarea ne-fuzionată are +1 dublare exces (12509 > 12508), iar pe DAG-urile sintetice [1,2,3,4,5,8,9,13] (+3) și [1,2,4,5,8,10,11,21] (+1) suma deplasărilor ne-fuzionate depășește n - 1.",
+      "evidenceSummary": "Demonstrează necesitatea condiției SPDR `sumList maxShifts ≤ n - 1`.",
+      "preservedArtifactRef": "src/core/discoverySearchesEtapa6.ts#runAdditionChainsEtapa6Discovery"
+    },
+    {
+      "id": "FAIL-COLLATZ-01",
+      "direction": "Collatz generalizat ax + 1",
+      "hypothesisTested": "Absența ciclurilor netriviale pentru a = 5, 7 analog cazului 3x + 1.",
+      "whyFailedOrRejected": "Contraexemplu netrivial găsit pentru 5x + 1 (cicluri pornind de la x₀ = 13 și x₀ = 17), confirmând diferența structurală față de 3x + 1 (0 cicluri netriviale detectate pentru ≤ 6 pași impari).",
+      "evidenceSummary": "Rezultat exact al solverului de vectori de paritate în Q.",
+      "preservedArtifactRef": "src/core/multiDomainResearch.ts#analyzeGeneralizedCollatzCycles"
+    },
+    {
+      "id": "FAIL-TRIAGE-01",
+      "direction": "Gilbreath / R(5,5) / ex(n≥35; {C3,C4})",
+      "hypothesisTested": "Posibilitatea depășirii limitelor mondiale 2026 (Colonna 1.5×10^15, R(5,5) ∈ [43,46], ex(35)) pe resurse locale într-o singură sesiune.",
+      "whyFailedOrRejected": "Triaj metodologic: gap-ul computațional de ordin 10^11× față de frontiera actuală face nerezonabilă alocarea priorității principale fără cluster HPC dedicat; păstrate ca verificări de audit reproductibil.",
+      "evidenceSummary": "Documentat transparent în `literatureAndDirections2026.ts`.",
+      "preservedArtifactRef": "src/core/literatureAndDirections2026.ts"
+    }
+  ]
+}

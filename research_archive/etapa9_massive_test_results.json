@@ -1,0 +1,173 @@
+{
+  "generatedAt": "2026-12-10T19:43:47.569Z",
+  "stage": "ETAPA_9_MASSIVE_ADVERSARIAL_CAMPAIGN",
+  "subsystemsCount": 12,
+  "totalChecks": 697,
+  "totalPassed": 697,
+  "totalFailed": 0,
+  "allPassed": true,
+  "subsystems": [
+    {
+      "subsystem": "1_CDCL_AND_STRICT_DIMACS",
+      "checksRun": 451,
+      "passed": 451,
+      "failed": 0,
+      "externalToolsUsed": [
+        "cadical 3.1.0",
+        "kissat 4.0.4",
+        "z3 4.8.12",
+        "cvc5 1.5.0",
+        "cpp_verifier"
+      ],
+      "elapsedMs": 2493.41,
+      "highlights": [
+        "Rejected all 11 malformed DIMACS inputs without silent auto-correction.",
+        "200 seeded CNF trials (75 SAT, 125 UNSAT): 100% agreement with brute force; 10 4-way external checks (CaDiCaL+Kissat+Z3+cvc5)."
+      ]
+    },
+    {
+      "subsystem": "2_RUP_RAT_DRAT_LRAT_AND_PHP_THETA_N4",
+      "checksRun": 76,
+      "passed": 76,
+      "failed": 0,
+      "externalToolsUsed": [
+        "drat-trim",
+        "lrat-check",
+        "cpp_verifier (C++17)"
+      ],
+      "elapsedMs": 1113.22,
+      "highlights": [
+        "Exact PHP DRAT step formula (3n^4+14n^3+3n^2-8n)/12 = Θ(n⁴) and ext vars (n^3-n)/3 = Θ(n³) verified for n=1..7, externally audited for n=2..5.",
+        "All 6 RUP, 8 DRAT, and 9 LRAT adversarial corruptions (incl. \"00\", \"-0\", duplicate IDs, post-⊥ trailing syntax) rejected 100% by TS and C++17."
+      ]
+    },
+    {
+      "subsystem": "3_EXACT_ARITHMETIC_BIGRAT_AND_EXACTRAT",
+      "checksRun": 48,
+      "passed": 48,
+      "failed": 0,
+      "externalToolsUsed": [
+        "python3 (fractions.Fraction)"
+      ],
+      "elapsedMs": 45.9,
+      "highlights": [
+        "Rejected all 18 malformed rational strings and 6 unsafe JS numbers in both BigRat and ExactRat.",
+        "Exact 40+ digit BigInt rational arithmetic verified 100% against Python fractions.Fraction."
+      ]
+    },
+    {
+      "subsystem": "4_MULTIDIM_SIMPLEX_AND_FARKAS",
+      "checksRun": 77,
+      "passed": 77,
+      "failed": 0,
+      "externalToolsUsed": [
+        "python3 (fractions.Fraction)"
+      ],
+      "elapsedMs": 79.28,
+      "highlights": [
+        "Rejected all 6 invalid-dimension/format LP systems; verified UNKNOWN on budget exhaustion.",
+        "41 multidimensional LP systems (15 FEASIBLE, 26 FARKAS, incl. 25-digit BigInt) 100% verified by Python fractions.Fraction."
+      ]
+    },
+    {
+      "subsystem": "5_F2_GAUSSIAN_ELIMINATION",
+      "checksRun": 9,
+      "passed": 9,
+      "failed": 0,
+      "externalToolsUsed": [
+        "cadical 3.1.0",
+        "z3 4.8.12"
+      ],
+      "elapsedMs": 159.21,
+      "highlights": [
+        "Verified F_2 Gaussian elimination on disguised XOR-3 (n=8,12,16) and Tseitin-10 with CaDiCaL cross-check."
+      ]
+    },
+    {
+      "subsystem": "6_POLYNOMIAL_CALCULUS_F2_AND_Q",
+      "checksRun": 6,
+      "passed": 6,
+      "failed": 0,
+      "externalToolsUsed": [
+        "cadical 3.1.0"
+      ],
+      "elapsedMs": 41.78,
+      "highlights": [
+        "Verified PC(F_2) and PC(Q) exact ideal saturation on PHP_2, OP_3, Tseitin_4, and non-refutation on SAT."
+      ]
+    },
+    {
+      "subsystem": "7_CUTTING_PLANES_Q",
+      "checksRun": 4,
+      "passed": 4,
+      "failed": 0,
+      "externalToolsUsed": [
+        "cadical 3.1.0"
+      ],
+      "elapsedMs": 77.87,
+      "highlights": [
+        "Verified Cutting Planes Q + Clique Cuts on PHP_3, K_4, K_5 (Farkas certified) and fractional LP feasibility on Tseitin_4."
+      ]
+    },
+    {
+      "subsystem": "8_BUCHBERGER_GROEBNER_Q",
+      "checksRun": 2,
+      "passed": 2,
+      "failed": 0,
+      "externalToolsUsed": [],
+      "elapsedMs": 1.86,
+      "highlights": [
+        "Verified Buchberger Gröbner basis over Q on inconsistent (1 ∈ I) and consistent (1 ∉ I) ideals."
+      ]
+    },
+    {
+      "subsystem": "9_PRESBURGER_AND_FOURIER_MOTZKIN",
+      "checksRun": 5,
+      "passed": 5,
+      "failed": 0,
+      "externalToolsUsed": [
+        "z3 4.8.12"
+      ],
+      "elapsedMs": 1.17,
+      "highlights": [
+        "Verified Presburger 1-var existential/unsat decisions and Fourier–Motzkin QE (feasible & contradictory)."
+      ]
+    },
+    {
+      "subsystem": "10_EGRAPHS_EQUALITY_SATURATION",
+      "checksRun": 2,
+      "passed": 2,
+      "failed": 0,
+      "externalToolsUsed": [],
+      "elapsedMs": 2.35,
+      "highlights": [
+        "E-Graph equality saturation proved Kummer doubling identity and rejected non-equivalent term."
+      ]
+    },
+    {
+      "subsystem": "11_SMT_Z3_AND_CVC5_STRUCTURED",
+      "checksRun": 6,
+      "passed": 6,
+      "failed": 0,
+      "externalToolsUsed": [
+        "z3 4.8.12",
+        "cvc5 1.5.0 (--check-proofs)"
+      ],
+      "elapsedMs": 144.82,
+      "highlights": [
+        "Both Z3 4.8.12 and cvc5 1.5.0 (--check-proofs) returned structured SAT/UNSAT verdicts with 64-char SHA-256 digests."
+      ]
+    },
+    {
+      "subsystem": "12_ADDITION_CHAINS_AND_AUTONOMOUS_HARDENING",
+      "checksRun": 11,
+      "passed": 11,
+      "failed": 0,
+      "externalToolsUsed": [],
+      "elapsedMs": 6669.28,
+      "highlights": [
+        "Verified 64-char SHA-256 IDs, mandatory cache certificate re-verification, automatic retraction of corrupted cache, and resumable maxPhasesPerRun enforcement."
+      ]
+    }
+  ]
+}

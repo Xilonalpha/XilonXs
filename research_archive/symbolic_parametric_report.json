@@ -1,0 +1,461 @@
+{
+  "generatedAt": "2026-12-10T09:54:39.143Z",
+  "mersenneProof": {
+    "id": "PARAM_PROOF_MERSENNE_BRAUER_UNBOUNDED",
+    "familyName": "Brauer Lifting (2^k - 1)",
+    "parameters": [
+      "k"
+    ],
+    "parameterConstraints": "k ∈ ℕ, k ≥ 2 (fără plafon superior)",
+    "unbounded": true,
+    "symbolicStatement": "∀ k ≥ 2, ∀ lanț stea pentru k de lungime r, ℓ(2^k - 1) ≤ (k - 1) + r",
+    "closedFormBound": "(k - 1) + ℓ*(k)",
+    "steps": [
+      {
+        "stepIndex": 1,
+        "ruleApplied": "TELESCOPING_SUM",
+        "statement": "Fie 1 = k_0 < k_1 < ... < k_r = k un lanț stea pentru exponentul simbolic k, cu δ_i = k_i - k_{i-1} ∈ {k_0, ..., k_{i-1}}. Suma telescopică Σ_{i=1}^r δ_i = k - 1 este exactă pentru orice k ≥ 2.",
+        "lean4RuleRef": "brauer_block_lifting_rule",
+        "witnessFormula": "Σ_{i=1}^r (k_i - k_{i-1}) = k_r - k_0 = k - 1"
+      },
+      {
+        "stepIndex": 2,
+        "ruleApplied": "BRAUER_BLOCK_LIFT",
+        "statement": "Pentru fiecare pas i, înmulțirea simbolică prin δ_i dublări urmată de adunarea elementului anterior y_{π(i)} = 2^{δ_i}-1 aplică identitatea universală (2^{k_{i-1}}-1)·2^{δ_i} + (2^{δ_i}-1) = 2^{k_i} - 1.",
+        "lean4RuleRef": "brauer_block_lifting_rule",
+        "witnessFormula": "y_i = y_{i-1} · 2^{δ_i} + y_{π(i)} = 2^{k_i} - 1"
+      },
+      {
+        "stepIndex": 3,
+        "ruleApplied": "DOUBLING_CARRY_SELF",
+        "statement": "Fiecare din cele δ_i dublări păstrează ponderea Hamming constantă H(2a)=H(a) și produce K(a,a)=H(a) transporturi.",
+        "lean4RuleRef": "carryCount_self",
+        "witnessFormula": "H(2·a) = H(a) ∧ K(a, a) = H(a)"
+      },
+      {
+        "stepIndex": 4,
+        "ruleApplied": "DISJOINT_BIT_ADDITIVITY",
+        "statement": "Deoarece y_{i-1}·2^{δ_i} are biții ≥ δ_i iar 2^{δ_i}-1 are biții < δ_i, suporturile binare sunt disjuncte (K = 0), deci H(2^{k_i}-1) = H(2^{k_{i-1}}-1) + δ_i = k_i.",
+        "lean4RuleRef": "hamming_add_of_zero_carries",
+        "witnessFormula": "K((2^{k_{i-1}}-1)·2^{δ_i}, 2^{δ_i}-1) = 0 ⇒ H(2^{k_i}-1) = k_i"
+      }
+    ],
+    "lean4UniversalRuleRefs": [
+      "XilonaiRules.brauer_block_lifting_rule",
+      "XilonaiRules.carryCount_self",
+      "XilonaiRules.hamming_add_of_zero_carries",
+      "XilonaiRules.hamming_mersenne"
+    ],
+    "astRoot": {
+      "op": "ADD",
+      "args": [
+        {
+          "op": "SUB",
+          "args": [
+            {
+              "op": "VAR",
+              "name": "k"
+            },
+            {
+              "op": "CONST",
+              "value": "1"
+            }
+          ]
+        },
+        {
+          "op": "CHAIN_LEN",
+          "arg": {
+            "op": "VAR",
+            "name": "k"
+          }
+        }
+      ]
+    },
+    "spotChecksBigInt": [
+      {
+        "specialization": {
+          "k": "17",
+          "m": "9",
+          "d": "8"
+        },
+        "lhsValue": "steps≤21, digits=6, K=0",
+        "rhsValue": "steps≤21, digits=6, H=17",
+        "holds": true
+      },
+      {
+        "specialization": {
+          "k": "64",
+          "m": "32",
+          "d": "32"
+        },
+        "lhsValue": "steps≤69, digits=20, K=0",
+        "rhsValue": "steps≤69, digits=20, H=64",
+        "holds": true
+      },
+      {
+        "specialization": {
+          "k": "128",
+          "m": "64",
+          "d": "64"
+        },
+        "lhsValue": "steps≤134, digits=39, K=0",
+        "rhsValue": "steps≤134, digits=39, H=128",
+        "holds": true
+      },
+      {
+        "specialization": {
+          "k": "256",
+          "m": "128",
+          "d": "128"
+        },
+        "lhsValue": "steps≤263, digits=78, K=0",
+        "rhsValue": "steps≤263, digits=78, H=256",
+        "holds": true
+      },
+      {
+        "specialization": {
+          "k": "512",
+          "m": "256",
+          "d": "256"
+        },
+        "lhsValue": "steps≤520, digits=155, K=0",
+        "rhsValue": "steps≤520, digits=155, H=512",
+        "holds": true
+      },
+      {
+        "specialization": {
+          "k": "1024",
+          "m": "512",
+          "d": "512"
+        },
+        "lhsValue": "steps≤1033, digits=309, K=0",
+        "rhsValue": "steps≤1033, digits=309, H=1024",
+        "holds": true
+      },
+      {
+        "specialization": {
+          "k": "2048",
+          "m": "1024",
+          "d": "1024"
+        },
+        "lhsValue": "steps≤2058, digits=617, K=0",
+        "rhsValue": "steps≤2058, digits=617, H=2048",
+        "holds": true
+      }
+    ],
+    "verifiedByRules": true
+  },
+  "mersenneTcb": {
+    "checker": "XILONAI-MINIMAL-TCB/1.0",
+    "verified": true,
+    "checksPerformed": 13,
+    "failedChecks": [],
+    "details": "TCB a auditat 13 condiții simbolice și BigInt + referințe la reguli Lean 4 verificate."
+  },
+  "sparseProof": {
+    "id": "PARAM_PROOF_SPARSE_3POW_UNBOUNDED",
+    "familyName": "Sparse Ternary Power Sum (2^a + 2^b + 2^c)",
+    "parameters": [
+      "a",
+      "b",
+      "c"
+    ],
+    "parameterConstraints": "a > b > c ≥ 0 (exponenți nelimitați)",
+    "unbounded": true,
+    "symbolicStatement": "∀ a > b > c ≥ 0, H(2^a + 2^b + 2^c) = 3 ∧ ℓ(2^a + 2^b + 2^c) ≤ a + 2",
+    "closedFormBound": "a + 2",
+    "steps": [
+      {
+        "stepIndex": 1,
+        "ruleApplied": "POW2_SHIFT_INVARIANCE",
+        "statement": "Pentru orice m ≥ 0, H(2^m) = H(1 · 2^m) = H(1) = 1.",
+        "lean4RuleRef": "hamming_mul_pow2",
+        "witnessFormula": "∀ m : ℕ, H(2^m) = 1"
+      },
+      {
+        "stepIndex": 2,
+        "ruleApplied": "DISJOINT_BIT_ADDITIVITY",
+        "statement": "Pentru a > b > c ≥ 0, termenii 2^a, 2^b, 2^c ocupă poziții binare distincte ⇒ K(2^a, 2^b) = 0 și K(2^a + 2^b, 2^c) = 0.",
+        "lean4RuleRef": "hamming_add_of_zero_carries",
+        "witnessFormula": "K = 0 ⇒ H(2^a + 2^b + 2^c) = 3"
+      },
+      {
+        "stepIndex": 3,
+        "ruleApplied": "TELESCOPING_SUM",
+        "statement": "Lanțul binar construiește 1, 2, ..., 2^c, ..., 2^b, ..., 2^a în a dublări plus 2 adunări: ℓ(2^a + 2^b + 2^c) ≤ a + 2, s ≤ 2.",
+        "lean4RuleRef": "kummer_binary_carry_conservation",
+        "witnessFormula": "ℓ(2^a + 2^b + 2^c) ≤ a + 2, H(n) = 3 ≤ 2^s (pentru s=2)"
+      }
+    ],
+    "lean4UniversalRuleRefs": [
+      "XilonaiRules.hamming_mul_pow2",
+      "XilonaiRules.hamming_add_of_zero_carries",
+      "XilonaiRules.kummer_binary_carry_conservation"
+    ],
+    "astRoot": {
+      "op": "ADD",
+      "args": [
+        {
+          "op": "POW",
+          "args": [
+            {
+              "op": "CONST",
+              "value": "2"
+            },
+            {
+              "op": "VAR",
+              "name": "a"
+            }
+          ]
+        },
+        {
+          "op": "ADD",
+          "args": [
+            {
+              "op": "POW",
+              "args": [
+                {
+                  "op": "CONST",
+                  "value": "2"
+                },
+                {
+                  "op": "VAR",
+                  "name": "b"
+                }
+              ]
+            },
+            {
+              "op": "POW",
+              "args": [
+                {
+                  "op": "CONST",
+                  "value": "2"
+                },
+                {
+                  "op": "VAR",
+                  "name": "c"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "spotChecksBigInt": [
+      {
+        "specialization": {
+          "a": "10",
+          "b": "4",
+          "c": "1"
+        },
+        "lhsValue": "H=3, K_tot=0",
+        "rhsValue": "H=3, K_tot=0, bound=12",
+        "holds": true
+      },
+      {
+        "specialization": {
+          "a": "128",
+          "b": "63",
+          "c": "7"
+        },
+        "lhsValue": "H=3, K_tot=0",
+        "rhsValue": "H=3, K_tot=0, bound=130",
+        "holds": true
+      },
+      {
+        "specialization": {
+          "a": "512",
+          "b": "255",
+          "c": "19"
+        },
+        "lhsValue": "H=3, K_tot=0",
+        "rhsValue": "H=3, K_tot=0, bound=514",
+        "holds": true
+      },
+      {
+        "specialization": {
+          "a": "1024",
+          "b": "500",
+          "c": "3"
+        },
+        "lhsValue": "H=3, K_tot=0",
+        "rhsValue": "H=3, K_tot=0, bound=1026",
+        "holds": true
+      },
+      {
+        "specialization": {
+          "a": "2048",
+          "b": "1024",
+          "c": "17"
+        },
+        "lhsValue": "H=3, K_tot=0",
+        "rhsValue": "H=3, K_tot=0, bound=2050",
+        "holds": true
+      }
+    ],
+    "verifiedByRules": true
+  },
+  "sparseTcb": {
+    "checker": "XILONAI-MINIMAL-TCB/1.0",
+    "verified": true,
+    "checksPerformed": 10,
+    "failedChecks": [],
+    "details": "TCB a auditat 10 condiții simbolice și BigInt + referințe la reguli Lean 4 verificate."
+  },
+  "ratioReduction": {
+    "originalNumerator": [
+      {
+        "nExpr": "2n",
+        "kExpr": "n",
+        "nVal": "20000",
+        "kVal": "10000"
+      },
+      {
+        "nExpr": "n",
+        "kExpr": "r",
+        "nVal": "10000",
+        "kVal": "3125"
+      }
+    ],
+    "originalDenominator": [
+      {
+        "nExpr": "n",
+        "kExpr": "n-r",
+        "nVal": "10000",
+        "kVal": "6875"
+      },
+      {
+        "nExpr": "n+1",
+        "kExpr": "1",
+        "nVal": "10001",
+        "kVal": "1"
+      }
+    ],
+    "commonFactorsCancelled": 1,
+    "reducedNumeratorCount": 1,
+    "reducedDenominatorCount": 1,
+    "padicCarryBalanceByPrime": {
+      "2": {
+        "deltaCarries": 5,
+        "exactLegendreMatch": true
+      },
+      "3": {
+        "deltaCarries": 4,
+        "exactLegendreMatch": true
+      },
+      "5": {
+        "deltaCarries": 1,
+        "exactLegendreMatch": true
+      },
+      "7": {
+        "deltaCarries": 2,
+        "exactLegendreMatch": true
+      },
+      "11": {
+        "deltaCarries": 3,
+        "exactLegendreMatch": true
+      }
+    },
+    "divisibleInIntegersForAnalyzedPrimes": true
+  },
+  "discovery": {
+    "invariants": [
+      {
+        "id": "INV-KUMMER-CARRY-LAW",
+        "name": "Conservarea transporturilor binare (Kummer binară)",
+        "symbolicLaw": "∀ x, y ∈ ℕ : H(x + y) + K(x, y) = H(x) + H(y)",
+        "category": "CARRY_INVARIANT",
+        "provenUniversallyInLean4": true,
+        "lean4TheoremName": "XilonaiRules.kummer_binary_carry_conservation",
+        "empiricalVerificationCount": 7,
+        "counterexamplesFound": 0,
+        "epistemicStatus": "DEMONSTRATED_UNIVERSAL_RULE",
+        "evidence": "7/7 perechi BigInt + demonstrație universală în Lean 4.14.0."
+      },
+      {
+        "id": "INV-DOUBLING-SELF-CARRY",
+        "name": "Legea transportului la dublare în lanțuri de adunare",
+        "symbolicLaw": "∀ a ∈ ℕ : K(a, a) = H(a) ∧ H(2a) = H(a)",
+        "category": "STRUCTURAL_CHAIN_LEMMA",
+        "provenUniversallyInLean4": true,
+        "lean4TheoremName": "XilonaiRules.carryCount_self",
+        "empiricalVerificationCount": 6,
+        "counterexamplesFound": 0,
+        "epistemicStatus": "DEMONSTRATED_UNIVERSAL_RULE",
+        "evidence": "6/6 cazuri până la 2^300-1 + demonstrație universală în Lean 4.14.0."
+      },
+      {
+        "id": "INV-DISJOINT-BIT-ZERO-CARRY",
+        "name": "Aditivitate exactă pe suport binar disjunct",
+        "symbolicLaw": "∀ x, y ∈ ℕ : (x ∧ y = 0) ⇒ K(x, y) = 0 ∧ H(x + y) = H(x) + H(y)",
+        "category": "CARRY_INVARIANT",
+        "provenUniversallyInLean4": true,
+        "lean4TheoremName": "XilonaiRules.hamming_add_of_zero_carries",
+        "empiricalVerificationCount": 3,
+        "counterexamplesFound": 0,
+        "epistemicStatus": "DEMONSTRATED_UNIVERSAL_RULE",
+        "evidence": "3/3 perechi disjuncte (până la 2^256) + teoremă universală Lean 4."
+      },
+      {
+        "id": "INV-MERSENNE-CASCADE",
+        "name": "Cascadă completă de transport pe 2^k - 1 + 1",
+        "symbolicLaw": "∀ k ≥ 1 : K(2^k - 1, 1) = k ∧ H(2^k) = 1",
+        "category": "CARRY_INVARIANT",
+        "provenUniversallyInLean4": false,
+        "lean4TheoremName": "XilonaiRules.hamming_mersenne (parțial)",
+        "empiricalVerificationCount": 6,
+        "counterexamplesFound": 0,
+        "epistemicStatus": "EMPIRICAL_UNBOUNDED_CHECK",
+        "evidence": "Verificat exact pentru k ∈ {4,16,64,128,256,512} (până la cascadă de 512 biți); lanț test: 3 pași verificați."
+      },
+      {
+        "id": "INV-NAIVE-LINEAR-2S-REFUTED",
+        "name": "Infirmarea relației liniare H(n) ≤ 2·s(n)",
+        "symbolicLaw": "∃ n = 2^k - 1 : H(n) > 2 · s(n) (ex. k ≥ 8)",
+        "category": "COUNTEREXAMPLE_BOUND",
+        "provenUniversallyInLean4": false,
+        "lean4TheoremName": null,
+        "empiricalVerificationCount": 15,
+        "counterexamplesFound": 9,
+        "epistemicStatus": "REFUTED_HYPOTHESIS",
+        "evidence": "n = 2^8-1 = 255: H(n)=8 > 2*s_upper=6"
+      }
+    ],
+    "promotedLemmas": [
+      {
+        "id": "LEM-UNIVERSAL-DOUBLING-SELF-CARRY",
+        "name": "Invarianța ponderii și egalitatea transport-pondere la dublare K(a,a)=H(a)",
+        "domain": "ADDITION_CHAIN",
+        "formalStatement": "∀ a : Nat, carryCount a a 0 = hammingWeight a ∧ hammingWeight (2 * a) = hammingWeight a",
+        "proofMethod": "Formalizare universală în Lean 4.14.0 (Init) fără sorry/axiom",
+        "verifiedIndependently": true,
+        "classification": "BINGO INTERMEDIAR",
+        "epistemicCategory": "DEMONSTRATED_MATHEMATICAL"
+      },
+      {
+        "id": "LEM-UNIVERSAL-BRAUER-BLOCK",
+        "name": "Identitatea algebrică universală de ridicare pe blocuri Brauer",
+        "domain": "ADDITION_CHAIN",
+        "formalStatement": "∀ k d : Nat, (2 ^ k - 1) * 2 ^ d + (2 ^ d - 1) = 2 ^ (k + d) - 1",
+        "proofMethod": "Formalizare universală în Lean 4.14.0 (Init) fără sorry/axiom",
+        "verifiedIndependently": true,
+        "classification": "BINGO INTERMEDIAR",
+        "epistemicCategory": "DEMONSTRATED_MATHEMATICAL"
+      }
+    ],
+    "promotedConjectures": [
+      {
+        "id": "CONJ-SYM-CARRY-CASCADE-STAR",
+        "statement": "Într-un lanț stea optim pentru 2^k - 1, suma ponderilor Hamming ale termenilor adăugați la pașii non-dublare minus suma transporturilor totale egalează exact k - 1.",
+        "family": "Symbolic Addition Chains",
+        "status": "PROVEN_CONSTRUCTIVE",
+        "classification": "BINGO INTERMEDIAR",
+        "epistemicCategory": "DEMONSTRATED_MATHEMATICAL",
+        "testedRange": "k = 2..512 (ridicare constructivă) + identitate telescopică universală",
+        "counterexample": null,
+        "proofOrEvidence": "Decurge direct prin telescopare din identitatea H(a_t) = H(a_{t-1}) + H(a_{j_t}) - K(a_{t-1}, a_{j_t}), cu H(a_0)=1 și H(2^k-1)=k.",
+        "createdAt": "2026-12-10T09:54:39.139Z"
+      }
+    ]
+  }
+}

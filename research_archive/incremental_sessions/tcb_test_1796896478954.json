@@ -1,0 +1,43 @@
+{
+  "sessionId": "tcb_test_1796896478954",
+  "problemHash": "66834de0e7ab70d0dc229d5564a4f056bce7c76799e63d9017429e0ae6739dc3",
+  "numVars": 12,
+  "numBaseClauses": 22,
+  "status": "UNSAT",
+  "model": null,
+  "totalConflicts": 7,
+  "reusedCertifiedBranches": 0,
+  "nodes": {
+    "node_root": {
+      "nodeId": "node_root",
+      "parentId": null,
+      "decisionLiteral": null,
+      "decisionLevel": 0,
+      "status": "CERTIFIED_UNSAT",
+      "learnedClausesCount": 6,
+      "rupSteps": [
+        "-5 12 9 0",
+        "-3 0",
+        "-9 5 0",
+        "-4 9 0",
+        "-8 12 0",
+        "5 0",
+        "0"
+      ],
+      "childrenIds": []
+    }
+  },
+  "rootId": "node_root",
+  "openQueue": [],
+  "globalLearnedClauses": [],
+  "globalRupSteps": [
+    "-5 12 9 0",
+    "-3 0",
+    "-9 5 0",
+    "-4 9 0",
+    "-8 12 0",
+    "5 0",
+    "0"
+  ],
+  "updatedAt": "2026-12-10T09:54:38.959Z"
+}

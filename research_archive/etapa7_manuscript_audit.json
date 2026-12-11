@@ -1,0 +1,129 @@
+{
+  "timestamp": "2026-12-10T17:13:02.885Z",
+  "manuscriptsAudited": 6,
+  "manuscriptsPassed": 6,
+  "totalLeanReferencesChecked": 59,
+  "totalDiscrepancies": 0,
+  "allPassed": true,
+  "items": [
+    {
+      "filename": "manuscript_01_sierpinski_5n_mod1260_mordell.md",
+      "wordCount": 575,
+      "referencedLeanTheorems": [
+        "XilonaiEtapa6.sierpinski_5n_complete_mod1260_reduction",
+        "XilonaiEtapa6.sierpinski_rule_14_11",
+        "XilonaiEtapa6.sierpinski_rule_20_11",
+        "XilonaiEtapa6.sierpinski_rule_210_61",
+        "XilonaiEtapa6.sierpinski_rule_30_11",
+        "XilonaiEtapa6.sierpinski_rule_45_16",
+        "XilonaiEtapa6.sierpinski_rule_45_31",
+        "XilonaiEtapa6.sierpinski_rule_70_31",
+        "XilonaiEtapa6.sierpinski_rule_70_41",
+        "XilonaiEtapa6.sierpinski_rule_70_51",
+        "egyptian5_R1_universal",
+        "egyptian5_R2_universal",
+        "erdos_straus_mod24_eq17_egyptian3",
+        "erdos_straus_mod24_eq17_universal",
+        "sierpinski_1260_grid_exhaustive",
+        "sierpinski_5n_complete_mod1260_reduction"
+      ],
+      "missingOrInvalidLeanTheorems": [],
+      "discrepancies": [],
+      "literaturePriorityHonest": true,
+      "passed": true
+    },
+    {
+      "filename": "manuscript_02_bsw_cut_parity_cyclic_tseitin_zm.md",
+      "wordCount": 427,
+      "referencedLeanTheorems": [
+        "XilonaiEtapa6.cyclic_tseitin_nonzero_charge_unsat_universal",
+        "XilonaiEtapa6.tseitin_subgraph_cut_parity_invariant",
+        "cyclic_tseitin_nonzero_charge_unsat_universal",
+        "tseitin_subgraph_cut_parity_invariant"
+      ],
+      "missingOrInvalidLeanTheorems": [],
+      "discrepancies": [],
+      "literaturePriorityHonest": true,
+      "passed": true
+    },
+    {
+      "filename": "manuscript_03_spdr_nonstar_addition_chains.md",
+      "wordCount": 514,
+      "referencedLeanTheorems": [
+        "XilonaiEtapa7.spdr_universal_doubling_extension",
+        "spdr_chain_step_identity",
+        "spdr_doubling_prefix_reuse",
+        "spdr_nonstar_12509_family",
+        "spdr_nonstar_scholz_criterion"
+      ],
+      "missingOrInvalidLeanTheorems": [],
+      "discrepancies": [],
+      "literaturePriorityHonest": true,
+      "passed": true
+    },
+    {
+      "filename": "manuscript_04_sierpinski_5n_mod278460_impossibility.md",
+      "wordCount": 852,
+      "referencedLeanTheorems": [
+        "XilonaiEtapa7.egyptian3_of_r1_affine",
+        "XilonaiEtapa7.egyptian3_of_r2_affine",
+        "XilonaiEtapa7.erdos_straus_mod4_eq2_egyptian3",
+        "XilonaiEtapa7.erdos_straus_mod8_eq5_egyptian3",
+        "XilonaiEtapa7.sierpinski_5n_mod1260_eq1_mod278460_reduction",
+        "XilonaiEtapa7.sierpinski_linear_pair_remainder_nonpos",
+        "XilonaiEtapa7.sierpinski_mod16380_10081",
+        "XilonaiEtapa7.sierpinski_mod16380_11341",
+        "XilonaiEtapa7.sierpinski_mod16380_12601",
+        "XilonaiEtapa7.sierpinski_mod16380_2521",
+        "XilonaiEtapa7.sierpinski_mod16380_3781",
+        "XilonaiEtapa7.sierpinski_mod16380_7561",
+        "XilonaiEtapa7.sierpinski_mod1_no_r1_r2_covering",
+        "XilonaiEtapa7.sierpinski_mod21420_12601",
+        "XilonaiEtapa7.sierpinski_mod21420_1261",
+        "XilonaiEtapa7.sierpinski_mod21420_15121",
+        "XilonaiEtapa7.sierpinski_mod21420_16381",
+        "XilonaiEtapa7.sierpinski_mod21420_17641",
+        "XilonaiEtapa7.sierpinski_mod21420_18901",
+        "XilonaiEtapa7.sierpinski_mod21420_20161",
+        "XilonaiEtapa7.sierpinski_mod21420_6301",
+        "XilonaiEtapa7.sierpinski_mod21420_7561",
+        "XilonaiEtapa7.sierpinski_n_eq1_impossible"
+      ],
+      "missingOrInvalidLeanTheorems": [],
+      "discrepancies": [],
+      "literaturePriorityHonest": true,
+      "passed": true
+    },
+    {
+      "filename": "manuscript_05_bsw_general_zm_tseitin_resolution_lean4.md",
+      "wordCount": 521,
+      "referencedLeanTheorems": [
+        "XilonaiEtapa7.bsw_cyclic_tseitin_width_lower_bound",
+        "XilonaiEtapa7.bsw_midpoint_descent",
+        "XilonaiEtapa7.connected_proper_subset_sat",
+        "XilonaiEtapa7.farkas_multi_row_unsat_universal",
+        "XilonaiEtapa7.flow_transport_along_path",
+        "XilonaiEtapa7.minimal_force_contains_cut",
+        "XilonaiEtapa7.resolution_bsw_width_lower_bound"
+      ],
+      "missingOrInvalidLeanTheorems": [],
+      "discrepancies": [],
+      "literaturePriorityHonest": true,
+      "passed": true
+    },
+    {
+      "filename": "manuscript_06_spdr_universal_all_k_hansen_clift.md",
+      "wordCount": 578,
+      "referencedLeanTheorems": [
+        "XilonaiEtapa7.spdr_clift12509_all_k",
+        "XilonaiEtapa7.spdr_compile_valid_and_exact",
+        "XilonaiEtapa7.spdr_universal_doubling_extension",
+        "spdr_universal_doubling_extension"
+      ],
+      "missingOrInvalidLeanTheorems": [],
+      "discrepancies": [],
+      "literaturePriorityHonest": true,
+      "passed": true
+    }
+  ]
+}

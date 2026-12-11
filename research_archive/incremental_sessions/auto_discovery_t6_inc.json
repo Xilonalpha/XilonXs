@@ -1,0 +1,123 @@
+{
+  "sessionId": "auto_discovery_t6_inc",
+  "problemHash": "9e10162ef32ac6ca0be4c2e299175527687aeb084a9f747936fbc044d09cd1b0",
+  "numVars": 9,
+  "numBaseClauses": 24,
+  "status": "UNSAT",
+  "model": null,
+  "totalConflicts": 26,
+  "reusedCertifiedBranches": 0,
+  "nodes": {
+    "node_root": {
+      "nodeId": "node_root",
+      "parentId": null,
+      "decisionLiteral": null,
+      "decisionLevel": 0,
+      "status": "OPEN",
+      "learnedClausesCount": 0,
+      "rupSteps": [],
+      "childrenIds": [
+        "node_root_L1",
+        "node_root_R1"
+      ]
+    },
+    "node_root_L1": {
+      "nodeId": "node_root_L1",
+      "parentId": "node_root",
+      "decisionLiteral": 1,
+      "decisionLevel": 1,
+      "status": "CERTIFIED_UNSAT",
+      "learnedClausesCount": 7,
+      "rupSteps": [
+        "3 6 -9 7 2 -1 0",
+        "2 6 7 -1 0",
+        "3 6 9 7 -2 -1 0",
+        "6 -1 0",
+        "3 -9 2 -1 0",
+        "2 -1 0",
+        "3 -1 0",
+        "-1 0"
+      ],
+      "childrenIds": []
+    },
+    "node_root_R1": {
+      "nodeId": "node_root_R1",
+      "parentId": "node_root",
+      "decisionLiteral": -1,
+      "decisionLevel": 1,
+      "status": "OPEN",
+      "learnedClausesCount": 0,
+      "rupSteps": [],
+      "childrenIds": [
+        "node_root_R1_L6",
+        "node_root_R1_R6"
+      ]
+    },
+    "node_root_R1_L6": {
+      "nodeId": "node_root_R1_L6",
+      "parentId": "node_root_R1",
+      "decisionLiteral": 6,
+      "decisionLevel": 2,
+      "status": "CERTIFIED_UNSAT",
+      "learnedClausesCount": 3,
+      "rupSteps": [
+        "3 9 2 1 -6 0",
+        "2 1 -6 0",
+        "3 1 -6 0",
+        "1 -6 0"
+      ],
+      "childrenIds": []
+    },
+    "node_root_R1_R6": {
+      "nodeId": "node_root_R1_R6",
+      "parentId": "node_root_R1",
+      "decisionLiteral": -6,
+      "decisionLevel": 2,
+      "status": "CERTIFIED_UNSAT",
+      "learnedClausesCount": 3,
+      "rupSteps": [
+        "3 9 2 1 6 0",
+        "2 1 6 0",
+        "3 1 6 0",
+        "1 6 0"
+      ],
+      "childrenIds": []
+    }
+  },
+  "rootId": "node_root",
+  "openQueue": [],
+  "globalLearnedClauses": [
+    [
+      1,
+      6
+    ],
+    [
+      1,
+      -6
+    ],
+    [
+      -1
+    ]
+  ],
+  "globalRupSteps": [
+    "3 9 2 1 6 0",
+    "2 1 6 0",
+    "3 1 6 0",
+    "1 6 0",
+    "3 9 2 1 -6 0",
+    "2 1 -6 0",
+    "3 1 -6 0",
+    "1 -6 0",
+    "3 6 -9 7 2 -1 0",
+    "2 6 7 -1 0",
+    "3 6 9 7 -2 -1 0",
+    "6 -1 0",
+    "3 -9 2 -1 0",
+    "2 -1 0",
+    "3 -1 0",
+    "-1 0",
+    "1 0",
+    "0"
+  ],
+  "updatedAt": "2026-12-10T09:40:16.524Z"
+}

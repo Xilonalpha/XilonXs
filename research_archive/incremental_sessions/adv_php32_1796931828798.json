@@ -1,0 +1,33 @@
+{
+  "sessionId": "adv_php32_1796931828798",
+  "problemHash": "c385f3aaaa911e67573dd29824b9e25d55f2eab5ab622cc8c1ced47f0d982642",
+  "numVars": 6,
+  "numBaseClauses": 9,
+  "status": "UNSAT",
+  "model": null,
+  "totalConflicts": 2,
+  "reusedCertifiedBranches": 0,
+  "nodes": {
+    "node_root": {
+      "nodeId": "node_root",
+      "parentId": null,
+      "decisionLiteral": null,
+      "decisionLevel": 0,
+      "status": "CERTIFIED_UNSAT",
+      "learnedClausesCount": 1,
+      "rupSteps": [
+        "-2 0",
+        "0"
+      ],
+      "childrenIds": []
+    }
+  },
+  "rootId": "node_root",
+  "openQueue": [],
+  "globalLearnedClauses": [],
+  "globalRupSteps": [
+    "-2 0",
+    "0"
+  ],
+  "updatedAt": "2026-12-10T19:43:48.802Z"
+}

@@ -1,0 +1,159 @@
+{
+  "generatedAt": "2026-12-10T19:43:12.377Z",
+  "totalChecks": 25,
+  "passedChecks": 25,
+  "failedChecks": 0,
+  "allPassed": true,
+  "checks": [
+    {
+      "part": "PART_B_PC_VERIFIER",
+      "name": "PC(F2) derives 1=0 with full proof certificate verified by standalone verifier",
+      "passed": true,
+      "detail": "status=UNSAT, verified=true, steps=9"
+    },
+    {
+      "part": "PART_B_PC_VERIFIER",
+      "name": "Standalone pcProofVerifier accepts valid PC(F2) certificate",
+      "passed": true,
+      "detail": "Demonstrație Polynomial Calculus (F2) verificată independent cap-coadă: 9 pași algebrici, grad max 2, 0 reduceri booleene x_i^2=x_i, contradicție finală 1 = 0 confirmată."
+    },
+    {
+      "part": "PART_B_PC_VERIFIER",
+      "name": "Standalone verifier REJECTS tampered final polynomial",
+      "passed": true,
+      "detail": "SHA-256 al certificatului Polynomial Calculus nu corespunde pașilor algebrici (posibilă alterare)."
+    },
+    {
+      "part": "PART_B_PC_VERIFIER",
+      "name": "Standalone verifier REJECTS corrupted SHA-256 digest",
+      "passed": true,
+      "detail": "SHA-256 al certificatului Polynomial Calculus nu corespunde pașilor algebrici (posibilă alterare)."
+    },
+    {
+      "part": "PART_B_PC_VERIFIER",
+      "name": "Standalone verifier REJECTS proof applied to mismatched SAT CNF",
+      "passed": true,
+      "detail": "Eroare la verificarea independentă PC: Literalii clauzei 3 nu coincid cu formula DIMACS sursă."
+    },
+    {
+      "part": "PART_B_PC_VERIFIER",
+      "name": "PC(Q) derives 1=0 with exact BigInt rational proof verified independently",
+      "passed": true,
+      "detail": "status=UNSAT, verified=true, steps=11"
+    },
+    {
+      "part": "PART_B_PC_VERIFIER",
+      "name": "solveHybridAdaptive produces verified result (never unverified summary stub)",
+      "passed": true,
+      "detail": "strategy=F2_GAUSSIAN_XOR, verified=true"
+    },
+    {
+      "part": "PART_C_CROSS_SYSTEM_TRANSFER",
+      "name": "CNF→LP explicitly separates Boolean {0,1}^n equivalence from rational [0,1]^n LP relaxation",
+      "passed": true,
+      "detail": "scope=BOOLEAN_RESTRICTION_OF_RATIONAL_LP_RELAXATION, lpStatus=FEASIBLE"
+    },
+    {
+      "part": "PART_C_CROSS_SYSTEM_TRANSFER",
+      "name": "Large formula (n=20 > 8) uses structural algebraic + 256-sample semantic verification (never blind true)",
+      "passed": true,
+      "detail": "lpChecks=Large_Formula_PerClause_Algebraic_And_256Sample_Boolean_Semantic_Check,Rational_LP_Relaxation_Scope_Disclosure"
+    },
+    {
+      "part": "PART_C_CROSS_SYSTEM_TRANSFER",
+      "name": "Incomplete Lean 4 transfer (proofComplete=false) strictly returns preservedEquivalence=false",
+      "passed": true,
+      "detail": "proofComplete=false, preserved=false"
+    },
+    {
+      "part": "PART_C_CROSS_SYSTEM_TRANSFER",
+      "name": "Complete Lean 4 transfer (proofComplete=true, n<=8) compiles and verifies in Lean 4.14.0",
+      "passed": true,
+      "detail": "proofComplete=true, preserved=true"
+    },
+    {
+      "part": "PART_C_CROSS_SYSTEM_TRANSFER",
+      "name": "Formal symmetry reduction independently verifies literal-swap automorphisms and lex-leader clauses",
+      "passed": true,
+      "detail": "symSwaps=2, lexClauses=2, php3Preserved=true"
+    },
+    {
+      "part": "PART_D_PROOF_COMPLEXITY_COMPARATOR",
+      "name": "Zero hardcoded prose constants (no 1.008 / 2.298), asymptotic extrapolation explicitly forbidden",
+      "passed": true,
+      "detail": "rows=18, units=5"
+    },
+    {
+      "part": "PART_D_PROOF_COMPLEXITY_COMPARATOR",
+      "name": "BSW indicator uses natural logarithm base e: ln(S) * n / max(1, w_max - w_0)^2",
+      "passed": true,
+      "detail": "family=PHP_n^{n+1}(3), bsw=23.3509, w0=3, wmax=3"
+    },
+    {
+      "part": "PART_E_AUTONOMOUS_RETRY_AND_PROVENANCE",
+      "name": "Full 64-char SHA-256 problemHash in TheoremDependencyGraph",
+      "passed": true,
+      "detail": "hashLen=64"
+    },
+    {
+      "part": "PART_E_AUTONOMOUS_RETRY_AND_PROVENANCE",
+      "name": "Failure registry skips identical conditions BUT automatically retries on higher budget / new algorithmVersion / new lemmas",
+      "passed": true,
+      "detail": "same=true, budget=false, alg=false, lemmas=false"
+    },
+    {
+      "part": "PART_E_AUTONOMOUS_RETRY_AND_PROVENANCE",
+      "name": "DAG cache reuses valid PC(F2) proof ONLY after standalone pcProofVerifier check",
+      "passed": true,
+      "detail": "reused=true, reverified=true"
+    },
+    {
+      "part": "PART_E_AUTONOMOUS_RETRY_AND_PROVENANCE",
+      "name": "maxPhasesPerRun enforced + explicit MANUAL_PRIOR_KNOWLEDGE vs AUTONOMOUS_DISCOVERY provenance",
+      "passed": true,
+      "detail": "partial=2, manual=3, autoDisc=2, autoRef=3"
+    },
+    {
+      "part": "PART_A_SIERPINSKI_CORE42_LAURENT",
+      "name": "ALL 42/42 Core42 individual solutions exported & triple-verified (BigInt + Z3 + cvc5)",
+      "passed": true,
+      "detail": "core42=42, triple=true"
+    },
+    {
+      "part": "PART_A_SIERPINSKI_CORE42_LAURENT",
+      "name": "ALL 55,296 coprime classes mod 278460 certified (55,254 covered + 42 Core42)",
+      "passed": true,
+      "detail": "total=55296, covered=55254, core42=42"
+    },
+    {
+      "part": "PART_A_SIERPINSKI_CORE42_LAURENT",
+      "name": "Extended lifted density 99.982205% (= 684166229/684288000) independently verified via BigInt + Python",
+      "passed": true,
+      "detail": "pct=99.982205, frac=684166229/684288000"
+    },
+    {
+      "part": "PART_A_SIERPINSKI_CORE42_LAURENT",
+      "name": "New infinite parametric divisor families discovered & strictly separated from individual witnesses",
+      "passed": true,
+      "detail": "families=8, unionHit=38/42"
+    },
+    {
+      "part": "PART_A_SIERPINSKI_CORE42_LAURENT",
+      "name": "Complete Z[k] Laurent / divisor-pairing counterexample searches found 0 counterexamples",
+      "passed": true,
+      "detail": "{\"divisorPairingSearchMaxQ0\":2000,\"divisorPairingCounterexamplesFound\":0,\"type2SmallDegreePolyCandidatesTested\":96,\"type2CounterexamplesFound\":0,\"type1PoleCancellationCandidatesTested\":10125,\"type1CounterexamplesFound\":0,\"zeroConstantTermLaurentExamplesTested\":7680,\"zeroConstantTermCounterexamplesFound\":0}"
+    },
+    {
+      "part": "PART_F_LEAN_AND_DIFF_REPORT",
+      "name": "All Lean 4 files compile cleanly, 0 sorryAx, 0 custom axioms, 57 central theorems (including complete Z[k] proof)",
+      "passed": true,
+      "detail": "total=311, central=57, sorry=0"
+    },
+    {
+      "part": "PART_F_LEAN_AND_DIFF_REPORT",
+      "name": "Honest classification BINGO INTERMEDIAR, 0 manuscript discrepancies, valid OMXF, and Etapa 9 vs Etapa 8 Diff Report generated",
+      "passed": true,
+      "detail": "class=BINGO INTERMEDIAR, manuscripts=11/11, omxf=true"
+    }
+  ]
+}

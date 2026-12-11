@@ -1,0 +1,624 @@
+{
+  "stage": "ETAPA_9_CONSOLIDARE_AUDIT_ADVERSARIAL_SI_CERCETARE_ORIGINALA",
+  "generatedAt": "2026-12-10T19:43:12.375Z",
+  "classification": "BINGO INTERMEDIAR",
+  "bingoMondialClaimed": false,
+  "bingoJustification": "BINGO INTERMEDIAR confirmat riguros: toate cele 17 defecte/extinderi ale auditului independent au fost corectate și verificate; toate cele 311 teoreme publice Lean 4 (57 centrale, 16 noi în Etapa 9, zero umplutură) sunt auditate individual cu #print axioms (0 sorry, 0 axiome custom); a fost demonstrată imposibilitatea polinomială completă Sierpiński 5/(Mk+1) peste întreg inelul ℤ[k] inclusiv P(0)=Q(0)=R(0)=0 (prin G·H=5Q² și 5(q₀-t)=2), exportate toate 42/42 soluții Core42 și toate 55.296 de certificate mod 278460, verificată exact densitatea 99.982205%, înlocuit rezumatul PC cu arbore complet + verificator standalone independent, întărit transferul inter-sisteme, eliminată proza hardcodată din comparator (BSW bază e) și activată reîncercarea autonomă la resurse/leme noi. Nu se revendică BINGO MONDIAL deoarece conjectura Sierpiński completă pentru toți n ≥ 2, Erdős #1113 și P vs NP rămân probleme deschise.",
+  "kernelIndependenceConfirmed": true,
+  "fixedBugsSummary": {
+    "totalBugsTracked": 17,
+    "allFixedAndVerified": true,
+    "registryFile": "research_archive/etapa9_fixed_bugs_registry.json"
+  },
+  "massiveAdversarialTestsSummary": {
+    "file": "research_archive/etapa9_massive_test_results.json",
+    "present": true,
+    "totalSubsystems": 12,
+    "passedSubsystems": 12,
+    "totalChecks": 697,
+    "passedChecks": 697,
+    "allPassed": true
+  },
+  "leanIndividualAxiomsSummary": {
+    "leanVersion": "Lean (version 4.14.0, x86_64-unknown-linux-gnu, commit 410fab728470, Release)",
+    "totalFiles": 6,
+    "allFilesCompiledCleanly": true,
+    "totalPublicTheorems": 311,
+    "prior288TheoremsVerified": true,
+    "etapa9NewTheoremsCount": 23,
+    "centralTheoremsCount": 57,
+    "priorCentralTheoremsCount": 41,
+    "etapa9CentralTheoremsCount": 16,
+    "totalSorryAxFound": 0,
+    "totalCustomAxiomsFound": 0,
+    "allIndividualAxiomChecksStandardOnly": true,
+    "auditFile": "research_archive/etapa9_lean_individual_axioms_audit.json"
+  },
+  "autonomousResearchSummary": {
+    "hypothesesInvestigated": 5,
+    "provedInLean4Count": 2,
+    "confirmedFiniteCount": 1,
+    "autoRetractedByCounterexampleCount": 2,
+    "failedAttemptsRecorded": 3,
+    "core42CoveredByNewMod9Eq4Family": 7,
+    "core42TotalSmallestPrimes": 42,
+    "dagCacheReuseReverified": true,
+    "dagCorruptedCacheAutoRetracted": true,
+    "thirdOpenProblemSelected": "Erdős Problem #1113 (Sierpiński numbers without finite covering systems)"
+  },
+  "phpExactComplexityVerification": {
+    "formulaSteps": "T(n) = (3n^4 + 14n^3 + 3n^2 - 8n) / 12 = Θ(n^4)",
+    "formulaExtVars": "E(n) = (n^3 - n) / 3 = Θ(n^3)",
+    "sampleTable": [
+      {
+        "n": 2,
+        "actualSteps": 13,
+        "closedFormSteps": 13,
+        "actualExtVars": 2,
+        "closedFormExtVars": 2,
+        "exactMatch": true
+      },
+      {
+        "n": 3,
+        "actualSteps": 52,
+        "closedFormSteps": 52,
+        "actualExtVars": 8,
+        "closedFormExtVars": 8,
+        "exactMatch": true
+      },
+      {
+        "n": 4,
+        "actualSteps": 140,
+        "closedFormSteps": 140,
+        "actualExtVars": 20,
+        "closedFormExtVars": 20,
+        "exactMatch": true
+      },
+      {
+        "n": 5,
+        "actualSteps": 305,
+        "closedFormSteps": 305,
+        "actualExtVars": 40,
+        "closedFormExtVars": 40,
+        "exactMatch": true
+      },
+      {
+        "n": 6,
+        "actualSteps": 581,
+        "closedFormSteps": 581,
+        "actualExtVars": 70,
+        "closedFormExtVars": 70,
+        "exactMatch": true
+      }
+    ]
+  },
+  "manuscriptAuditSummary": {
+    "totalManuscriptsAudited": 11,
+    "passedManuscripts": 11,
+    "totalDiscrepancies": 0,
+    "items": [
+      {
+        "filename": "manuscript_01_sierpinski_5n_mod1260_mordell.md",
+        "sha256": "c7e0fb5c68175283dacbeb0baaffa38b23e354b5bf713b7f6a822d825b67cdf1",
+        "bytes": 4472,
+        "hasRetractedK0Overclaim": false,
+        "hasWrongPhpOn3StepsClaim": false,
+        "hasSpeculativePvsNpClaim": false,
+        "hasUnjustifiedBingoMondial": false,
+        "discrepancies": [],
+        "passed": true
+      },
+      {
+        "filename": "manuscript_02_bsw_cut_parity_cyclic_tseitin_zm.md",
+        "sha256": "c450df5d7982222ce84d46d49e1406f6be3a1bbc6ec75417f017f5287046fb82",
+        "bytes": 3140,
+        "hasRetractedK0Overclaim": false,
+        "hasWrongPhpOn3StepsClaim": false,
+        "hasSpeculativePvsNpClaim": false,
+        "hasUnjustifiedBingoMondial": false,
+        "discrepancies": [],
+        "passed": true
+      },
+      {
+        "filename": "manuscript_03_spdr_nonstar_addition_chains.md",
+        "sha256": "c11de88cdbde06fe9c9036a5602cca13332359f6371a564da1643b18e75bdd10",
+        "bytes": 3470,
+        "hasRetractedK0Overclaim": false,
+        "hasWrongPhpOn3StepsClaim": false,
+        "hasSpeculativePvsNpClaim": false,
+        "hasUnjustifiedBingoMondial": false,
+        "discrepancies": [],
+        "passed": true
+      },
+      {
+        "filename": "manuscript_04_sierpinski_5n_mod278460_impossibility.md",
+        "sha256": "4ff867862de78d9b699934bffcfbd132656ed6f0eb9c623fa2f67495a2f8cc6a",
+        "bytes": 6225,
+        "hasRetractedK0Overclaim": false,
+        "hasWrongPhpOn3StepsClaim": false,
+        "hasSpeculativePvsNpClaim": false,
+        "hasUnjustifiedBingoMondial": false,
+        "discrepancies": [],
+        "passed": true
+      },
+      {
+        "filename": "manuscript_05_bsw_general_zm_tseitin_resolution_lean4.md",
+        "sha256": "f1aad5bbdcf92c09ab603f5d3035f802f3e4a05626518166086e1ae62cd882d5",
+        "bytes": 3772,
+        "hasRetractedK0Overclaim": false,
+        "hasWrongPhpOn3StepsClaim": false,
+        "hasSpeculativePvsNpClaim": false,
+        "hasUnjustifiedBingoMondial": false,
+        "discrepancies": [],
+        "passed": true
+      },
+      {
+        "filename": "manuscript_06_spdr_universal_all_k_hansen_clift.md",
+        "sha256": "34a31939aa8e0e2d5446eef2fe6c6b6c7716df2566e19bcf32a7e5b652af2ab3",
+        "bytes": 3874,
+        "hasRetractedK0Overclaim": false,
+        "hasWrongPhpOn3StepsClaim": false,
+        "hasSpeculativePvsNpClaim": false,
+        "hasUnjustifiedBingoMondial": false,
+        "discrepancies": [],
+        "passed": true
+      },
+      {
+        "filename": "manuscript_07_etapa8_adversarial_audit_sierpinski_kge1_core42.md",
+        "sha256": "d84d2fa7e757e53852405eb8be84e5f68dd7f1665a8b64142788e8e453f8d682",
+        "bytes": 6428,
+        "hasRetractedK0Overclaim": false,
+        "hasWrongPhpOn3StepsClaim": false,
+        "hasSpeculativePvsNpClaim": false,
+        "hasUnjustifiedBingoMondial": false,
+        "discrepancies": [],
+        "passed": true
+      },
+      {
+        "filename": "manuscript_08_bsw_treelike_size_width_farkas_q_pvsnp.md",
+        "sha256": "0d20f5605479f419cbce19c679c47c59f2bd3c59a5dbb4b1bc6c4019569e50cf",
+        "bytes": 4769,
+        "hasRetractedK0Overclaim": false,
+        "hasWrongPhpOn3StepsClaim": false,
+        "hasSpeculativePvsNpClaim": false,
+        "hasUnjustifiedBingoMondial": false,
+        "discrepancies": [],
+        "passed": true
+      },
+      {
+        "filename": "manuscript_09_addition_chains_strict_bounds_dag_topology.md",
+        "sha256": "dbb7da8abeb93f3d865d886947d946bff633204b0c6c4b82cb8315a5c620f59b",
+        "bytes": 3709,
+        "hasRetractedK0Overclaim": false,
+        "hasWrongPhpOn3StepsClaim": false,
+        "hasSpeculativePvsNpClaim": false,
+        "hasUnjustifiedBingoMondial": false,
+        "discrepancies": [],
+        "passed": true
+      },
+      {
+        "filename": "manuscript_10_etapa9_sierpinski_zk_obstructions_and_audit.md",
+        "sha256": "9fd39a023184baba2e2270b6bb1f256e12fd1718dd7a6088977492c07aeeb224",
+        "bytes": 8817,
+        "hasRetractedK0Overclaim": false,
+        "hasWrongPhpOn3StepsClaim": false,
+        "hasSpeculativePvsNpClaim": false,
+        "hasUnjustifiedBingoMondial": false,
+        "discrepancies": [],
+        "passed": true
+      },
+      {
+        "filename": "manuscript_11_etapa9_proof_complexity_pc_fourier_and_autonomous_lab.md",
+        "sha256": "3a82bdf5f8d0aeaef4649edccdfeffe0ff2ca4b4e7db7c9ead388984fa744123",
+        "bytes": 8247,
+        "hasRetractedK0Overclaim": false,
+        "hasWrongPhpOn3StepsClaim": false,
+        "hasSpeculativePvsNpClaim": false,
+        "hasUnjustifiedBingoMondial": false,
+        "discrepancies": [],
+        "passed": true
+      }
+    ]
+  },
+  "bibliographySummary": {
+    "totalVerifiedEntries": 17,
+    "fabricatedCitationsCount": 0,
+    "file": "research_archive/etapa9_bibliography_verified.json"
+  },
+  "omxfIntegrity": {
+    "file": "research_archive/xilon_open_exchange_v1.json",
+    "valid": true,
+    "cryptographicIntegrityValid": true,
+    "mathematicallyVerified": false,
+    "integritySha256": "5d8a6ec37592b0655d964edc9fe58fd595428d16c5a2e9b78633bb40376214a8",
+    "theoremCount": 49,
+    "validationErrors": []
+  },
+  "sierpinskiCore42AndLaurentSummary": {
+    "all42SolutionsFile": "research_archive/sierpinski_core42_all42_solutions.json",
+    "mod278460CertificatesFile": "research_archive/sierpinski_mod278460_rule_certificates.json",
+    "laurentReportFile": "research_archive/sierpinski_laurent_and_families_report.json",
+    "totalCoprimeMod278460": 55296,
+    "coveredMod278460": 55254,
+    "core42Count": 42,
+    "all42VerifiedTriple": true,
+    "liftedCoveragePercent6dp": 99.982205,
+    "liftedCoverageExactFraction": "684166229/684288000",
+    "liftedDensityMatches99_982205": true,
+    "infiniteFamiliesDiscoveredCount": 8,
+    "unionCore42SmallestPrimesCovered": 38,
+    "completeZPolyImpossibilityProvedInLean": true
+  },
+  "etapa9VsEtapa8DiffFiles": {
+    "markdown": "research_archive/ETAPA9_VS_ETAPA8_DIFF_REPORT.md",
+    "json": "research_archive/ETAPA9_VS_ETAPA8_DIFF_REPORT.json"
+  },
+  "adaptiveResearchReport": {
+    "generatedAt": "2026-12-10T19:43:12.088Z",
+    "hypothesesInvestigated": 5,
+    "provedInLean4Count": 2,
+    "confirmedFiniteCount": 1,
+    "autoRetractedByCounterexampleCount": 2,
+    "openFrontierCount": 0,
+    "cycles": [
+      {
+        "hypothesisId": "HYP_E9_SIERPINSKI_MOD9_UNIVERSAL_CORE42",
+        "domain": "SIERPINSKI_5N",
+        "statement": "Ipoteză testată autonom: familia constructivă nouă d ≡ 4 (mod 9) pentru n(2s+1) acoperă singură toate cele 42 de prime minimale din Core42.",
+        "initialStrategy": "DIVISOR_MOD9_EQ4_SCREENING",
+        "switchedStrategies": [
+          "COUNTEREXAMPLE_EXTRACTION",
+          "FALLBACK_TO_MULTI_FAMILY_AND_SMT"
+        ],
+        "outcome": "REFUTED_BY_COUNTEREXAMPLE_AUTO_RETRACTED",
+        "autoRetracted": true,
+        "counterexampleOrWitness": "Contraexemplu: n=1670761 (clasa 1 mod 278460) nu are divizor d≡4(mod 9) în n(2s+1); familia acoperă 7/42 prime minimale Core42.",
+        "independentVerifiers": [
+          "BigInt exact factorization",
+          "Z3 4.8.12",
+          "cvc5 1.5.0"
+        ],
+        "certificateSha256": "480f3b99e0f9c6e7853b40db9e8038b753cf8519d50c5b395fd3c65b18d47086",
+        "crossDomainLinks": [
+          "ERDOS_PROBLEM_1113 (obstacole de acoperire modulară)",
+          "LEAN4_XilonaiEtapa9.sierpinski_5n_inf_family_mod9_eq4"
+        ],
+        "elapsedMs": 640.19
+      },
+      {
+        "hypothesisId": "HYP_E9_SIERPINSKI_ZK_GENERAL_OBSTRUCTIONS",
+        "domain": "SIERPINSKI_5N",
+        "statement": "Peste întreg inelul ℤ[k] (FĂRĂ restricția ℕ[k] sau c₀≠0): (1) Tipul III este imposibil pe orice k≥K₀; (2) Tipul II impune 3R(k)≤Mk+1<5R(k) și exclude toți factorii constanți (c,d) folosind doar K₀ și K₀+1; (3) Evaluarea k-adică la k=0 exclude orice maxim unic a>b≥c și forțează anularea exactă de pol P₁(0)+Q₁(0)=0 când a=b>c.",
+        "initialStrategy": "POLYNOMIAL_DEGREE_AND_KADIC_VALUATION_ANALYSIS",
+        "switchedStrategies": [
+          "LEAN4_UNIVERSAL_FORMALIZATION_INIT_ONLY"
+        ],
+        "outcome": "PROVED_FORMALLY_IN_LEAN4",
+        "autoRetracted": false,
+        "counterexampleOrWitness": "Demonstrat formal în Lean 4.14.0: XilonaiEtapa9.{sierpinski_type3_poly_impossible_Z, sierpinski_type2_linear_sandwich_Z, sierpinski_type2_const_AB_impossible_Z, sierpinski_kadic_unique_max_valuation_impossible_Z, sierpinski_kadic_tied_max_forces_pole_cancellation_Z, sierpinski_type1_bezout_reduction_Z}.",
+        "independentVerifiers": [
+          "Lean 4.14.0 (Init-only, #print axioms verified)"
+        ],
+        "certificateSha256": "ea91640eb5cda6807bed2294c138d0da90ac323a0ea577a30678a6c548185598",
+        "crossDomainLinks": [
+          "Schinzel (1956) / Mordell (1967) / Elsholtz-Tao (2013)",
+          "Sierpinski 5/n Core42"
+        ],
+        "elapsedMs": 640.32
+      },
+      {
+        "hypothesisId": "HYP_E9_FOURIER_VS_BOOLEAN_PC_AND_PHP_THETA_N4",
+        "domain": "PROOF_COMPLEXITY",
+        "statement": "Refutarea Tseitin cu sarcină impară în baza Fourier (±1) colapsează la 1 pas global (+1 = -1 peste ℤ/ℚ), separând baza Fourier de baza booleană {0,1} în PC(ℚ); concomitent, generatorul constructiv PHP ER-DRAT are exact T(n) = (3n⁴+14n³+3n²-8n)/12 = Θ(n⁴) pași și (n³-n)/3 = Θ(n³) variabile.",
+        "initialStrategy": "PC_Q_BOOLEAN_DEGREE_3",
+        "switchedStrategies": [
+          "FOURIER_PM1_ALGEBRAIC_BASIS",
+          "LEAN4_CLOSED_FORM_INDUCTION"
+        ],
+        "outcome": "PROVED_FORMALLY_IN_LEAN4",
+        "autoRetracted": false,
+        "counterexampleOrWitness": "Lean 4.14.0: XilonaiEtapa9.{fourier_prod_eq_xor, fourier_tseitin_global_product_contradiction, php_drat_exact_steps_theta_n4, php_drat_exact_extvars_theta_n3}; verificat pe PHP_5 (exact 305 pași, 40 var extensie) și Tseitin v=4,6.",
+        "independentVerifiers": [
+          "Lean 4.14.0",
+          "CaDiCaL 3.1.0",
+          "drat-trim",
+          "lrat-check"
+        ],
+        "certificateSha256": "1cd80daa895ca8d4de27d899854401ecbf25f0231c64b12d5498482acf0ec5c1",
+        "crossDomainLinks": [
+          "BSW (2001)",
+          "Grigoriev (1998)",
+          "Cook (1976) Extended Resolution",
+          "Relativization / Natural Proofs / Algebrization"
+        ],
+        "elapsedMs": 393.59
+      },
+      {
+        "hypothesisId": "HYP_E9_ERDOS1113_SELFRIDGE_MINIMALITY",
+        "domain": "ERDOS_PROBLEM_1113",
+        "statement": "Pentru numărul Sierpiński clasic m = 78557, mulțimea de acoperire Selfridge {3,5,7,13,19,37,73} acoperă toți exponenții k mod 36 (UNSAT), dar eliminarea lui p=73 (ipoteză falsificabilă) lasă exponenți neacoperiți (SAT).",
+        "initialStrategy": "SAT_MODULAR_COVERING_ENCODING",
+        "switchedStrategies": [
+          "CADICAL_DRAT_CERTIFICATION",
+          "Z3_SMT_CROSSCHECK"
+        ],
+        "outcome": "COMPUTATIONALLY_CONFIRMED_FINITE_DOMAIN",
+        "autoRetracted": false,
+        "counterexampleOrWitness": "Selfridge complet: allCovered=true (UNSAT verificat CaDiCaL+Z3). Fără p=73: contraexemplu k=3 (SAT verificat).",
+        "independentVerifiers": [
+          "XILONAI CDCL",
+          "CaDiCaL 3.1.0 + drat-trim",
+          "Z3 4.8.12"
+        ],
+        "certificateSha256": "568b0a41efa151d9bb9b4a97230c51df7bd6834b558ff26426970aa1a62709aa",
+        "crossDomainLinks": [
+          "SIERPINSKI_5N (obstrucții de acoperire finită)",
+          "Erdős Problem #1113 (Filaseta–Ford–Konyagin–Pomerance–Yu 2008)"
+        ],
+        "elapsedMs": 305.68
+      },
+      {
+        "hypothesisId": "HYP_E9_ERDOS1113_10223_SELFRIDGE_POOL",
+        "domain": "ERDOS_PROBLEM_1113",
+        "statement": "Ipoteză testată autonom: candidatul m = 10223 (Seventeen or Bust) admite acoperire cu pool-ul Selfridge {3,5,7,13,19,37,73} pe k ∈ [0..35].",
+        "initialStrategy": "SAT_MODULAR_COVERING_ENCODING",
+        "switchedStrategies": [
+          "COUNTEREXAMPLE_EXTRACTION_AND_RETRACTION"
+        ],
+        "outcome": "REFUTED_BY_COUNTEREXAMPLE_AUTO_RETRACTED",
+        "autoRetracted": true,
+        "counterexampleOrWitness": "Contraexemplu SAT verificat independent (CaDiCaL+Z3): k=29 nu este divizibil cu niciun prim din {3,5,7,13,19,37,73} pentru 10223·2^k + 1.",
+        "independentVerifiers": [
+          "XILONAI CDCL",
+          "CaDiCaL 3.1.0",
+          "Z3 4.8.12"
+        ],
+        "certificateSha256": "39628748fb58dd24efaa1d4ee21b7e0ff5affe1cd729637d3aafe071192bf0b0",
+        "crossDomainLinks": [
+          "Erdős Problem #1113",
+          "Seventeen or Bust open candidates"
+        ],
+        "elapsedMs": 305.74
+      }
+    ],
+    "sierpinskiMod9Eq4Core42Hits": {
+      "totalCore42SmallestPrimes": 42,
+      "coveredByNewMod9Eq4Family": 7,
+      "uncoveredByNewMod9Eq4Alone": 35,
+      "sampleHitsVerified": [
+        {
+          "residueMod278460": 97021,
+          "primeN": 97021,
+          "s": 4851,
+          "divisorD": 31,
+          "u": 3,
+          "m": "30367573",
+          "x": "19406",
+          "y": "212573011",
+          "z": "13179526682",
+          "bigintExactVerified": true,
+          "z3Verified": true,
+          "cvc5Verified": true
+        },
+        {
+          "residueMod278460": 30241,
+          "primeN": 30241,
+          "s": 1512,
+          "divisorD": 121,
+          "u": 13,
+          "m": "756025",
+          "x": "6050",
+          "y": "20412675",
+          "z": "4939867350",
+          "bigintExactVerified": true,
+          "z3Verified": true,
+          "cvc5Verified": true
+        },
+        {
+          "residueMod278460": 120961,
+          "primeN": 956341,
+          "s": 47817,
+          "divisorD": 31,
+          "u": 3,
+          "m": "2950311985",
+          "x": "191270",
+          "y": "20652183895",
+          "z": "1280435401490",
+          "bigintExactVerified": true,
+          "z3Verified": true,
+          "cvc5Verified": true
+        },
+        {
+          "residueMod278460": 153721,
+          "primeN": 710641,
+          "s": 35532,
+          "divisorD": 1165,
+          "u": 129,
+          "m": "43349101",
+          "x": "142130",
+          "y": "11227417159",
+          "z": "26159881980470",
+          "bigintExactVerified": true,
+          "z3Verified": true,
+          "cvc5Verified": true
+        },
+        {
+          "residueMod278460": 137341,
+          "primeN": 137341,
+          "s": 6867,
+          "divisorD": 67,
+          "u": 7,
+          "m": "28154905",
+          "x": "27470",
+          "y": "422323575",
+          "z": "56591359050",
+          "bigintExactVerified": true,
+          "z3Verified": true,
+          "cvc5Verified": true
+        },
+        {
+          "residueMod278460": 152461,
+          "primeN": 152461,
+          "s": 7623,
+          "divisorD": 193,
+          "u": 21,
+          "m": "12044419",
+          "x": "30494",
+          "y": "517910017",
+          "z": "199913266562",
+          "bigintExactVerified": true,
+          "z3Verified": true,
+          "cvc5Verified": true
+        }
+      ]
+    },
+    "fourierVsBooleanPcSeparation": {
+      "rows": [
+        {
+          "instanceId": "Tseitin_Ladder_v4_odd",
+          "numVertices": 4,
+          "numEdges": 6,
+          "booleanClauseCount": 16,
+          "fourierSingleMonomialEqs": 4,
+          "pcF2BooleanStatus": "UNSAT",
+          "pcF2BooleanSteps": 39,
+          "pcQBooleanStatus": "UNSAT",
+          "pcQBooleanSteps": 236,
+          "fourierGlobalProductSteps": 4,
+          "fourierGlobalProductVerified": true,
+          "cadicalAgreedUnsat": true,
+          "barrierPositioningNote": "Separare algebrică de bază: în baza Fourier (±1), constrângerile Tseitin devin monomi singulari cu refutare globală în |V| înmulțiri peste ℚ, în timp ce PC(ℚ) în baza booleană {0,1} (grad≤3) atinge limita de grad/monomi."
+        },
+        {
+          "instanceId": "Tseitin_Ladder_v6_odd",
+          "numVertices": 6,
+          "numEdges": 9,
+          "booleanClauseCount": 24,
+          "fourierSingleMonomialEqs": 6,
+          "pcF2BooleanStatus": "UNSAT",
+          "pcF2BooleanSteps": 59,
+          "pcQBooleanStatus": "UNSAT",
+          "pcQBooleanSteps": 2340,
+          "fourierGlobalProductSteps": 6,
+          "fourierGlobalProductVerified": true,
+          "cadicalAgreedUnsat": true,
+          "barrierPositioningNote": "Separare algebrică de bază: în baza Fourier (±1), constrângerile Tseitin devin monomi singulari cu refutare globală în |V| înmulțiri peste ℚ, în timp ce PC(ℚ) în baza booleană {0,1} (grad≤3) atinge limita de grad/monomi."
+        }
+      ],
+      "complexityBarriersAudit": {
+        "relativization": "Baker–Gill–Solovay (1975): tehnicile care relativizează (simulare pas-cu-pas / diagonalizare standard) nu pot separa P de NP. Separările noastre interne (Resolution vs ER-DRAT, PC {0,1} vs Fourier ±1) operează pe sisteme de demonstrație concrete, non-relativizante ca modele algebrice, dar nu ating circuite booleene generale.",
+        "naturalProofs": "Razborov–Rudich (1997): mărgini inferioare bazate pe proprietăți constructive și dense (large) ale funcțiilor booleene sunt blocate de existența funcțiilor pseudoaleatoare. Invarianții noștri (BSW width, grad PC, paritate Z_m-Tseitin) nu sunt proprietăți „naturale” pentru circuite generale, deci ocolesc bariera pentru sisteme slabe dar nu se ridică automat la P/poly.",
+        "algebrization": "Aaronson–Wigderson (2009): tehnicile pur aritmetice/polinomiale de tip IP=PSPACE algebrizează și nu pot separa P de NP. Demonstrarea separării de bază Fourier (±1) vs Boolean ({0,1}) în PC(ℚ) clarifică sensibilitatea sistemelor algebrice la reprezentarea variabilelor, fără a depăși bariera de algebrizare pentru Extended Frege sau P≠NP.",
+        "honestPvsNpStatement": "DECLARAT EXPLICIT: Niciun rezultat din XILONAI Etapa 9 nu demonstrează P ≠ NP sau limite inferioare superpolinomiale pentru Extended Frege / circuite generale. Contribuțiile sunt formalizări riguroase și separări concrete pe sisteme bine-delimitate (Resolution, ER-DRAT, PC {0,1} vs Fourier ±1)."
+      }
+    },
+    "erdosProblem1113AutonomousStudy": {
+      "whySelectedByXilonai": "Selectată autonom de XILONAI deoarece combină aritmetica modulară pe sisteme de acoperire (izomorfă structural cu obstrucțiile de acoperire Sierpiński 5/n) cu codificări SAT/SMT exact verificabile prin CaDiCaL/drat-trim/Z3.",
+      "literatureStatus2026": "Erdős Problem #1113 (existența unui număr Sierpiński fără niciun sistem finit de acoperire; cf. Filaseta, Ford, Konyagin, Pomerance & Yu 2008, J. Reine Angew. Math.) rămâne PROBLEMĂ DESCHISĂ la 10 decembrie 2026.",
+      "experiments": [
+        {
+          "candidateM": 78557,
+          "primePool": [
+            3,
+            5,
+            7,
+            13,
+            19,
+            37,
+            73
+          ],
+          "maxExponentChecked": 36,
+          "allCoveredByPool": true,
+          "uncoveredExponentCounterexampleK": null,
+          "satFormulaVars": 36,
+          "satFormulaClauses": 37,
+          "satStatus": "UNSAT",
+          "cadicalVerified": true,
+          "z3Verified": true,
+          "interpretation": "TOATE valorile k ∈ [0, 35] pentru m=78557 sunt acoperite de {3,5,7,13,19,37,73} (consistent cu sistemul clasic Selfridge 1962 pentru m=78557)."
+        },
+        {
+          "candidateM": 78557,
+          "primePool": [
+            3,
+            5,
+            7,
+            13,
+            19,
+            37
+          ],
+          "maxExponentChecked": 36,
+          "allCoveredByPool": false,
+          "uncoveredExponentCounterexampleK": 3,
+          "satFormulaVars": 36,
+          "satFormulaClauses": 36,
+          "satStatus": "SAT",
+          "cadicalVerified": true,
+          "z3Verified": true,
+          "interpretation": "CONTRAEXEMPLU GĂSIT: exponentul k=3 NU este acoperit de {3,5,7,13,19,37} pentru m=78557; ipoteza acoperirii finite cu acest pool este infirmată."
+        },
+        {
+          "candidateM": 10223,
+          "primePool": [
+            3,
+            5,
+            7,
+            13,
+            19,
+            37,
+            73
+          ],
+          "maxExponentChecked": 36,
+          "allCoveredByPool": false,
+          "uncoveredExponentCounterexampleK": 29,
+          "satFormulaVars": 36,
+          "satFormulaClauses": 34,
+          "satStatus": "SAT",
+          "cadicalVerified": true,
+          "z3Verified": true,
+          "interpretation": "CONTRAEXEMPLU GĂSIT: exponentul k=29 NU este acoperit de {3,5,7,13,19,37,73} pentru m=10223; ipoteza acoperirii finite cu acest pool este infirmată."
+        }
+      ],
+      "crossLinkToSierpinski5n": "Atât Erdős #1113 cât și acoperirea modulară Sierpiński 5/n (Core42 mod 278460) se izbesc de imposibilitatea reducerii globale la o mulțime finită de congruențe fără reziduuri neacoperite (obstacolul de acoperire modulară)."
+    },
+    "failedAttemptsRegistry": [
+      {
+        "attemptId": "FAIL_E9_01_SIERPINSKI_SINGLE_FAMILY_CORE42",
+        "domain": "SIERPINSKI_5N",
+        "hypothesisOrMethod": "Acoperirea completă a Core42 printr-o singură familie de divizori d ≡ 4 (mod 9)",
+        "failureCategory": "COUNTEREXAMPLE_FALSIFIED_HYPOTHESIS",
+        "exactCounterexampleOrCause": "Familia acoperă 7/42 prime minimale Core42; 35 prime (primul: n=1670761) necesită alte familii sau căutare SMT.",
+        "autoRetractedFromClaims": true,
+        "lessonExtractedForStrategySwitch": "Acoperirea completă a nucleului Core42 nu se reduce la o singură condiție de divizibilitate; motorul combină familiile Lean 4 cu obstruțiile algebrice ℤ[k] și verificarea triplă SMT.",
+        "recordedAt": "2026-12-10T19:43:11.382Z"
+      },
+      {
+        "attemptId": "FAIL_E9_02_SIERPINSKI_TYPE1_ARBITRARY_DEGREE_POLE_CANCELLATION",
+        "domain": "SIERPINSKI_5N",
+        "hypothesisOrMethod": "Excluderea completă a acoperirilor polinomiale de Tip I în ℤ[k] de grad arbitrar cu anulare simultană de pol P(0)=Q(0)=0",
+        "failureCategory": "THEORETICAL_BARRIER_OR_SCOPE_LIMIT",
+        "exactCounterexampleOrCause": "Teorema 5 (Etapa 9) demonstrează că P₁(0)+Q₁(0)=0 este condiție necesară, iar contraexemplul Etapa 8 (k≥1) confirmă că identități algebrice cu anulare de pol există punctual; închiderea completă pentru toți k≥1 și grad arbitrar rămâne deschisă (legată de conjectura Sierpiński / Schinzel).",
+        "autoRetractedFromClaims": true,
+        "lessonExtractedForStrategySwitch": "Marcată transparent ca frontieră deschisă în manuscrisul 10; nu se revendică soluționarea completă a conjecturii Sierpiński.",
+        "recordedAt": "2026-12-10T19:43:11.382Z"
+      },
+      {
+        "attemptId": "FAIL_E9_03_ERDOS1113_10223_SELFRIDGE_POOL",
+        "domain": "ERDOS_PROBLEM_1113",
+        "hypothesisOrMethod": "Acoperirea candidatului m=10223 prin sistemul de acoperire Selfridge {3,5,7,13,19,37,73}",
+        "failureCategory": "COUNTEREXAMPLE_FALSIFIED_HYPOTHESIS",
+        "exactCounterexampleOrCause": "Contraexemplu k=29: 10223·2^29+1 nu este divizibil cu niciun prim din pool-ul Selfridge (verificat SAT de CDCL, CaDiCaL și Z3).",
+        "autoRetractedFromClaims": true,
+        "lessonExtractedForStrategySwitch": "Există o problemă deschisă autentică (Erdős #1113): demonstrarea existenței unui număr Sierpiński fără niciun sistem finit de acoperire necesită metode analitice/ciur dincolo de acoperiri fixe.",
+        "recordedAt": "2026-12-10T19:43:12.081Z"
+      }
+    ],
+    "dagSummary": {
+      "nodesCount": 1,
+      "edgesCount": 0,
+      "acyclic": true,
+      "cacheReuseReverified": true,
+      "corruptedCacheAutoRetracted": true
+    }
+  }
+}

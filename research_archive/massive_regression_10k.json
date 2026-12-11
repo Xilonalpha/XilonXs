@@ -1,0 +1,49 @@
+{
+  "generatedAt": "2026-12-10T09:55:25.530Z",
+  "totalExecuted": 10050,
+  "totalPassed": 10050,
+  "passRate": "100.00%",
+  "totalElapsedMs": 5082.95,
+  "externalEnvironment": {
+    "cppNativeVerifier": true,
+    "python3": true,
+    "cadical": true,
+    "kissat": true,
+    "z3": true,
+    "dratTrim": true,
+    "lratCheck": true,
+    "lean4": true
+  },
+  "suites": {
+    "SuiteA_BruteForceDifferential": {
+      "executed": 4500,
+      "passed": 4500,
+      "elapsedMs": 169.06,
+      "notes": "n=1..6 exhaustive truth-table comparison + RUP / SAT soundness check"
+    },
+    "SuiteB_PhaseTransitionAndCombinatorial": {
+      "executed": 2500,
+      "passed": 2500,
+      "elapsedMs": 581.61,
+      "notes": "Random 3-SAT (n=7..15), PHP Constructive DRAT, and 3-regular Tseitin SAT/UNSAT"
+    },
+    "SuiteC_ExactRationalAndFarkas": {
+      "executed": 1200,
+      "passed": 1200,
+      "elapsedMs": 122.37,
+      "notes": "BigRat zero-rounding arithmetic + Simplex Phase-I independent Primal & Farkas Dual verification"
+    },
+    "SuiteD_AdversarialForgeriesAndEdgeCases": {
+      "executed": 1000,
+      "passed": 1000,
+      "elapsedMs": 19.11,
+      "notes": "Contradictory models, duplicates, out-of-range literals, malformed DIMACS, DRAT/LRAT forgeries"
+    },
+    "SuiteE_HybridAlgebraicAndExternalCrossChecks": {
+      "executed": 850,
+      "passed": 850,
+      "elapsedMs": 4150.19,
+      "notes": "Disguised XOR-3 + F2 Gauss + Cutting Planes Q + PC(F2) + C++17/Python 3.11 DRAT/LRAT"
+    }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "tool": "lean (4.14.0)",
+  "executed": true,
+  "verified": true,
+  "status": "VERIFIED",
+  "details": "Compilare Lean 4.14.0 reușită fără erori și fără sorry/axiom.",
+  "theoremNames": [
+    "pow2_pos",
+    "hamming_zero",
+    "hamming_unfold",
+    "hamming_double",
+    "hamming_double_succ",
+    "hamming_bit_decomp",
+    "carryCount_zero",
+    "carryCount_step",
+    "kummer_carry_conservation_aux",
+    "kummer_binary_carry_conservation",
+    "brauer_block_lifting_rule",
+    "hamming_mersenne",
+    "hamming_mul_pow2",
+    "hamming_add_of_zero_carries",
+    "carryCount_self",
+    "evalLit_neg",
+    "evalClause_append",
+    "resolution_rule_sound",
+    "unit_propagation_sound",
+    "empty_clause_implies_unsat",
+    "farkas_nonneg_scale_le",
+    "farkas_dual_contradiction"
+  ],
+  "filePath": "/app/applet/lean/XilonaiEngineRules.lean"
+}

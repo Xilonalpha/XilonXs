@@ -1,0 +1,353 @@
+{
+  "generatedAt": "2026-12-10T09:54:44.160Z",
+  "conditions": "Execuție secvențială pe același container Linux, aceeași intrare DIMACS CNF/SMT2, fără limite preferențiale; fiecare ieșire este verificată matematic independent.",
+  "instances": [
+    {
+      "instanceId": "PHP_4",
+      "family": "Pigeonhole",
+      "numVars": 20,
+      "numClauses": 45,
+      "expectedStatus": "UNSAT",
+      "xilonaiHybrid": {
+        "strategy": "CONSTRUCTIVE_ER_DRAT",
+        "status": "UNSAT",
+        "verified": true,
+        "costMetric": 140,
+        "elapsedMs": 4.8
+      },
+      "xilonaiCdcl": {
+        "status": "UNSAT",
+        "conflicts": 27,
+        "elapsedMs": 4.01,
+        "verified": true
+      },
+      "cadical": {
+        "status": "UNSAT",
+        "verifiedByDratTrimAndCpp": true,
+        "proofLinesOrModelSize": 59,
+        "elapsedMs": 246.24
+      },
+      "kissat": {
+        "status": "UNSAT",
+        "verifiedByDratTrimAndCpp": true,
+        "proofLinesOrModelSize": 103,
+        "elapsedMs": 236.24
+      },
+      "z3": {
+        "status": "UNSAT",
+        "verified": true,
+        "elapsedMs": 38.77
+      },
+      "allToolsAgreeOnOutcome": true
+    },
+    {
+      "instanceId": "PHP_5",
+      "family": "Pigeonhole",
+      "numVars": 30,
+      "numClauses": 81,
+      "expectedStatus": "UNSAT",
+      "xilonaiHybrid": {
+        "strategy": "CONSTRUCTIVE_ER_DRAT",
+        "status": "UNSAT",
+        "verified": true,
+        "costMetric": 305,
+        "elapsedMs": 19.69
+      },
+      "xilonaiCdcl": {
+        "status": "UNSAT",
+        "conflicts": 143,
+        "elapsedMs": 10.87,
+        "verified": true
+      },
+      "cadical": {
+        "status": "UNSAT",
+        "verifiedByDratTrimAndCpp": true,
+        "proofLinesOrModelSize": 235,
+        "elapsedMs": 225.52
+      },
+      "kissat": {
+        "status": "UNSAT",
+        "verifiedByDratTrimAndCpp": true,
+        "proofLinesOrModelSize": 279,
+        "elapsedMs": 226.16
+      },
+      "z3": {
+        "status": "UNSAT",
+        "verified": true,
+        "elapsedMs": 46.93
+      },
+      "allToolsAgreeOnOutcome": true
+    },
+    {
+      "instanceId": "PHP_6",
+      "family": "Pigeonhole",
+      "numVars": 42,
+      "numClauses": 133,
+      "expectedStatus": "UNSAT",
+      "xilonaiHybrid": {
+        "strategy": "CONSTRUCTIVE_ER_DRAT",
+        "status": "UNSAT",
+        "verified": true,
+        "costMetric": 581,
+        "elapsedMs": 67.76
+      },
+      "xilonaiCdcl": {
+        "status": "UNSAT",
+        "conflicts": 720,
+        "elapsedMs": 90.21,
+        "verified": true
+      },
+      "cadical": {
+        "status": "UNSAT",
+        "verifiedByDratTrimAndCpp": true,
+        "proofLinesOrModelSize": 1846,
+        "elapsedMs": 199.94
+      },
+      "kissat": {
+        "status": "UNSAT",
+        "verifiedByDratTrimAndCpp": true,
+        "proofLinesOrModelSize": 1195,
+        "elapsedMs": 201.63
+      },
+      "z3": {
+        "status": "UNSAT",
+        "verified": true,
+        "elapsedMs": 42.1
+      },
+      "allToolsAgreeOnOutcome": true
+    },
+    {
+      "instanceId": "Tseitin_10_Twisted",
+      "family": "Tseitin_3Reg",
+      "numVars": 15,
+      "numClauses": 40,
+      "expectedStatus": "UNSAT",
+      "xilonaiHybrid": {
+        "strategy": "F2_GAUSSIAN_XOR",
+        "status": "UNSAT",
+        "verified": true,
+        "costMetric": 9,
+        "elapsedMs": 1.03
+      },
+      "xilonaiCdcl": {
+        "status": "UNSAT",
+        "conflicts": 54,
+        "elapsedMs": 0.8,
+        "verified": true
+      },
+      "cadical": {
+        "status": "UNSAT",
+        "verifiedByDratTrimAndCpp": true,
+        "proofLinesOrModelSize": 133,
+        "elapsedMs": 152.52
+      },
+      "kissat": {
+        "status": "UNSAT",
+        "verifiedByDratTrimAndCpp": true,
+        "proofLinesOrModelSize": 126,
+        "elapsedMs": 155.66
+      },
+      "z3": {
+        "status": "UNSAT",
+        "verified": true,
+        "elapsedMs": 35.33
+      },
+      "allToolsAgreeOnOutcome": true
+    },
+    {
+      "instanceId": "Tseitin_12_Ladder",
+      "family": "Tseitin_3Reg",
+      "numVars": 18,
+      "numClauses": 48,
+      "expectedStatus": "UNSAT",
+      "xilonaiHybrid": {
+        "strategy": "F2_GAUSSIAN_XOR",
+        "status": "UNSAT",
+        "verified": true,
+        "costMetric": 11,
+        "elapsedMs": 0.61
+      },
+      "xilonaiCdcl": {
+        "status": "UNSAT",
+        "conflicts": 56,
+        "elapsedMs": 0.66,
+        "verified": true
+      },
+      "cadical": {
+        "status": "UNSAT",
+        "verifiedByDratTrimAndCpp": true,
+        "proofLinesOrModelSize": 230,
+        "elapsedMs": 174.78
+      },
+      "kissat": {
+        "status": "UNSAT",
+        "verifiedByDratTrimAndCpp": true,
+        "proofLinesOrModelSize": 227,
+        "elapsedMs": 179.71
+      },
+      "z3": {
+        "status": "UNSAT",
+        "verified": true,
+        "elapsedMs": 39.65
+      },
+      "allToolsAgreeOnOutcome": true
+    },
+    {
+      "instanceId": "Disguised_XOR3_12",
+      "family": "Masked_XOR",
+      "numVars": 12,
+      "numClauses": 32,
+      "expectedStatus": "UNSAT",
+      "xilonaiHybrid": {
+        "strategy": "F2_GAUSSIAN_XOR",
+        "status": "UNSAT",
+        "verified": true,
+        "costMetric": 7,
+        "elapsedMs": 0.56
+      },
+      "xilonaiCdcl": {
+        "status": "UNSAT",
+        "conflicts": 32,
+        "elapsedMs": 0.32,
+        "verified": true
+      },
+      "cadical": {
+        "status": "UNSAT",
+        "verifiedByDratTrimAndCpp": true,
+        "proofLinesOrModelSize": 57,
+        "elapsedMs": 159.54
+      },
+      "kissat": {
+        "status": "UNSAT",
+        "verifiedByDratTrimAndCpp": true,
+        "proofLinesOrModelSize": 54,
+        "elapsedMs": 153.74
+      },
+      "z3": {
+        "status": "UNSAT",
+        "verified": true,
+        "elapsedMs": 65.31
+      },
+      "allToolsAgreeOnOutcome": true
+    },
+    {
+      "instanceId": "OP_5",
+      "family": "OrderingPrinciple",
+      "numVars": 20,
+      "numClauses": 75,
+      "expectedStatus": "UNSAT",
+      "xilonaiHybrid": {
+        "strategy": "CDCL_RUP",
+        "status": "UNSAT",
+        "verified": true,
+        "costMetric": 18,
+        "elapsedMs": 40.89
+      },
+      "xilonaiCdcl": {
+        "status": "UNSAT",
+        "conflicts": 18,
+        "elapsedMs": 0.4,
+        "verified": true
+      },
+      "cadical": {
+        "status": "UNSAT",
+        "verifiedByDratTrimAndCpp": true,
+        "proofLinesOrModelSize": 19,
+        "elapsedMs": 170.63
+      },
+      "kissat": {
+        "status": "UNSAT",
+        "verifiedByDratTrimAndCpp": true,
+        "proofLinesOrModelSize": 27,
+        "elapsedMs": 151.86
+      },
+      "z3": {
+        "status": "UNSAT",
+        "verified": true,
+        "elapsedMs": 38.79
+      },
+      "allToolsAgreeOnOutcome": true
+    },
+    {
+      "instanceId": "K5_4col",
+      "family": "CliqueColoring",
+      "numVars": 20,
+      "numClauses": 75,
+      "expectedStatus": "UNSAT",
+      "xilonaiHybrid": {
+        "strategy": "CUTTING_PLANES_Q",
+        "status": "UNSAT",
+        "verified": true,
+        "costMetric": 100,
+        "elapsedMs": 76.58
+      },
+      "xilonaiCdcl": {
+        "status": "UNSAT",
+        "conflicts": 27,
+        "elapsedMs": 0.44,
+        "verified": true
+      },
+      "cadical": {
+        "status": "UNSAT",
+        "verifiedByDratTrimAndCpp": true,
+        "proofLinesOrModelSize": 51,
+        "elapsedMs": 175.57
+      },
+      "kissat": {
+        "status": "UNSAT",
+        "verifiedByDratTrimAndCpp": true,
+        "proofLinesOrModelSize": 92,
+        "elapsedMs": 168.74
+      },
+      "z3": {
+        "status": "UNSAT",
+        "verified": true,
+        "elapsedMs": 39.87
+      },
+      "allToolsAgreeOnOutcome": true
+    },
+    {
+      "instanceId": "Petersen_3col",
+      "family": "GraphColoring_SAT",
+      "numVars": 30,
+      "numClauses": 85,
+      "expectedStatus": "SAT",
+      "xilonaiHybrid": {
+        "strategy": "CDCL_RUP",
+        "status": "SAT",
+        "verified": true,
+        "costMetric": 0,
+        "elapsedMs": 29.4
+      },
+      "xilonaiCdcl": {
+        "status": "SAT",
+        "conflicts": 0,
+        "elapsedMs": 0.3,
+        "verified": true
+      },
+      "cadical": {
+        "status": "SAT",
+        "verifiedByDratTrimAndCpp": true,
+        "proofLinesOrModelSize": 30,
+        "elapsedMs": 31.98
+      },
+      "kissat": {
+        "status": "SAT",
+        "verifiedByDratTrimAndCpp": true,
+        "proofLinesOrModelSize": 30,
+        "elapsedMs": 29.8
+      },
+      "z3": {
+        "status": "SAT",
+        "verified": true,
+        "elapsedMs": 42.78
+      },
+      "allToolsAgreeOnOutcome": true
+    }
+  ],
+  "summary": {
+    "totalInstances": 9,
+    "allAgreedCount": 9,
+    "allVerifiedCount": 9
+  }
+}

@@ -1,0 +1,509 @@
+{
+  "sessionId": "frontier_incremental_tseitin10",
+  "problemHash": "51b1f2273fb3f4a76188252eeb372bd93384ca7f2ce7952edb534a065a59e02b",
+  "numVars": 15,
+  "numBaseClauses": 40,
+  "status": "UNSAT",
+  "model": null,
+  "totalConflicts": 212,
+  "reusedCertifiedBranches": 9,
+  "nodes": {
+    "node_root": {
+      "nodeId": "node_root",
+      "parentId": null,
+      "decisionLiteral": null,
+      "decisionLevel": 0,
+      "status": "OPEN",
+      "learnedClausesCount": 0,
+      "rupSteps": [],
+      "childrenIds": [
+        "node_root_L1",
+        "node_root_R1"
+      ]
+    },
+    "node_root_L1": {
+      "nodeId": "node_root_L1",
+      "parentId": "node_root",
+      "decisionLiteral": 1,
+      "decisionLevel": 1,
+      "status": "OPEN",
+      "learnedClausesCount": 0,
+      "rupSteps": [],
+      "childrenIds": [
+        "node_root_L1_L10",
+        "node_root_L1_R10"
+      ]
+    },
+    "node_root_R1": {
+      "nodeId": "node_root_R1",
+      "parentId": "node_root",
+      "decisionLiteral": -1,
+      "decisionLevel": 1,
+      "status": "OPEN",
+      "learnedClausesCount": 0,
+      "rupSteps": [],
+      "childrenIds": [
+        "node_root_R1_L10",
+        "node_root_R1_R10"
+      ]
+    },
+    "node_root_R1_L10": {
+      "nodeId": "node_root_R1_L10",
+      "parentId": "node_root_R1",
+      "decisionLiteral": 10,
+      "decisionLevel": 2,
+      "status": "OPEN",
+      "learnedClausesCount": 0,
+      "rupSteps": [],
+      "childrenIds": [
+        "node_root_R1_L10_L11",
+        "node_root_R1_L10_R11"
+      ]
+    },
+    "node_root_R1_R10": {
+      "nodeId": "node_root_R1_R10",
+      "parentId": "node_root_R1",
+      "decisionLiteral": -10,
+      "decisionLevel": 2,
+      "status": "OPEN",
+      "learnedClausesCount": 0,
+      "rupSteps": [],
+      "childrenIds": [
+        "node_root_R1_R10_L11",
+        "node_root_R1_R10_R11"
+      ]
+    },
+    "node_root_R1_R10_L11": {
+      "nodeId": "node_root_R1_R10_L11",
+      "parentId": "node_root_R1_R10",
+      "decisionLiteral": 11,
+      "decisionLevel": 3,
+      "status": "OPEN",
+      "learnedClausesCount": 0,
+      "rupSteps": [],
+      "childrenIds": [
+        "node_root_R1_R10_L11_L2",
+        "node_root_R1_R10_L11_R2"
+      ]
+    },
+    "node_root_R1_R10_R11": {
+      "nodeId": "node_root_R1_R10_R11",
+      "parentId": "node_root_R1_R10",
+      "decisionLiteral": -11,
+      "decisionLevel": 3,
+      "status": "CERTIFIED_UNSAT",
+      "learnedClausesCount": 0,
+      "rupSteps": [
+        "1 10 11 0"
+      ],
+      "childrenIds": []
+    },
+    "node_root_R1_R10_L11_L2": {
+      "nodeId": "node_root_R1_R10_L11_L2",
+      "parentId": "node_root_R1_R10_L11",
+      "decisionLiteral": 2,
+      "decisionLevel": 4,
+      "status": "CERTIFIED_UNSAT",
+      "learnedClausesCount": 7,
+      "rupSteps": [
+        "5 15 -12 4 1 10 -11 -2 0",
+        "4 -12 3 1 10 -11 -2 0",
+        "5 -15 -12 -4 1 10 -11 -2 0",
+        "3 1 10 -11 -2 0",
+        "5 -15 4 1 10 -11 -2 0",
+        "4 1 10 -11 -2 0",
+        "5 1 10 -11 -2 0",
+        "1 10 -11 -2 0"
+      ],
+      "childrenIds": []
+    },
+    "node_root_R1_R10_L11_R2": {
+      "nodeId": "node_root_R1_R10_L11_R2",
+      "parentId": "node_root_R1_R10_L11",
+      "decisionLiteral": -2,
+      "decisionLevel": 4,
+      "status": "CERTIFIED_UNSAT",
+      "learnedClausesCount": 7,
+      "rupSteps": [
+        "5 15 12 4 1 10 -11 2 0",
+        "4 12 3 1 10 -11 2 0",
+        "5 -15 12 -4 1 10 -11 2 0",
+        "3 1 10 -11 2 0",
+        "5 -15 4 1 10 -11 2 0",
+        "4 1 10 -11 2 0",
+        "5 1 10 -11 2 0",
+        "1 10 -11 2 0"
+      ],
+      "childrenIds": []
+    },
+    "node_root_R1_L10_L11": {
+      "nodeId": "node_root_R1_L10_L11",
+      "parentId": "node_root_R1_L10",
+      "decisionLiteral": 11,
+      "decisionLevel": 3,
+      "status": "CERTIFIED_UNSAT",
+      "learnedClausesCount": 0,
+      "rupSteps": [
+        "1 -10 -11 0"
+      ],
+      "childrenIds": []
+    },
+    "node_root_R1_L10_R11": {
+      "nodeId": "node_root_R1_L10_R11",
+      "parentId": "node_root_R1_L10",
+      "decisionLiteral": -11,
+      "decisionLevel": 3,
+      "status": "OPEN",
+      "learnedClausesCount": 0,
+      "rupSteps": [],
+      "childrenIds": [
+        "node_root_R1_L10_R11_L2",
+        "node_root_R1_L10_R11_R2"
+      ]
+    },
+    "node_root_R1_L10_R11_L2": {
+      "nodeId": "node_root_R1_L10_R11_L2",
+      "parentId": "node_root_R1_L10_R11",
+      "decisionLiteral": 2,
+      "decisionLevel": 4,
+      "status": "CERTIFIED_UNSAT",
+      "learnedClausesCount": 7,
+      "rupSteps": [
+        "5 15 -12 4 1 -10 11 -2 0",
+        "4 -12 3 1 -10 11 -2 0",
+        "5 -15 -12 -4 1 -10 11 -2 0",
+        "3 1 -10 11 -2 0",
+        "5 -15 4 1 -10 11 -2 0",
+        "4 1 -10 11 -2 0",
+        "5 1 -10 11 -2 0",
+        "1 -10 11 -2 0"
+      ],
+      "childrenIds": []
+    },
+    "node_root_R1_L10_R11_R2": {
+      "nodeId": "node_root_R1_L10_R11_R2",
+      "parentId": "node_root_R1_L10_R11",
+      "decisionLiteral": -2,
+      "decisionLevel": 4,
+      "status": "CERTIFIED_UNSAT",
+      "learnedClausesCount": 7,
+      "rupSteps": [
+        "5 15 12 4 1 -10 11 2 0",
+        "4 12 3 1 -10 11 2 0",
+        "5 -15 12 -4 1 -10 11 2 0",
+        "3 1 -10 11 2 0",
+        "5 -15 4 1 -10 11 2 0",
+        "4 1 -10 11 2 0",
+        "5 1 -10 11 2 0",
+        "1 -10 11 2 0"
+      ],
+      "childrenIds": []
+    },
+    "node_root_L1_L10": {
+      "nodeId": "node_root_L1_L10",
+      "parentId": "node_root_L1",
+      "decisionLiteral": 10,
+      "decisionLevel": 2,
+      "status": "OPEN",
+      "learnedClausesCount": 0,
+      "rupSteps": [],
+      "childrenIds": [
+        "node_root_L1_L10_L11",
+        "node_root_L1_L10_R11"
+      ]
+    },
+    "node_root_L1_R10": {
+      "nodeId": "node_root_L1_R10",
+      "parentId": "node_root_L1",
+      "decisionLiteral": -10,
+      "decisionLevel": 2,
+      "status": "OPEN",
+      "learnedClausesCount": 0,
+      "rupSteps": [],
+      "childrenIds": [
+        "node_root_L1_R10_L11",
+        "node_root_L1_R10_R11"
+      ]
+    },
+    "node_root_L1_R10_L11": {
+      "nodeId": "node_root_L1_R10_L11",
+      "parentId": "node_root_L1_R10",
+      "decisionLiteral": 11,
+      "decisionLevel": 3,
+      "status": "CERTIFIED_UNSAT",
+      "learnedClausesCount": 0,
+      "rupSteps": [
+        "-1 10 -11 0"
+      ],
+      "childrenIds": []
+    },
+    "node_root_L1_R10_R11": {
+      "nodeId": "node_root_L1_R10_R11",
+      "parentId": "node_root_L1_R10",
+      "decisionLiteral": -11,
+      "decisionLevel": 3,
+      "status": "OPEN",
+      "learnedClausesCount": 0,
+      "rupSteps": [],
+      "childrenIds": [
+        "node_root_L1_R10_R11_L2",
+        "node_root_L1_R10_R11_R2"
+      ]
+    },
+    "node_root_L1_R10_R11_L2": {
+      "nodeId": "node_root_L1_R10_R11_L2",
+      "parentId": "node_root_L1_R10_R11",
+      "decisionLiteral": 2,
+      "decisionLevel": 4,
+      "status": "CERTIFIED_UNSAT",
+      "learnedClausesCount": 7,
+      "rupSteps": [
+        "5 15 -12 4 -1 10 11 -2 0",
+        "4 -12 3 -1 10 11 -2 0",
+        "5 -15 -12 -4 -1 10 11 -2 0",
+        "3 -1 10 11 -2 0",
+        "5 -15 4 -1 10 11 -2 0",
+        "4 -1 10 11 -2 0",
+        "5 -1 10 11 -2 0",
+        "-1 10 11 -2 0"
+      ],
+      "childrenIds": []
+    },
+    "node_root_L1_R10_R11_R2": {
+      "nodeId": "node_root_L1_R10_R11_R2",
+      "parentId": "node_root_L1_R10_R11",
+      "decisionLiteral": -2,
+      "decisionLevel": 4,
+      "status": "CERTIFIED_UNSAT",
+      "learnedClausesCount": 7,
+      "rupSteps": [
+        "5 15 12 4 -1 10 11 2 0",
+        "4 12 3 -1 10 11 2 0",
+        "5 -15 12 -4 -1 10 11 2 0",
+        "3 -1 10 11 2 0",
+        "5 -15 4 -1 10 11 2 0",
+        "4 -1 10 11 2 0",
+        "5 -1 10 11 2 0",
+        "-1 10 11 2 0"
+      ],
+      "childrenIds": []
+    },
+    "node_root_L1_L10_L11": {
+      "nodeId": "node_root_L1_L10_L11",
+      "parentId": "node_root_L1_L10",
+      "decisionLiteral": 11,
+      "decisionLevel": 3,
+      "status": "OPEN",
+      "learnedClausesCount": 0,
+      "rupSteps": [],
+      "childrenIds": [
+        "node_root_L1_L10_L11_L2",
+        "node_root_L1_L10_L11_R2"
+      ]
+    },
+    "node_root_L1_L10_R11": {
+      "nodeId": "node_root_L1_L10_R11",
+      "parentId": "node_root_L1_L10",
+      "decisionLiteral": -11,
+      "decisionLevel": 3,
+      "status": "CERTIFIED_UNSAT",
+      "learnedClausesCount": 0,
+      "rupSteps": [
+        "-1 -10 11 0"
+      ],
+      "childrenIds": []
+    },
+    "node_root_L1_L10_L11_L2": {
+      "nodeId": "node_root_L1_L10_L11_L2",
+      "parentId": "node_root_L1_L10_L11",
+      "decisionLiteral": 2,
+      "decisionLevel": 4,
+      "status": "CERTIFIED_UNSAT",
+      "learnedClausesCount": 7,
+      "rupSteps": [
+        "5 15 -12 4 -1 -10 -11 -2 0",
+        "4 -12 3 -1 -10 -11 -2 0",
+        "5 -15 -12 -4 -1 -10 -11 -2 0",
+        "3 -1 -10 -11 -2 0",
+        "5 -15 4 -1 -10 -11 -2 0",
+        "4 -1 -10 -11 -2 0",
+        "5 -1 -10 -11 -2 0",
+        "-1 -10 -11 -2 0"
+      ],
+      "childrenIds": []
+    },
+    "node_root_L1_L10_L11_R2": {
+      "nodeId": "node_root_L1_L10_L11_R2",
+      "parentId": "node_root_L1_L10_L11",
+      "decisionLiteral": -2,
+      "decisionLevel": 4,
+      "status": "CERTIFIED_UNSAT",
+      "learnedClausesCount": 7,
+      "rupSteps": [
+        "5 15 12 4 -1 -10 -11 2 0",
+        "4 12 3 -1 -10 -11 2 0",
+        "5 -15 12 -4 -1 -10 -11 2 0",
+        "3 -1 -10 -11 2 0",
+        "5 -15 4 -1 -10 -11 2 0",
+        "4 -1 -10 -11 2 0",
+        "5 -1 -10 -11 2 0",
+        "-1 -10 -11 2 0"
+      ],
+      "childrenIds": []
+    }
+  },
+  "rootId": "node_root",
+  "openQueue": [],
+  "globalLearnedClauses": [
+    [
+      1,
+      10,
+      11
+    ],
+    [
+      1,
+      10,
+      -11,
+      2
+    ],
+    [
+      1,
+      10,
+      -11,
+      -2
+    ],
+    [
+      1,
+      -10,
+      11,
+      2
+    ],
+    [
+      1,
+      -10,
+      11,
+      -2
+    ],
+    [
+      1,
+      -10,
+      -11
+    ],
+    [
+      -1,
+      10,
+      11,
+      2
+    ],
+    [
+      -1,
+      10,
+      11,
+      -2
+    ],
+    [
+      -1,
+      10,
+      -11
+    ],
+    [
+      -1,
+      -10,
+      11
+    ],
+    [
+      -1,
+      -10,
+      -11,
+      2
+    ],
+    [
+      -1,
+      -10,
+      -11,
+      -2
+    ]
+  ],
+  "globalRupSteps": [
+    "1 10 11 0",
+    "5 15 12 4 1 10 -11 2 0",
+    "4 12 3 1 10 -11 2 0",
+    "5 -15 12 -4 1 10 -11 2 0",
+    "3 1 10 -11 2 0",
+    "5 -15 4 1 10 -11 2 0",
+    "4 1 10 -11 2 0",
+    "5 1 10 -11 2 0",
+    "1 10 -11 2 0",
+    "5 15 -12 4 1 10 -11 -2 0",
+    "4 -12 3 1 10 -11 -2 0",
+    "5 -15 -12 -4 1 10 -11 -2 0",
+    "3 1 10 -11 -2 0",
+    "5 -15 4 1 10 -11 -2 0",
+    "4 1 10 -11 -2 0",
+    "5 1 10 -11 -2 0",
+    "1 10 -11 -2 0",
+    "5 15 12 4 1 -10 11 2 0",
+    "4 12 3 1 -10 11 2 0",
+    "5 -15 12 -4 1 -10 11 2 0",
+    "3 1 -10 11 2 0",
+    "5 -15 4 1 -10 11 2 0",
+    "4 1 -10 11 2 0",
+    "5 1 -10 11 2 0",
+    "1 -10 11 2 0",
+    "5 15 -12 4 1 -10 11 -2 0",
+    "4 -12 3 1 -10 11 -2 0",
+    "5 -15 -12 -4 1 -10 11 -2 0",
+    "3 1 -10 11 -2 0",
+    "5 -15 4 1 -10 11 -2 0",
+    "4 1 -10 11 -2 0",
+    "5 1 -10 11 -2 0",
+    "1 -10 11 -2 0",
+    "1 -10 -11 0",
+    "5 15 12 4 -1 10 11 2 0",
+    "4 12 3 -1 10 11 2 0",
+    "5 -15 12 -4 -1 10 11 2 0",
+    "3 -1 10 11 2 0",
+    "5 -15 4 -1 10 11 2 0",
+    "4 -1 10 11 2 0",
+    "5 -1 10 11 2 0",
+    "-1 10 11 2 0",
+    "5 15 -12 4 -1 10 11 -2 0",
+    "4 -12 3 -1 10 11 -2 0",
+    "5 -15 -12 -4 -1 10 11 -2 0",
+    "3 -1 10 11 -2 0",
+    "5 -15 4 -1 10 11 -2 0",
+    "4 -1 10 11 -2 0",
+    "5 -1 10 11 -2 0",
+    "-1 10 11 -2 0",
+    "-1 10 -11 0",
+    "-1 -10 11 0",
+    "5 15 12 4 -1 -10 -11 2 0",
+    "4 12 3 -1 -10 -11 2 0",
+    "5 -15 12 -4 -1 -10 -11 2 0",
+    "3 -1 -10 -11 2 0",
+    "5 -15 4 -1 -10 -11 2 0",
+    "4 -1 -10 -11 2 0",
+    "5 -1 -10 -11 2 0",
+    "-1 -10 -11 2 0",
+    "5 15 -12 4 -1 -10 -11 -2 0",
+    "4 -12 3 -1 -10 -11 -2 0",
+    "5 -15 -12 -4 -1 -10 -11 -2 0",
+    "3 -1 -10 -11 -2 0",
+    "5 -15 4 -1 -10 -11 -2 0",
+    "4 -1 -10 -11 -2 0",
+    "5 -1 -10 -11 -2 0",
+    "-1 -10 -11 -2 0",
+    "-1 -10 -11 0",
+    "-1 -10 0",
+    "-1 10 11 0",
+    "-1 10 0",
+    "-1 0",
+    "1 -10 11 0",
+    "1 -10 0",
+    "1 10 -11 0",
+    "1 10 0",
+    "1 0",
+    "0"
+  ],
+  "updatedAt": "2026-12-10T08:56:57.369Z"
+}

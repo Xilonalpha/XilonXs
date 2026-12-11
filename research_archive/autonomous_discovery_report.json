@@ -1,0 +1,204 @@
+{
+  "run1": {
+    "generatedAt": "2026-12-10T09:40:13.677Z",
+    "cyclesExecuted": 3,
+    "traces": [
+      {
+        "cycleId": "CYCLE-1-PHP-ER-LRAT",
+        "targetDomain": "CNF_DIMACS (PHP_5^6)",
+        "stage1Analyze": {
+          "numVars": 30,
+          "numClauses": 81,
+          "hash": "14f3856f2779"
+        },
+        "stage2Hypotheses": [
+          "H1: PHP_5^6 are simetrie de permutare detectabilă automat + extensii RAT polinomiale.",
+          "H2: LRAT derivat din ER-DRAT este validat liniar de lrat-check și C++17."
+        ],
+        "stage3CounterexampleSearch": {
+          "executed": true,
+          "foundCounterexample": false,
+          "details": "Niciun contraexemplu la reducerea constructivă PHP_5 -> PHP_4 -> ... -> PHP_1."
+        },
+        "stage4StructuralProperties": {
+          "numVars": 30,
+          "numClauses": 81,
+          "isHorn": false,
+          "is2Sat": false,
+          "positiveLiteralRatio": 0.1667,
+          "maxClauseWidth": 5,
+          "detectedXorEquations": 0,
+          "detectedMutexCliques": 5,
+          "automorphismSwaps": 5,
+          "hasPureLiteral": false,
+          "symmetriesDetected": 5
+        },
+        "stage5CandidateLemmas": [
+          "Cook-Extension RAT Block Compression",
+          "Bridge Ternary RUP Lemma"
+        ],
+        "stage6ProofAttempt": {
+          "attempted": true,
+          "succeeded": true,
+          "strategy": "CONSTRUCTIVE_ER_DRAT"
+        },
+        "stage7IndependentVerification": {
+          "verifiersRun": [
+            "TS-DRAT",
+            "C++17-DRAT",
+            "drat-trim",
+            "TS-LRAT",
+            "C++17-LRAT",
+            "lrat-check"
+          ],
+          "allVerified": true
+        },
+        "stage8Archived": {
+          "addedNew": true,
+          "deduplicatedSkipped": false
+        },
+        "stage9ReusedValidated": [],
+        "stage10NextResearchDirection": "Extinde compresia automată de simetrii la PHP mascat cu substituții XOR."
+      },
+      {
+        "cycleId": "CYCLE-2-ADDITION-CHAINS-KUMMER",
+        "targetDomain": "ADDITION_CHAIN (Unbounded k=2..256)",
+        "stage1Analyze": {
+          "kMaxTested": 256,
+          "targetDigitsAt256": 78,
+          "opt125Steps": 9
+        },
+        "stage2Hypotheses": [
+          "H1 (naivă): H(n) <= 2*s(n).",
+          "H2 (Stolarsky-Knuth exp): H(n) <= 2^s(n).",
+          "H3 (Ridicare parametrică): l(2^k-1) <= (k-1) + l*(k) fără plafon pe k."
+        ],
+        "stage3CounterexampleSearch": {
+          "executed": true,
+          "foundCounterexample": true,
+          "details": "n = 2^8 - 1 = 255: H(n)=8, s_chain=3, H(n) > 2*s (8 > 6)"
+        },
+        "stage4StructuralProperties": {
+          "stolarskyExpAllHold": true,
+          "opt125TotalCarries": 10,
+          "opt125TelescopingExact": true,
+          "kummerLegendreExactAt2Pow64": true
+        },
+        "stage5CandidateLemmas": [
+          "Telescoping Star Carry Identity",
+          "Unbounded Brauer Block Lifting"
+        ],
+        "stage6ProofAttempt": {
+          "attempted": true,
+          "succeeded": true,
+          "strategy": "Constructive BigInt Lifting + Lean 4.14.0 Kernel Check"
+        },
+        "stage7IndependentVerification": {
+          "verifiersRun": [
+            "BigInt-Step-Verifier",
+            "Kummer-vs-Legendre",
+            "Lean-4.14.0"
+          ],
+          "allVerified": true
+        },
+        "stage8Archived": {
+          "addedNew": true,
+          "deduplicatedSkipped": false
+        },
+        "stage9ReusedValidated": [
+          "Lanț optim l(125)=9 și identitate Kummer reutilizabilă"
+        ],
+        "stage10NextResearchDirection": "Testare sistematică a lanțurilor non-stea (Hansen) vs l*(k) în jurul valorilor critice cunoscute (ex. k = 12509) în XILON PROOF ENGINE."
+      },
+      {
+        "cycleId": "CYCLE-3-GRAPH-ISO-Z3-LEAN4-INC",
+        "targetDomain": "GRAPH_COMBINATORIAL + SAT_SMT_LEAN",
+        "stage1Analyze": {
+          "graphVertices": 6,
+          "isoCheck": true,
+          "tseitin6Vars": 9,
+          "tseitin4Vars": 6
+        },
+        "stage2Hypotheses": [
+          "H1: K_{3,3} permutat este detectat izomorf cu bijecție verificată exact.",
+          "H2: Tseitin_4 UNSAT este compilabil complet în kernel-ul Lean 4.14.0 fără sorry."
+        ],
+        "stage3CounterexampleSearch": {
+          "executed": true,
+          "foundCounterexample": false,
+          "details": "Verificarea bijecției de izomorfism și verificarea Z3+Lean4 au trecut 100%."
+        },
+        "stage4StructuralProperties": {
+          "bijectionFound": [
+            0,
+            3,
+            1,
+            4,
+            2,
+            5
+          ],
+          "incrementalReusedBranches": 0
+        },
+        "stage5CandidateLemmas": [
+          "Orbit Reduction under Verified Graph Bijection"
+        ],
+        "stage6ProofAttempt": {
+          "attempted": true,
+          "succeeded": true,
+          "strategy": "2-WL + Backtracking Isomorphism + Z3 + Lean 4.14 + Incremental RUP"
+        },
+        "stage7IndependentVerification": {
+          "verifiersRun": [
+            "Bijection-Check",
+            "Z3-4.8.12",
+            "Lean-4.14.0",
+            "Incremental-RUP"
+          ],
+          "allVerified": true
+        },
+        "stage8Archived": {
+          "addedNew": true,
+          "deduplicatedSkipped": false
+        },
+        "stage9ReusedValidated": [
+          "Arbore incremental cu 0 ramuri UNSAT reutilizate"
+        ],
+        "stage10NextResearchDirection": "Aplică reducerea canonică prin izomorfism de grafuri pe sub-formule Tseitin recurente în arborii incrementali."
+      }
+    ],
+    "canonicalBundleSummary": {
+      "problems": 1,
+      "graphs": 2,
+      "symbolicExpressions": 1,
+      "lemmas": 3,
+      "conjectures": 7,
+      "certificates": 2,
+      "proofTrees": 1,
+      "experiments": 1,
+      "deduplicatedCount": 0
+    },
+    "nextRecommendedDirection": "Direcția prioritară următoare: (1) Compresia automată a certificatelor LRAT pe PHP/Tseitin mascate algebric (OPEN-1) și (2) Analiza non-star / Hansen pe lanțuri de adunare în XILON PROOF ENGINE (Knuth–Stolarsky)."
+  },
+  "run2DeduplicationAudit": {
+    "cyclesExecuted": 3,
+    "bundleCountsUnchanged": true,
+    "deduplicatedCountAfterRun2": 17,
+    "stage8FlagsRun2": [
+      {
+        "cycleId": "CYCLE-1-PHP-ER-LRAT",
+        "addedNew": false,
+        "deduplicatedSkipped": true
+      },
+      {
+        "cycleId": "CYCLE-2-ADDITION-CHAINS-KUMMER",
+        "addedNew": false,
+        "deduplicatedSkipped": true
+      },
+      {
+        "cycleId": "CYCLE-3-GRAPH-ISO-Z3-LEAN4-INC",
+        "addedNew": false,
+        "deduplicatedSkipped": true
+      }
+    ]
+  }
+}

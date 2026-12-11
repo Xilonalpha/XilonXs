@@ -1,0 +1,61 @@
+{
+  "generatedAt": "2026-12-10T10:51:32.192Z",
+  "platform": "linux",
+  "arch": "x64",
+  "nodeVersion": "v22.23.5",
+  "npmDependencies": {
+    "@google/genai": "^2.4.0",
+    "@tailwindcss/vite": "^4.3.3",
+    "@vitejs/plugin-react": "^6.1.1",
+    "lucide-react": "^0.546.0",
+    "react": "^19.0.1",
+    "react-dom": "^19.0.1",
+    "vite": "^8.3.0",
+    "express": "^4.21.2",
+    "dotenv": "^17.2.3",
+    "motion": "^12.23.24"
+  },
+  "npmDevDependencies": {
+    "@types/node": "^22.14.0",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "autoprefixer": "^10.4.21",
+    "esbuild": "^0.25.0",
+    "tailwindcss": "^4.3.3",
+    "tsx": "^4.21.0",
+    "typescript": "^7.0.2",
+    "@types/express": "^4.17.21"
+  },
+  "externalSolversAndProvers": {
+    "cadical": "3.1.0",
+    "kissat": "4.0.4",
+    "z3": "Z3 version 4.8.12 - 64 bit",
+    "lean": "Lean (version 4.14.0, x86_64-unknown-linux-gnu, commit 410fab728470, Release)",
+    "python3": "Python 3.11.2",
+    "gpp": "g++ (Debian 12.2.0-14+deb12u1) 12.2.0",
+    "dratTrim": "/usr/local/bin/drat-trim",
+    "lratCheck": "/usr/local/bin/lrat-check",
+    "cppVerifier": "scripts/cpp_verifier (compiled)"
+  },
+  "internationalToolsEvaluated": {
+    "totalEvaluated": 13,
+    "installedAndVerified": 5,
+    "notInstalledInSandbox": 8
+  },
+  "universalLean4TheoremsVerified": 46,
+  "omxfDocumentPath": "research_archive/xilon_open_exchange_v1.json",
+  "omxfIntegritySha256": "a16a564277a749a6f6cca24305ab20f3e15cb20d75ac3e35e47e02e98e1de59f",
+  "canonicalBundleSummary": {
+    "bundleVersion": "xilon-unification/v2",
+    "problems": 1,
+    "graphs": 2,
+    "symbolicExpressions": 3,
+    "lemmas": 5,
+    "conjectures": 8,
+    "certificates": 2,
+    "proofTrees": 1,
+    "experiments": 3,
+    "parametricProofs": 2,
+    "transferCertificates": 6
+  }
+}

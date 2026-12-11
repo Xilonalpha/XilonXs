@@ -1,0 +1,172 @@
+[
+  {
+    "citationKey": "Sierpinski1956",
+    "authors": "W. Sierpiński",
+    "year": 1956,
+    "title": "Sur les décompositions de nombres rationnels en fractions primaires",
+    "venue": "Mathesis, Vol. 65, pp. 16–32",
+    "identifier": "Classical print journal (Mathesis 65, 1956)",
+    "relevanceToXilonaiEtapa9": "Sursa originară a conjecturii 5/n = 1/x + 1/y + 1/z pentru n ≥ 2.",
+    "verifiedPrimarySource": true
+  },
+  {
+    "citationKey": "Schinzel1956",
+    "authors": "A. Schinzel",
+    "year": 1956,
+    "title": "Sur quelques propriétés des nombres 3/N et 4/N, où N est un nombre impair",
+    "venue": "Mathesis, Vol. 65, pp. 219–222",
+    "identifier": "Classical print journal (Mathesis 65, 1956)",
+    "relevanceToXilonaiEtapa9": "Acoperiri polinomiale timpurii și obstrucții pentru identități egiptene.",
+    "verifiedPrimarySource": true
+  },
+  {
+    "citationKey": "Schinzel2000",
+    "authors": "A. Schinzel",
+    "year": 2000,
+    "title": "On sums of three unit fractions with polynomial denominators",
+    "venue": "Functiones et Approximatio Commentarii Mathematici, Vol. 28, pp. 187–194",
+    "identifier": "Funct. Approx. Comment. Math. 28 (2000), 187–194; MSC 11D68",
+    "relevanceToXilonaiEtapa9": "Referința primară decisivă care acoperă obstrucțiile polinomiale pentru m/(ax+b) = 1/F₁(x) + 1/F₂(x) + 1/F₃(x) peste ℤ[x] când b este rest pătratic mod a (inclusiv 5/(Mk+1)). Pe baza acestei lucrări, XILONAI nu revendică originalitate matematică pentru teoremele de obstrucție ℤ[k], păstrându-le onest ca formalizări elementare verificate în Lean 4.",
+    "verifiedPrimarySource": true
+  },
+  {
+    "citationKey": "Mordell1967",
+    "authors": "L. J. Mordell",
+    "year": 1967,
+    "title": "Diophantine Equations (Chapter 30: The equation 4/n = 1/x + 1/y + 1/z)",
+    "venue": "Academic Press, London & New York (1969; preliminary paper 1967)",
+    "identifier": "ISBN 978-0-12-506250-3",
+    "relevanceToXilonaiEtapa9": "Cadrul clasic pentru clasele de reziduuri pătratice neacoperite.",
+    "verifiedPrimarySource": true
+  },
+  {
+    "citationKey": "ElsholtzTao2013",
+    "authors": "C. Elsholtz, T. Tao",
+    "year": 2013,
+    "title": "Counting the number of solutions to the Erdős–Straus equation on unit fractions",
+    "venue": "Journal of the Australian Mathematical Society, Vol. 94(1), pp. 50–105",
+    "identifier": "arXiv:1107.1010",
+    "relevanceToXilonaiEtapa9": "Clasificarea soluțiilor de Tip I și Tip II pentru fracții egiptene; referință de bază pentru reducerea ℤ[k] din Etapa 9.",
+    "verifiedPrimarySource": true
+  },
+  {
+    "citationKey": "Ghermoul2025",
+    "authors": "A. Ghermoul",
+    "year": 2025,
+    "title": "On the Sierpiński Conjecture for 5/n",
+    "venue": "arXiv preprint (August 2025)",
+    "identifier": "arXiv:2508.07367",
+    "relevanceToXilonaiEtapa9": "Literatură recentă 2025 privind conjectura Sierpiński 5/n și reduceri pe clase de congruență.",
+    "verifiedPrimarySource": true
+  },
+  {
+    "citationKey": "FilasetaFordKonyaginPomeranceYu2008",
+    "authors": "M. Filaseta, K. Ford, S. Konyagin, C. Pomerance, G. Yu",
+    "year": 2008,
+    "title": "Sieving by large integers and covering systems of congruences",
+    "venue": "Journal of the American Mathematical Society, Vol. 21(1), pp. 139–171",
+    "identifier": "JAMS 21 (2008), 139–171 (related to Erdős Problem #1113)",
+    "relevanceToXilonaiEtapa9": "Referință primară pentru problema deschisă Erdős #1113 (numere Sierpiński fără sisteme finite de acoperire), selectată autonom ca a 3-a direcție în Etapa 9.",
+    "verifiedPrimarySource": true
+  },
+  {
+    "citationKey": "Cook1976",
+    "authors": "S. A. Cook",
+    "year": 1976,
+    "title": "A short proof of the pigeon hole principle using extended resolution",
+    "venue": "ACM SIGACT News, Vol. 8(4), pp. 28–32",
+    "identifier": "SIGACT News 8(4), 1976",
+    "relevanceToXilonaiEtapa9": "Fundamentul generatorului constructiv ER-DRAT pentru PHP și analiza exactă a complexității Θ(n⁴) pași / Θ(n³) variabile.",
+    "verifiedPrimarySource": true
+  },
+  {
+    "citationKey": "Urquhart1987",
+    "authors": "A. Urquhart",
+    "year": 1987,
+    "title": "Hard examples for resolution",
+    "venue": "Journal of the ACM, Vol. 34(1), pp. 209–219",
+    "identifier": "JACM 34(1), 1987",
+    "relevanceToXilonaiEtapa9": "Mărgini inferioare exponențiale pentru Rezoluție pe formulele Tseitin pe grafuri expandere.",
+    "verifiedPrimarySource": true
+  },
+  {
+    "citationKey": "Grigoriev1998",
+    "authors": "D. Grigoriev",
+    "year": 1998,
+    "title": "Tseitin’s tautologies and lower bounds for Nullstellensatz proofs",
+    "venue": "Proceedings of the 39th IEEE Symposium on Foundations of Computer Science (FOCS 1998), pp. 648–652",
+    "identifier": "FOCS 1998, pp. 648–652",
+    "relevanceToXilonaiEtapa9": "Mărgini inferioare de grad pentru Tseitin în Nullstellensatz/PC peste caracteristică ≠ 2.",
+    "verifiedPrimarySource": true
+  },
+  {
+    "citationKey": "BGIP2001",
+    "authors": "S. Buss, D. Grigoriev, R. Impagliazzo, T. Pitassi",
+    "year": 2001,
+    "title": "Linear gaps between degrees for the polynomial calculus modulo distinct primes",
+    "venue": "Journal of Computer and System Sciences, Vol. 62(2), pp. 267–289",
+    "identifier": "JCSS 62(2), 2001",
+    "relevanceToXilonaiEtapa9": "Separare de grad în Polynomial Calculus între baza booleană {0,1} și baza Fourier (±1) / caracteristici diferite.",
+    "verifiedPrimarySource": true
+  },
+  {
+    "citationKey": "BSW2001",
+    "authors": "E. Ben-Sasson, A. Wigderson",
+    "year": 2001,
+    "title": "Short proofs are narrow — resolution made simple",
+    "venue": "Journal of the ACM, Vol. 48(2), pp. 149–169",
+    "identifier": "JACM 48(2), 2001",
+    "relevanceToXilonaiEtapa9": "Relația dimensiune–lățime în Rezoluție și formalizarea generală Z_m-Tseitin.",
+    "verifiedPrimarySource": true
+  },
+  {
+    "citationKey": "BakerGillSolovay1975",
+    "authors": "T. Baker, J. Gill, R. Solovay",
+    "year": 1975,
+    "title": "Relativizations of the P =? NP question",
+    "venue": "SIAM Journal on Computing, Vol. 4(4), pp. 431–442",
+    "identifier": "SICOMP 4(4), 1975",
+    "relevanceToXilonaiEtapa9": "Bariera de relativizare — raportare onestă a scopului rezultatelor XILONAI față de P vs NP.",
+    "verifiedPrimarySource": true
+  },
+  {
+    "citationKey": "RazborovRudich1997",
+    "authors": "A. A. Razborov, S. Rudich",
+    "year": 1997,
+    "title": "Natural proofs",
+    "venue": "Journal of Computer and System Sciences, Vol. 55(1), pp. 24–35",
+    "identifier": "JCSS 55(1), 1997",
+    "relevanceToXilonaiEtapa9": "Bariera demonstrațiilor naturale — raportare onestă față de circuite generale.",
+    "verifiedPrimarySource": true
+  },
+  {
+    "citationKey": "AaronsonWigderson2009",
+    "authors": "S. Aaronson, A. Wigderson",
+    "year": 2009,
+    "title": "Algebrization: A new barrier in complexity theory",
+    "venue": "ACM Transactions on Computation Theory, Vol. 1(1), Article 2",
+    "identifier": "ACM TOCT 1(1), 2009",
+    "relevanceToXilonaiEtapa9": "Bariera de algebrizare — delimitarea riguroasă a separării Fourier ±1 vs Boolean {0,1} în PC(ℚ).",
+    "verifiedPrimarySource": true
+  },
+  {
+    "citationKey": "HeuleHuntWetzler2013",
+    "authors": "M. J. H. Heule, W. A. Hunt Jr., N. Wetzler",
+    "year": 2013,
+    "title": "Trimming while checking clausal proofs",
+    "venue": "Formal Methods in Computer-Aided Design (FMCAD 2013), pp. 181–188",
+    "identifier": "FMCAD 2013 (DRAT / drat-trim)",
+    "relevanceToXilonaiEtapa9": "Standardul formal DRAT și verificatorul independent drat-trim integrat și auditaț în XILONAI.",
+    "verifiedPrimarySource": true
+  },
+  {
+    "citationKey": "CruzFilipeEtAl2017",
+    "authors": "L. Cruz-Filipe, M. J. H. Heule, W. A. Hunt Jr., M. Kaufmann, P. Schneider-Kamp",
+    "year": 2017,
+    "title": "Efficient certified RAT verification",
+    "venue": "CADE-26, LNCS 10395, pp. 220–236",
+    "identifier": "CADE-26 (LRAT / lrat-check)",
+    "relevanceToXilonaiEtapa9": "Standardul LRAT cu indici expliciți de clauze și unicitatea ID-urilor verificată în Etapa 9.",
+    "verifiedPrimarySource": true
+  }
+]

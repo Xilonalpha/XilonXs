@@ -1,0 +1,775 @@
+{
+  "generatedAt": "2026-12-10T09:40:27.120Z",
+  "rows": [
+    {
+      "family": "PHP_n^{n+1}",
+      "param": 3,
+      "numVars": 12,
+      "numClauses": 22,
+      "resolutionCdcl": {
+        "status": "UNSAT",
+        "conflicts": 7,
+        "rupSteps": 7,
+        "maxClauseWidth": 3,
+        "avgClauseWidth": 1.57,
+        "verified": true
+      },
+      "polynomialCalculusF2": {
+        "status": "BOUND_REACHED",
+        "steps": 276,
+        "monomials": 178
+      },
+      "polynomialCalculusQ": {
+        "status": "BOUND_REACHED",
+        "steps": 276,
+        "monomials": 178
+      },
+      "cuttingPlanesQ": {
+        "status": "UNSAT_LP_EXACT",
+        "cliquesDetected": 3,
+        "farkasVerified": true
+      },
+      "externalCadical": {
+        "status": "UNSAT",
+        "verifiedByDratTrimAndCpp": true,
+        "dratLines": 15
+      },
+      "extendedFregeDrat": {
+        "steps": 52,
+        "extensionVars": 8,
+        "verifiedDrat": true,
+        "verifiedLratCheck": true
+      }
+    },
+    {
+      "family": "PHP_n^{n+1}",
+      "param": 4,
+      "numVars": 20,
+      "numClauses": 45,
+      "resolutionCdcl": {
+        "status": "UNSAT",
+        "conflicts": 27,
+        "rupSteps": 27,
+        "maxClauseWidth": 7,
+        "avgClauseWidth": 3.78,
+        "verified": true
+      },
+      "polynomialCalculusF2": {
+        "status": "BOUND_REACHED",
+        "steps": 66,
+        "monomials": 280
+      },
+      "polynomialCalculusQ": {
+        "status": "SKIPPED_BUDGET",
+        "steps": 0,
+        "monomials": 0
+      },
+      "cuttingPlanesQ": {
+        "status": "UNSAT_LP_EXACT",
+        "cliquesDetected": 4,
+        "farkasVerified": true
+      },
+      "externalCadical": {
+        "status": "UNSAT",
+        "verifiedByDratTrimAndCpp": true,
+        "dratLines": 59
+      },
+      "extendedFregeDrat": {
+        "steps": 140,
+        "extensionVars": 20,
+        "verifiedDrat": true,
+        "verifiedLratCheck": true
+      }
+    },
+    {
+      "family": "PHP_n^{n+1}",
+      "param": 5,
+      "numVars": 30,
+      "numClauses": 81,
+      "resolutionCdcl": {
+        "status": "UNSAT",
+        "conflicts": 143,
+        "rupSteps": 143,
+        "maxClauseWidth": 16,
+        "avgClauseWidth": 7.93,
+        "verified": true
+      },
+      "polynomialCalculusF2": {
+        "status": "SKIPPED_BUDGET",
+        "steps": 0,
+        "monomials": 0
+      },
+      "polynomialCalculusQ": {
+        "status": "SKIPPED_BUDGET",
+        "steps": 0,
+        "monomials": 0
+      },
+      "cuttingPlanesQ": {
+        "status": "UNSAT_LP_EXACT",
+        "cliquesDetected": 5,
+        "farkasVerified": true
+      },
+      "externalCadical": {
+        "status": "UNSAT",
+        "verifiedByDratTrimAndCpp": true,
+        "dratLines": 235
+      },
+      "extendedFregeDrat": {
+        "steps": 305,
+        "extensionVars": 40,
+        "verifiedDrat": true,
+        "verifiedLratCheck": true
+      }
+    },
+    {
+      "family": "PHP_n^{n+1}",
+      "param": 6,
+      "numVars": 42,
+      "numClauses": 133,
+      "resolutionCdcl": {
+        "status": "UNSAT",
+        "conflicts": 720,
+        "rupSteps": 720,
+        "maxClauseWidth": 23,
+        "avgClauseWidth": 12.94,
+        "verified": true
+      },
+      "polynomialCalculusF2": {
+        "status": "SKIPPED_BUDGET",
+        "steps": 0,
+        "monomials": 0
+      },
+      "polynomialCalculusQ": {
+        "status": "SKIPPED_BUDGET",
+        "steps": 0,
+        "monomials": 0
+      },
+      "cuttingPlanesQ": {
+        "status": "UNSAT_LP_EXACT",
+        "cliquesDetected": 6,
+        "farkasVerified": true
+      },
+      "externalCadical": {
+        "status": "UNSAT",
+        "verifiedByDratTrimAndCpp": true,
+        "dratLines": 1846
+      },
+      "extendedFregeDrat": {
+        "steps": 581,
+        "extensionVars": 70,
+        "verifiedDrat": true,
+        "verifiedLratCheck": true
+      }
+    },
+    {
+      "family": "PHP_n^{n+1}",
+      "param": 7,
+      "numVars": 56,
+      "numClauses": 204,
+      "resolutionCdcl": {
+        "status": "UNSAT",
+        "conflicts": 2298,
+        "rupSteps": 2298,
+        "maxClauseWidth": 31,
+        "avgClauseWidth": 18.03,
+        "verified": true
+      },
+      "polynomialCalculusF2": {
+        "status": "SKIPPED_BUDGET",
+        "steps": 0,
+        "monomials": 0
+      },
+      "polynomialCalculusQ": {
+        "status": "SKIPPED_BUDGET",
+        "steps": 0,
+        "monomials": 0
+      },
+      "cuttingPlanesQ": {
+        "status": "UNSAT_LP_EXACT",
+        "cliquesDetected": 7,
+        "farkasVerified": true
+      },
+      "extendedFregeDrat": {
+        "steps": 1008,
+        "extensionVars": 112,
+        "verifiedDrat": true,
+        "verifiedLratCheck": true
+      }
+    },
+    {
+      "family": "Tseitin_Ladder",
+      "param": 6,
+      "numVars": 9,
+      "numClauses": 24,
+      "resolutionCdcl": {
+        "status": "UNSAT",
+        "conflicts": 16,
+        "rupSteps": 16,
+        "maxClauseWidth": 5,
+        "avgClauseWidth": 2.81,
+        "verified": true
+      },
+      "polynomialCalculusF2": {
+        "status": "UNSAT",
+        "steps": 35,
+        "monomials": 23
+      },
+      "polynomialCalculusQ": {
+        "status": "UNSAT",
+        "steps": 1873,
+        "monomials": 128
+      },
+      "cuttingPlanesQ": {
+        "status": "LP_FEASIBLE_NEED_CUTS",
+        "cliquesDetected": 0,
+        "farkasVerified": false
+      },
+      "externalCadical": {
+        "status": "UNSAT",
+        "verifiedByDratTrimAndCpp": true,
+        "dratLines": 26
+      }
+    },
+    {
+      "family": "Tseitin_Twisted",
+      "param": 6,
+      "numVars": 9,
+      "numClauses": 24,
+      "resolutionCdcl": {
+        "status": "UNSAT",
+        "conflicts": 16,
+        "rupSteps": 16,
+        "maxClauseWidth": 5,
+        "avgClauseWidth": 2.94,
+        "verified": true
+      },
+      "polynomialCalculusF2": {
+        "status": "UNSAT",
+        "steps": 35,
+        "monomials": 23
+      },
+      "polynomialCalculusQ": {
+        "status": "BOUND_REACHED",
+        "steps": 3194,
+        "monomials": 129
+      },
+      "cuttingPlanesQ": {
+        "status": "LP_FEASIBLE_NEED_CUTS",
+        "cliquesDetected": 0,
+        "farkasVerified": false
+      },
+      "externalCadical": {
+        "status": "UNSAT",
+        "verifiedByDratTrimAndCpp": true,
+        "dratLines": 30
+      }
+    },
+    {
+      "family": "Tseitin_Ladder",
+      "param": 8,
+      "numVars": 12,
+      "numClauses": 32,
+      "resolutionCdcl": {
+        "status": "UNSAT",
+        "conflicts": 30,
+        "rupSteps": 30,
+        "maxClauseWidth": 5,
+        "avgClauseWidth": 3.23,
+        "verified": true
+      },
+      "polynomialCalculusF2": {
+        "status": "UNSAT",
+        "steps": 47,
+        "monomials": 31
+      },
+      "polynomialCalculusQ": {
+        "status": "BOUND_REACHED",
+        "steps": 2843,
+        "monomials": 240
+      },
+      "cuttingPlanesQ": {
+        "status": "LP_FEASIBLE_NEED_CUTS",
+        "cliquesDetected": 0,
+        "farkasVerified": false
+      },
+      "externalCadical": {
+        "status": "UNSAT",
+        "verifiedByDratTrimAndCpp": true,
+        "dratLines": 57
+      }
+    },
+    {
+      "family": "Tseitin_Twisted",
+      "param": 8,
+      "numVars": 12,
+      "numClauses": 32,
+      "resolutionCdcl": {
+        "status": "UNSAT",
+        "conflicts": 32,
+        "rupSteps": 32,
+        "maxClauseWidth": 7,
+        "avgClauseWidth": 3.94,
+        "verified": true
+      },
+      "polynomialCalculusF2": {
+        "status": "UNSAT",
+        "steps": 47,
+        "monomials": 31
+      },
+      "polynomialCalculusQ": {
+        "status": "BOUND_REACHED",
+        "steps": 2786,
+        "monomials": 240
+      },
+      "cuttingPlanesQ": {
+        "status": "LP_FEASIBLE_NEED_CUTS",
+        "cliquesDetected": 0,
+        "farkasVerified": false
+      },
+      "externalCadical": {
+        "status": "UNSAT",
+        "verifiedByDratTrimAndCpp": true,
+        "dratLines": 57
+      }
+    },
+    {
+      "family": "Tseitin_Ladder",
+      "param": 10,
+      "numVars": 15,
+      "numClauses": 40,
+      "resolutionCdcl": {
+        "status": "UNSAT",
+        "conflicts": 42,
+        "rupSteps": 42,
+        "maxClauseWidth": 5,
+        "avgClauseWidth": 3.64,
+        "verified": true
+      },
+      "polynomialCalculusF2": {
+        "status": "UNSAT",
+        "steps": 59,
+        "monomials": 39
+      },
+      "polynomialCalculusQ": {
+        "status": "BOUND_REACHED",
+        "steps": 380,
+        "monomials": 240
+      },
+      "cuttingPlanesQ": {
+        "status": "LP_FEASIBLE_NEED_CUTS",
+        "cliquesDetected": 0,
+        "farkasVerified": false
+      },
+      "externalCadical": {
+        "status": "UNSAT",
+        "verifiedByDratTrimAndCpp": true,
+        "dratLines": 116
+      }
+    },
+    {
+      "family": "Tseitin_Twisted",
+      "param": 10,
+      "numVars": 15,
+      "numClauses": 40,
+      "resolutionCdcl": {
+        "status": "UNSAT",
+        "conflicts": 54,
+        "rupSteps": 54,
+        "maxClauseWidth": 8,
+        "avgClauseWidth": 4.69,
+        "verified": true
+      },
+      "polynomialCalculusF2": {
+        "status": "UNSAT",
+        "steps": 59,
+        "monomials": 39
+      },
+      "polynomialCalculusQ": {
+        "status": "BOUND_REACHED",
+        "steps": 420,
+        "monomials": 240
+      },
+      "cuttingPlanesQ": {
+        "status": "LP_FEASIBLE_NEED_CUTS",
+        "cliquesDetected": 0,
+        "farkasVerified": false
+      },
+      "externalCadical": {
+        "status": "UNSAT",
+        "verifiedByDratTrimAndCpp": true,
+        "dratLines": 133
+      }
+    },
+    {
+      "family": "Tseitin_Ladder",
+      "param": 12,
+      "numVars": 18,
+      "numClauses": 48,
+      "resolutionCdcl": {
+        "status": "UNSAT",
+        "conflicts": 56,
+        "rupSteps": 56,
+        "maxClauseWidth": 5,
+        "avgClauseWidth": 3.88,
+        "verified": true
+      },
+      "polynomialCalculusF2": {
+        "status": "UNSAT",
+        "steps": 71,
+        "monomials": 47
+      },
+      "polynomialCalculusQ": {
+        "status": "BOUND_REACHED",
+        "steps": 319,
+        "monomials": 240
+      },
+      "cuttingPlanesQ": {
+        "status": "LP_FEASIBLE_NEED_CUTS",
+        "cliquesDetected": 0,
+        "farkasVerified": false
+      },
+      "externalCadical": {
+        "status": "UNSAT",
+        "verifiedByDratTrimAndCpp": true,
+        "dratLines": 230
+      }
+    },
+    {
+      "family": "Tseitin_Twisted",
+      "param": 12,
+      "numVars": 18,
+      "numClauses": 48,
+      "resolutionCdcl": {
+        "status": "UNSAT",
+        "conflicts": 106,
+        "rupSteps": 106,
+        "maxClauseWidth": 9,
+        "avgClauseWidth": 5.47,
+        "verified": true
+      },
+      "polynomialCalculusF2": {
+        "status": "UNSAT",
+        "steps": 71,
+        "monomials": 47
+      },
+      "polynomialCalculusQ": {
+        "status": "BOUND_REACHED",
+        "steps": 348,
+        "monomials": 240
+      },
+      "cuttingPlanesQ": {
+        "status": "LP_FEASIBLE_NEED_CUTS",
+        "cliquesDetected": 0,
+        "farkasVerified": false
+      },
+      "externalCadical": {
+        "status": "UNSAT",
+        "verifiedByDratTrimAndCpp": true,
+        "dratLines": 230
+      }
+    },
+    {
+      "family": "Ordering_Principle_OP_n",
+      "param": 4,
+      "numVars": 12,
+      "numClauses": 34,
+      "resolutionCdcl": {
+        "status": "UNSAT",
+        "conflicts": 6,
+        "rupSteps": 6,
+        "maxClauseWidth": 3,
+        "avgClauseWidth": 1.67,
+        "verified": true
+      },
+      "polynomialCalculusF2": {
+        "status": "BOUND_REACHED",
+        "steps": 84,
+        "monomials": 94
+      },
+      "polynomialCalculusQ": {
+        "status": "BOUND_REACHED",
+        "steps": 84,
+        "monomials": 94
+      },
+      "cuttingPlanesQ": {
+        "status": "LP_FEASIBLE_NEED_CUTS",
+        "cliquesDetected": 0,
+        "farkasVerified": false
+      },
+      "externalCadical": {
+        "status": "UNSAT",
+        "verifiedByDratTrimAndCpp": true,
+        "dratLines": 15
+      }
+    },
+    {
+      "family": "Ordering_Principle_OP_n",
+      "param": 5,
+      "numVars": 20,
+      "numClauses": 75,
+      "resolutionCdcl": {
+        "status": "UNSAT",
+        "conflicts": 18,
+        "rupSteps": 18,
+        "maxClauseWidth": 6,
+        "avgClauseWidth": 3.44,
+        "verified": true
+      },
+      "polynomialCalculusF2": {
+        "status": "BOUND_REACHED",
+        "steps": 198,
+        "monomials": 237
+      },
+      "polynomialCalculusQ": {
+        "status": "SKIPPED_BUDGET",
+        "steps": 0,
+        "monomials": 0
+      },
+      "cuttingPlanesQ": {
+        "status": "LP_FEASIBLE_NEED_CUTS",
+        "cliquesDetected": 0,
+        "farkasVerified": false
+      },
+      "externalCadical": {
+        "status": "UNSAT",
+        "verifiedByDratTrimAndCpp": true,
+        "dratLines": 19
+      }
+    },
+    {
+      "family": "Ordering_Principle_OP_n",
+      "param": 6,
+      "numVars": 30,
+      "numClauses": 141,
+      "resolutionCdcl": {
+        "status": "UNSAT",
+        "conflicts": 59,
+        "rupSteps": 59,
+        "maxClauseWidth": 9,
+        "avgClauseWidth": 5.63,
+        "verified": true
+      },
+      "polynomialCalculusF2": {
+        "status": "SKIPPED_BUDGET",
+        "steps": 0,
+        "monomials": 0
+      },
+      "polynomialCalculusQ": {
+        "status": "SKIPPED_BUDGET",
+        "steps": 0,
+        "monomials": 0
+      },
+      "cuttingPlanesQ": {
+        "status": "LP_FEASIBLE_NEED_CUTS",
+        "cliquesDetected": 0,
+        "farkasVerified": false
+      },
+      "externalCadical": {
+        "status": "UNSAT",
+        "verifiedByDratTrimAndCpp": true,
+        "dratLines": 37
+      }
+    },
+    {
+      "family": "Clique_Coloring_K_k",
+      "param": 4,
+      "numVars": 12,
+      "numClauses": 34,
+      "resolutionCdcl": {
+        "status": "UNSAT",
+        "conflicts": 7,
+        "rupSteps": 7,
+        "maxClauseWidth": 3,
+        "avgClauseWidth": 1.57,
+        "verified": true
+      },
+      "polynomialCalculusF2": {
+        "status": "BOUND_REACHED",
+        "steps": 710,
+        "monomials": 260
+      },
+      "polynomialCalculusQ": {
+        "status": "BOUND_REACHED",
+        "steps": 671,
+        "monomials": 240
+      },
+      "cuttingPlanesQ": {
+        "status": "UNSAT_LP_EXACT",
+        "cliquesDetected": 4,
+        "farkasVerified": true
+      },
+      "externalCadical": {
+        "status": "UNSAT",
+        "verifiedByDratTrimAndCpp": true,
+        "dratLines": 16
+      }
+    },
+    {
+      "family": "Clique_Coloring_K_k",
+      "param": 5,
+      "numVars": 20,
+      "numClauses": 75,
+      "resolutionCdcl": {
+        "status": "UNSAT",
+        "conflicts": 27,
+        "rupSteps": 27,
+        "maxClauseWidth": 7,
+        "avgClauseWidth": 3.85,
+        "verified": true
+      },
+      "polynomialCalculusF2": {
+        "status": "BOUND_REACHED",
+        "steps": 45,
+        "monomials": 280
+      },
+      "polynomialCalculusQ": {
+        "status": "SKIPPED_BUDGET",
+        "steps": 0,
+        "monomials": 0
+      },
+      "cuttingPlanesQ": {
+        "status": "UNSAT_LP_EXACT",
+        "cliquesDetected": 5,
+        "farkasVerified": true
+      },
+      "externalCadical": {
+        "status": "UNSAT",
+        "verifiedByDratTrimAndCpp": true,
+        "dratLines": 51
+      }
+    }
+  ],
+  "widthLengthObservations": [
+    {
+      "family": "PHP_n^{n+1}",
+      "param": 3,
+      "maxWidth": 3,
+      "proofLength": 7,
+      "bswTheoreticalRatioHint": "ln(S)/w^2 indicator = 0.333"
+    },
+    {
+      "family": "PHP_n^{n+1}",
+      "param": 4,
+      "maxWidth": 7,
+      "proofLength": 27,
+      "bswTheoreticalRatioHint": "ln(S)/w^2 indicator = 0.098"
+    },
+    {
+      "family": "PHP_n^{n+1}",
+      "param": 5,
+      "maxWidth": 16,
+      "proofLength": 143,
+      "bswTheoreticalRatioHint": "ln(S)/w^2 indicator = 0.028"
+    },
+    {
+      "family": "PHP_n^{n+1}",
+      "param": 6,
+      "maxWidth": 23,
+      "proofLength": 720,
+      "bswTheoreticalRatioHint": "ln(S)/w^2 indicator = 0.018"
+    },
+    {
+      "family": "PHP_n^{n+1}",
+      "param": 7,
+      "maxWidth": 31,
+      "proofLength": 2298,
+      "bswTheoreticalRatioHint": "ln(S)/w^2 indicator = 0.012"
+    },
+    {
+      "family": "Tseitin_Ladder",
+      "param": 6,
+      "maxWidth": 5,
+      "proofLength": 16,
+      "bswTheoreticalRatioHint": "ln(S)/w^2 indicator = 0.163"
+    },
+    {
+      "family": "Tseitin_Twisted",
+      "param": 6,
+      "maxWidth": 5,
+      "proofLength": 16,
+      "bswTheoreticalRatioHint": "ln(S)/w^2 indicator = 0.163"
+    },
+    {
+      "family": "Tseitin_Ladder",
+      "param": 8,
+      "maxWidth": 5,
+      "proofLength": 30,
+      "bswTheoreticalRatioHint": "ln(S)/w^2 indicator = 0.198"
+    },
+    {
+      "family": "Tseitin_Twisted",
+      "param": 8,
+      "maxWidth": 7,
+      "proofLength": 32,
+      "bswTheoreticalRatioHint": "ln(S)/w^2 indicator = 0.103"
+    },
+    {
+      "family": "Tseitin_Ladder",
+      "param": 10,
+      "maxWidth": 5,
+      "proofLength": 42,
+      "bswTheoreticalRatioHint": "ln(S)/w^2 indicator = 0.217"
+    },
+    {
+      "family": "Tseitin_Twisted",
+      "param": 10,
+      "maxWidth": 8,
+      "proofLength": 54,
+      "bswTheoreticalRatioHint": "ln(S)/w^2 indicator = 0.090"
+    },
+    {
+      "family": "Tseitin_Ladder",
+      "param": 12,
+      "maxWidth": 5,
+      "proofLength": 56,
+      "bswTheoreticalRatioHint": "ln(S)/w^2 indicator = 0.233"
+    },
+    {
+      "family": "Tseitin_Twisted",
+      "param": 12,
+      "maxWidth": 9,
+      "proofLength": 106,
+      "bswTheoreticalRatioHint": "ln(S)/w^2 indicator = 0.083"
+    },
+    {
+      "family": "Ordering_Principle_OP_n",
+      "param": 4,
+      "maxWidth": 3,
+      "proofLength": 6,
+      "bswTheoreticalRatioHint": "ln(S)/w^2 indicator = 0.312"
+    },
+    {
+      "family": "Ordering_Principle_OP_n",
+      "param": 5,
+      "maxWidth": 6,
+      "proofLength": 18,
+      "bswTheoreticalRatioHint": "ln(S)/w^2 indicator = 0.118"
+    },
+    {
+      "family": "Ordering_Principle_OP_n",
+      "param": 6,
+      "maxWidth": 9,
+      "proofLength": 59,
+      "bswTheoreticalRatioHint": "ln(S)/w^2 indicator = 0.073"
+    },
+    {
+      "family": "Clique_Coloring_K_k",
+      "param": 4,
+      "maxWidth": 3,
+      "proofLength": 7,
+      "bswTheoreticalRatioHint": "ln(S)/w^2 indicator = 0.333"
+    },
+    {
+      "family": "Clique_Coloring_K_k",
+      "param": 5,
+      "maxWidth": 7,
+      "proofLength": 27,
+      "bswTheoreticalRatioHint": "ln(S)/w^2 indicator = 0.098"
+    }
+  ],
+  "separationsObserved": [
+    "PHP_n^{n+1} (n=3..7): Extended Frege/ER-DRAT verificat complet (lrat-check + C++17) în 1.008 pași la n=7 vs 2.298 conflicte RUP CDCL și 7 clicuri Farkas exacte în Cutting Planes Q.",
+    "Tseitin (v=6..12): Ladder menține lățime RUP mărginită; Twisted crește lățimea RUP, în timp ce Gauss F_2 (11 ops la v=12) și PC(F_2) refută polinomial.",
+    "Ordering Principle OP_n (n=4..6): CDCL/CaDiCaL cu învățare DAG rezolvă rapid cu lățime ~n, separat cunoscut de Tree-like Resolution (2^{Ω(n)})."
+  ]
+}
