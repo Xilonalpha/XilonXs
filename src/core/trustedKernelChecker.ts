@@ -131,7 +131,7 @@ export function evaluateSymbolicAstBigInt(
   switch (node.op) {
     case 'CONST': {
       const parsed = parseStrictBigInt(node.value);
-      if (!parsed.ok) return parsed;
+      if (parsed.ok === false) return parsed;
       return { ok: true, value: parsed.value };
     }
     case 'VAR': {
@@ -274,7 +274,7 @@ export function trustedVerifyAdditionChainBigInt(chainInput: unknown): TcbVerifi
   for (let i = 0; i < chainInput.length; i++) {
     checks++;
     const parsed = parseStrictBigInt(chainInput[i]);
-    if (!parsed.ok) {
+    if (parsed.ok === false) {
       failed.push(`Element invalid la indexul ${i}: ${parsed.error}`);
     } else {
       vals.push(parsed.value);
@@ -495,7 +495,7 @@ export function trustedVerifyParametricProof(certInput: unknown): TcbVerificatio
       let parseOk = true;
       for (const [kName, vStr] of Object.entries(sp.specialization)) {
         const p = parseStrictBigInt(vStr);
-        if (!p.ok) {
+        if (p.ok === false) {
           failed.push(`Valoare BigInt invalidă pentru parametrul ${kName}: ${p.error}`);
           parseOk = false;
         } else {
@@ -539,9 +539,9 @@ export function trustedVerifyParametricProof(certInput: unknown): TcbVerificatio
           if (!step.lhsAst || !step.rhsAst) continue;
           const lhsEval = evaluateSymbolicAstBigInt(step.lhsAst, env);
           const rhsEval = evaluateSymbolicAstBigInt(step.rhsAst, env);
-          if (!lhsEval.ok || !rhsEval.ok) {
+          if (lhsEval.ok === false || rhsEval.ok === false) {
             failed.push(
-              `Eroare la evaluarea AST în pasul ${step.stepIndex}: ${!lhsEval.ok ? lhsEval.error : !rhsEval.ok ? rhsEval.error : ''}`
+              `Eroare la evaluarea AST în pasul ${step.stepIndex}: ${lhsEval.ok === false ? lhsEval.error : rhsEval.ok === false ? rhsEval.error : ''}`
             );
           } else if (lhsEval.value !== rhsEval.value) {
             failed.push(
@@ -751,7 +751,7 @@ export function trustedVerifyIncrementalProofTree(
         let syntaxOk = true;
         for (let idx = 0; idx < node.rupSteps.length; idx++) {
           const p = parseStrictRupLine(node.rupSteps[idx], cnf.numVars);
-          if (!p.ok) {
+          if (p.ok === false) {
             failed.push(`Sintaxă RUP invalidă în frunza ${nodeId} la linia ${idx + 1}: ${p.error}`);
             syntaxOk = false;
             break;
@@ -856,7 +856,7 @@ export function trustedVerifyIncrementalProofTree(
       let globalSyntaxOk = true;
       for (let idx = 0; idx < tree.globalRupSteps.length; idx++) {
         const p = parseStrictRupLine(tree.globalRupSteps[idx], cnf.numVars);
-        if (!p.ok) {
+        if (p.ok === false) {
           failed.push(`Sintaxă RUP globală invalidă la linia ${idx + 1}: ${p.error}`);
           globalSyntaxOk = false;
           break;

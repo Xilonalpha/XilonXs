@@ -709,7 +709,7 @@ export function findCertifiedOptimalAdditionChain(
  */
 export function findOptimalAdditionChain(targetNum: number): bigint[] {
   if (targetNum <= 1) return [1n];
-  const res = findCertifiedOptimalAdditionChain(BigInt(targetNum), 200_000);
+  const res = findCertifiedOptimalAdditionChain(BigInt(targetNum), 5_000_000);
   if (res.status === 'OPTIMAL_CERTIFIED' && res.optimalChain) {
     return res.optimalChain.map((s) => BigInt(s));
   }

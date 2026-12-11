@@ -749,7 +749,7 @@ export function auditAllManuscriptsEtapa8(params: {
   const files = fs.existsSync(params.manuscriptsDir)
     ? fs
         .readdirSync(params.manuscriptsDir)
-        .filter((f) => f.endsWith('.md'))
+        .filter((f) => /^manuscript_0[1-9]_.*\.md$/.test(f))
         .sort()
     : [];
 
