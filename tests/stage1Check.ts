@@ -1,5 +1,7 @@
 import { spawnSync } from 'child_process';
 import path from 'path';
+import fs from 'node:fs';
+import os from 'node:os';
 import {
   verifyDratCertificate,
   verifyLratCertificate,
@@ -9,7 +11,6 @@ import {
 import {
   probeExternalVerifiers,
   verifyWithCppNative,
-  runExternalBinaryAdapter,
 } from '../src/core/externalVerifiers';
 import {
   createIncrementalSession,
@@ -33,8 +34,90 @@ function runPythonVerifier(payload: unknown): any {
 console.log('=== 1. External Tool Probe ===');
 const probe = probeExternalVerifiers();
 console.log(probe);
-console.log('cadical probe:', runExternalBinaryAdapter('cadical', [], {}));
-console.log('lean probe:', runExternalBinaryAdapter('lean', [], {}));
+const probeDir = fs.mkdtempSync(
+  path.join(os.tmpdir(), 'xilon-probe-')
+);
+
+try {
+  const cases = [
+    {
+      name: 'sat',
+      cnf: 'p cnf 1 1\n1 0\n',
+      code: 10,
+      result: 'SATISFIABLE'
+    },
+    {
+      name: 'unsat',
+      cnf: 'p cnf 1 2\n1 0\n-1 0\n',
+      code: 20,
+      result: 'UNSATISFIABLE'
+    }
+  ];
+
+  for (const c of cases) {
+    const file = path.join(probeDir, c.name + '.cnf');
+    fs.writeFileSync(file, c.cnf);
+
+    const r = spawnSync('cadical', [file], {
+      encoding: 'utf-8',
+      timeout: 30000
+    });
+
+    const lines = (r.stdout || '').split(/\r?\n/);
+
+    if (r.error || r.status !== c.code ||
+        !lines.some(line => line.trim() === 's ' + c.result)) {
+      throw new Error(
+        'CaDiCaL probe failed: ' + c.name +
+        ' exit=' + r.status + ' ' + r.stderr
+      );
+    }
+
+    console.log('[PASS] CaDiCaL ' + c.result);
+  }
+
+  const leanFile = path.join(probeDir, 'Probe.lean');
+
+  fs.writeFileSync(
+    leanFile,
+    'theorem xilonProbe : 2 + 2 = 4 := by decide\n' +
+    '#print axioms xilonProbe\n'
+  );
+
+  const lean = spawnSync('lean', [leanFile], {
+    encoding: 'utf-8',
+    timeout: 60000
+  });
+
+  if (lean.error || lean.status !== 0 ||
+      !lean.stdout.includes('xilonProbe') ||
+      /sorryAx/.test(lean.stdout + lean.stderr)) {
+    throw new Error(
+      'Lean probe failed: ' + lean.stdout + lean.stderr
+    );
+  }
+
+  console.log('[PASS] Lean real theorem compilation');
+
+  fs.writeFileSync(
+    leanFile,
+    'theorem xilonInvalid : 1 = 2 := by decide\n'
+  );
+
+  const invalid = spawnSync('lean', [leanFile], {
+    encoding: 'utf-8',
+    timeout: 60000
+  });
+
+  if (invalid.error || invalid.status === null ||
+      invalid.status === 0) {
+    throw new Error('Lean negative probe failed');
+  }
+
+  console.log('[PASS] Lean rejects false theorem');
+} finally {
+  fs.rmSync(probeDir, { recursive: true, force: true });
+}
 
 console.log('\n=== 2. Constructive O(n^3) Extended-Resolution DRAT/LRAT for PHP_n^{n+1} ===');
 for (let n = 2; n <= 7; n++) {
