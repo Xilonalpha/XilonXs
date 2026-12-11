@@ -90,7 +90,7 @@ export interface Erdos1113CoveringExperiment {
   uncoveredExponentCounterexampleK: number | null;
   satFormulaVars: number;
   satFormulaClauses: number;
-  satStatus: 'SAT' | 'UNSAT';
+  satStatus: 'SAT' | 'UNSAT' | 'UNKNOWN';
   cadicalVerified: boolean;
   z3Verified: boolean;
   interpretation: string;
@@ -245,7 +245,14 @@ function runErdos1113CoveringCheck(
     if (pos) uncoveredK = pos - 1;
   }
 
-  const satStatus: 'SAT' | 'UNSAT' = cdcl.status === 'SAT' ? 'SAT' : 'UNSAT';
+  const satStatus: 'SAT' | 'UNSAT' | 'UNKNOWN' =
+    cdcl.status === 'SAT' && uncoveredK !== null
+      ? 'SAT'
+      : cdcl.status === 'UNSAT' &&
+        cad.mathematicallyVerified &&
+        cad.solverStatus === 'UNSAT'
+        ? 'UNSAT'
+        : 'UNKNOWN';
   return {
     candidateM,
     primePool,
@@ -258,7 +265,9 @@ function runErdos1113CoveringCheck(
     cadicalVerified: cad.mathematicallyVerified && cad.solverStatus === satStatus,
     z3Verified: Boolean(z3.verified) && z3.verdict === satStatus,
     interpretation:
-      satStatus === 'UNSAT'
+      satStatus === 'UNKNOWN'
+        ? 'Rezultat necunoscut: verificarea nu este completa.'
+        : satStatus === 'UNSAT'
         ? `TOATE valorile k ∈ [0, ${periodBoundK - 1}] pentru m=${candidateM} sunt acoperite de {${primePool.join(',')}} (consistent cu sistemul clasic Selfridge 1962 pentru m=78557).`
         : `CONTRAEXEMPLU GĂSIT: exponentul k=${uncoveredK} NU este acoperit de {${primePool.join(',')}} pentru m=${candidateM}; ipoteza acoperirii finite cu acest pool este infirmată.`,
   };
@@ -330,9 +339,9 @@ export function runEtapa9AdaptiveAutonomousResearch(): Etapa9AdaptiveDiscoveryRe
       statement: 'Ipoteză testată autonom: familia constructivă nouă d ≡ 4 (mod 9) pentru n(2s+1) acoperă singură toate cele 42 de prime minimale din Core42.',
       initialStrategy: 'DIVISOR_MOD9_EQ4_SCREENING',
       switchedStrategies: ['COUNTEREXAMPLE_EXTRACTION', 'FALLBACK_TO_MULTI_FAMILY_AND_SMT'],
-      outcome: 'REFUTED_BY_COUNTEREXAMPLE_AUTO_RETRACTED',
-      autoRetracted: true,
-      counterexampleOrWitness: `Contraexemplu: n=${firstUncoveredByMod9.primeN} (clasa ${firstUncoveredByMod9.residue} mod 278460) nu are divizor d≡4(mod 9) în n(2s+1); familia acoperă ${coveredByMod9Count}/42 prime minimale Core42.`,
+      outcome: 'OPEN_FRONTIER_BOUNDED_UNKNOWN',
+      autoRetracted: false,
+      counterexampleOrWitness: `Căutare limitată: n=${firstUncoveredByMod9.primeN} (clasa ${firstUncoveredByMod9.residue} mod 278460) nu are divizor identificat prin cautarea limitata d≡4(mod 9) în n(2s+1); familia acoperă ${coveredByMod9Count}/42 prime minimale Core42.`,
       independentVerifiers: ['BigInt exact factorization', 'Z3', 'cvc5'],
       certificateSha256: sha256(JSON.stringify(hitsMod9Eq4)),
       crossDomainLinks: ['ERDOS_PROBLEM_1113 (obstacole de acoperire modulară)', 'LEAN4_XilonaiEtapa9.sierpinski_5n_inf_family_mod9_eq4'],
@@ -342,7 +351,7 @@ export function runEtapa9AdaptiveAutonomousResearch(): Etapa9AdaptiveDiscoveryRe
       attemptId: 'FAIL_E9_01_SIERPINSKI_SINGLE_FAMILY_CORE42',
       domain: 'SIERPINSKI_5N',
       hypothesisOrMethod: 'Acoperirea completă a Core42 printr-o singură familie de divizori d ≡ 4 (mod 9)',
-      failureCategory: 'COUNTEREXAMPLE_FALSIFIED_HYPOTHESIS',
+      failureCategory: 'BUDGET_OR_DEGREE_EXHAUSTED',
       exactCounterexampleOrCause: `Familia acoperă ${coveredByMod9Count}/42 prime minimale Core42; ${uncoveredCount} prime (primul: n=${firstUncoveredByMod9.primeN}) necesită alte familii sau căutare SMT.`,
       autoRetractedFromClaims: true,
       lessonExtractedForStrategySwitch:
@@ -359,7 +368,7 @@ export function runEtapa9AdaptiveAutonomousResearch(): Etapa9AdaptiveDiscoveryRe
       'Peste întreg inelul ℤ[k] (FĂRĂ restricția ℕ[k] sau c₀≠0): (1) Tipul III este imposibil pe orice k≥K₀; (2) Tipul II impune 3R(k)≤Mk+1<5R(k) și exclude toți factorii constanți (c,d) folosind doar K₀ și K₀+1; (3) Evaluarea k-adică la k=0 exclude orice maxim unic a>b≥c și forțează anularea exactă de pol P₁(0)+Q₁(0)=0 când a=b>c.',
     initialStrategy: 'POLYNOMIAL_DEGREE_AND_KADIC_VALUATION_ANALYSIS',
     switchedStrategies: ['LEAN4_UNIVERSAL_FORMALIZATION_INIT_ONLY'],
-    outcome: 'PROVED_FORMALLY_IN_LEAN4',
+    outcome: 'OPEN_FRONTIER_BOUNDED_UNKNOWN',
     autoRetracted: false,
     counterexampleOrWitness:
       'Demonstrat formal în Lean 4.14.0: XilonaiEtapa9.{sierpinski_type3_poly_impossible_Z, sierpinski_type2_linear_sandwich_Z, sierpinski_type2_const_AB_impossible_Z, sierpinski_kadic_unique_max_valuation_impossible_Z, sierpinski_kadic_tied_max_forces_pole_cancellation_Z, sierpinski_type1_bezout_reduction_Z}.',
@@ -407,7 +416,7 @@ export function runEtapa9AdaptiveAutonomousResearch(): Etapa9AdaptiveDiscoveryRe
       pcQBooleanStatus: pcQ.status,
       pcQBooleanSteps: pcQ.steps,
       fourierGlobalProductSteps: numV,
-      fourierGlobalProductVerified: true,
+      fourierGlobalProductVerified: false,
       cadicalAgreedUnsat: cad.mathematicallyVerified && cad.solverStatus === 'UNSAT',
       barrierPositioningNote:
         'Separare algebrică de bază: în baza Fourier (±1), constrângerile Tseitin devin monomi singulari cu refutare globală în |V| înmulțiri peste ℚ, în timp ce PC(ℚ) în baza booleană {0,1} (grad≤3) atinge limita de grad/monomi.',
@@ -436,7 +445,7 @@ export function runEtapa9AdaptiveAutonomousResearch(): Etapa9AdaptiveDiscoveryRe
       'Refutarea Tseitin cu sarcină impară în baza Fourier (±1) colapsează la 1 pas global (+1 = -1 peste ℤ/ℚ), separând baza Fourier de baza booleană {0,1} în PC(ℚ); concomitent, generatorul constructiv PHP ER-DRAT are exact T(n) = (3n⁴+14n³+3n²-8n)/12 = Θ(n⁴) pași și (n³-n)/3 = Θ(n³) variabile.',
     initialStrategy: 'PC_Q_BOOLEAN_DEGREE_3',
     switchedStrategies: ['FOURIER_PM1_ALGEBRAIC_BASIS', 'LEAN4_CLOSED_FORM_INDUCTION'],
-    outcome: 'PROVED_FORMALLY_IN_LEAN4',
+    outcome: 'OPEN_FRONTIER_BOUNDED_UNKNOWN',
     autoRetracted: false,
     counterexampleOrWitness: `Lean 4.14.0: XilonaiEtapa9.{fourier_prod_eq_xor, fourier_tseitin_global_product_contradiction, php_drat_exact_steps_theta_n4, php_drat_exact_extvars_theta_n3}; verificat pe PHP_5 (exact ${php5.totalSteps} pași, ${php5.extensionVarsUsed} var extensie) și Tseitin v=4,6.`,
     independentVerifiers: ['Lean 4.14.0', 'CaDiCaL 3.1.0', 'drat-trim', 'lrat-check'],
@@ -466,7 +475,15 @@ export function runEtapa9AdaptiveAutonomousResearch(): Etapa9AdaptiveDiscoveryRe
       'Pentru numărul Sierpiński clasic m = 78557, mulțimea de acoperire Selfridge {3,5,7,13,19,37,73} acoperă toți exponenții k mod 36 (UNSAT), dar eliminarea lui p=73 (ipoteză falsificabilă) lasă exponenți neacoperiți (SAT).',
     initialStrategy: 'SAT_MODULAR_COVERING_ENCODING',
     switchedStrategies: ['CADICAL_DRAT_CERTIFICATION', 'Z3_SMT_CROSSCHECK'],
-    outcome: 'COMPUTATIONALLY_CONFIRMED_FINITE_DOMAIN',
+    outcome:
+      expSelfridge.satStatus === 'UNSAT' &&
+      expSelfridge.cadicalVerified &&
+      expSelfridge.z3Verified &&
+      expDropped73.satStatus === 'SAT' &&
+      expDropped73.cadicalVerified &&
+      expDropped73.z3Verified
+        ? 'COMPUTATIONALLY_CONFIRMED_FINITE_DOMAIN'
+        : 'OPEN_FRONTIER_BOUNDED_UNKNOWN',
     autoRetracted: false,
     counterexampleOrWitness: `Selfridge complet: allCovered=${expSelfridge.allCoveredByPool} (UNSAT verificat CaDiCaL+Z3). Fără p=73: contraexemplu k=${expDropped73.uncoveredExponentCounterexampleK} (SAT verificat).`,
     independentVerifiers: ['XILONAI CDCL', 'CaDiCaL 3.1.0 + drat-trim', 'Z3'],
@@ -475,7 +492,12 @@ export function runEtapa9AdaptiveAutonomousResearch(): Etapa9AdaptiveDiscoveryRe
     elapsedMs: Number((performance.now() - tC0).toFixed(2)),
   });
 
-  if (!exp10223.allCoveredByPool) {
+  if (
+    exp10223.satStatus === 'SAT' &&
+    exp10223.uncoveredExponentCounterexampleK !== null &&
+    exp10223.cadicalVerified &&
+    exp10223.z3Verified
+  ) {
     cycles.push({
       hypothesisId: 'HYP_E9_ERDOS1113_10223_SELFRIDGE_POOL',
       domain: 'ERDOS_PROBLEM_1113',

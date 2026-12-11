@@ -2,7 +2,7 @@
  * XILONAI — Multi-Proof-System Empirical Complexity Comparator (Etapa 9 Extended).
  * Audit-hardened guarantees:
  *   1. ZERO hardcoded/preset conclusions: every summary number is computed directly from live execution rows.
- *   2. Exact Ben-Sasson–Wigderson (2001) indicator using natural logarithm ln (base e):
+ *   2. Empirical width-size diagnostic inspired by BSW (2001) using natural logarithm ln (base e):
  *        BSW_indicator = (ln(S) * n) / max(1, w_max - w_0)^2
  *      with explicit logBase: 'e', numVars n, initialClauseWidth w_0, and maxDerivedWidth w_max.
  *   3. NEVER infers asymptotic separations from finite experiments (`asymptoticExtrapolationAllowed: false`).
@@ -233,7 +233,7 @@ export function runMultiSystemProofComplexityStudy(): {
     const cdcl = solveCdcl(cnf, 20000);
     const cdclVer = cdcl.status === 'UNSAT' ? verifyRupCertificate(cnf, cdcl.rupText).verified : false;
     const widths = cdcl.rupProof.map((s) => s.clause.length);
-    const maxW = widths.length ? Math.max(...widths) : 0;
+    const maxW = widths.reduce((m, w) => Math.max(m, w), initialW0);
     const avgW = widths.length ? Number((widths.reduce((a, b) => a + b, 0) / widths.length).toFixed(2)) : 0;
 
     const runPcF2 = cnf.numVars <= 24;
@@ -318,14 +318,14 @@ export function runMultiSystemProofComplexityStudy(): {
     rows.push(row);
 
     // Exact Ben-Sasson–Wigderson (2001) dimensionless indicator using natural log (base e):
-    // BSW theorem: S >= exp(Omega((w - w0)^2 / n))  <=>  (ln(S) * n) / max(1, w - w0)^2 = Omega(1)
+    // BSW concerns minimum resolution width and proof size; observed RUP width is not minimum width.  <=>  (ln(S) * n) / max(1, w - w0)^2 = Omega(1)
     const widthGap = Math.max(1, maxW - initialW0);
     const proofLen = cdcl.rupProof.length;
     const bswVal =
       proofLen > 0
         ? Number(((Math.log(proofLen) * cnf.numVars) / (widthGap * widthGap)).toFixed(4))
         : 0;
-    widthObs.push({
+    if (cdcl.status === 'UNSAT' && cdclVer && proofLen > 0) widthObs.push({
       family,
       param,
       numVars: cnf.numVars,
@@ -413,7 +413,7 @@ export function runMultiSystemProofComplexityStudy(): {
     );
   }
   separationsObserved.push(
-    `[AVERTISMENT METODOLOGIC] Toate cifrele de mai sus provin din instanțe finite (n ≤ 12) și NU constituie dovezi de separare asimptotică; separările asimptotice provin exclusiv din teoremele formale demonstrate (ex. BSW în Lean 4, Cook 1976, Urquhart 1987).`
+    `[AVERTISMENT METODOLOGIC] Toate cifrele de mai sus provin din instanțe finite (n ≤ 12) și NU constituie dovezi de separare asimptotică; indicatorul empiric nu certifică limite inferioare și nu demonstrează separări asimptotice.`
   );
 
   return {

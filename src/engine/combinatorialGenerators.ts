@@ -308,7 +308,7 @@ export function searchTriangleFreeNon3Colorable(nVertices: number): GraphCounter
         for (let u = 0; u < n; u++) if ((adjMask[v] >> u) & 1) deg++;
         if (deg < minDeg) minDeg = deg;
       }
-      if (minDeg >= 3 && !is3Colorable()) {
+      if (!is3Colorable()) {
         non3ColorableTriangleFreeCount++;
         if (currentEdgeCount < minWitnessEdgeCount) {
           minWitnessEdgeCount = currentEdgeCount;
