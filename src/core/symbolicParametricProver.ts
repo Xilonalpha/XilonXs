@@ -11,7 +11,7 @@
  *   (validated on regression test [1, 2, 3] for k=2, 2^2-1=3)
  */
 
-import fs from 'fs';
+import { verifyLeanTheorem } from './leanExecutionIntegrity';
 import path from 'path';
 import {
   analyzeAdditionChain,
@@ -78,23 +78,21 @@ export interface DiscoveredSymbolicInvariant {
   evidence: string;
 }
 
-function checkLeanTheoremVerifiedOnDisk(theoremRef: string | null): boolean {
+function checkLeanTheoremVerifiedOnDisk(
+  theoremRef: string | null
+): boolean {
   if (!theoremRef) return false;
-  try {
-    const clean = theoremRef.replace(/^XilonaiRules\./, '').replace(/\s*\(.*$/, '').trim();
-    if (!/^[A-Za-z0-9_']+$/.test(clean)) return false;
-    const rulesPath = path.resolve(process.cwd(), 'lean', 'XilonaiEngineRules.lean');
-    if (!fs.existsSync(rulesPath)) return false;
-    const rawContent = fs.readFileSync(rulesPath, 'utf-8');
-    const codeOnly = rawContent
-      .replace(/\/-[\s\S]*?-\//g, '')
-      .replace(/--.*$/gm, '');
-    if (/\bsorry\b/.test(codeOnly) || /\baxiom\b/.test(codeOnly)) return false;
-    const declRegex = new RegExp(`\\b(?:theorem|lemma)\\s+${clean}\\b`);
-    return declRegex.test(codeOnly);
-  } catch {
-    return false;
-  }
+
+  const rulesPath = path.resolve(
+    process.cwd(),
+    'lean',
+    'XilonaiEngineRules.lean'
+  );
+
+  return verifyLeanTheorem(
+    rulesPath,
+    theoremRef
+  ).verified;
 }
 
 /**
@@ -230,10 +228,10 @@ export function proveSymbolicMersenneLiftingParametric(
     finiteSamplesTested: spotChecks.length,
     counterexamplesFound: spotChecks.filter((s) => !s.holds).length,
     hasStructuredProofArtifact: true,
-    internalVerifierExecuted: true,
-    internalVerifierPassed: allSpotChecksHold,
-    lean4CompiledCleanly: allLeanRulesVerified,
-    lean4ZeroSorryAndStandardAxioms: allLeanRulesVerified,
+    internalVerifierExecuted: false,
+    internalVerifierPassed: false,
+    lean4CompiledCleanly: false,
+    lean4ZeroSorryAndStandardAxioms: false,
     lean4TheoremRef: 'XilonaiRules.brauer_block_lifting_rule',
   });
 
@@ -249,9 +247,9 @@ export function proveSymbolicMersenneLiftingParametric(
     lean4UniversalRuleRefs,
     astRoot,
     spotChecksBigInt: spotChecks,
-    verifiedByRules: allSpotChecksHold && allLeanRulesVerified,
+    verifiedByRules: false,
     lean4UniversalRulesVerified: allLeanRulesVerified,
-    finiteChecksOnly: !allLeanRulesVerified,
+    finiteChecksOnly: true,
     epistemicStatus,
   };
 
@@ -371,10 +369,10 @@ export function proveSymbolicSparsePowerFamily(
     finiteSamplesTested: spotChecks.length,
     counterexamplesFound: spotChecks.filter((s) => !s.holds).length,
     hasStructuredProofArtifact: true,
-    internalVerifierExecuted: true,
-    internalVerifierPassed: allSpotChecksHold,
-    lean4CompiledCleanly: allLeanRulesVerified,
-    lean4ZeroSorryAndStandardAxioms: allLeanRulesVerified,
+    internalVerifierExecuted: false,
+    internalVerifierPassed: false,
+    lean4CompiledCleanly: false,
+    lean4ZeroSorryAndStandardAxioms: false,
     lean4TheoremRef: 'XilonaiRules.kummer_binary_carry_conservation',
   });
 
@@ -390,9 +388,9 @@ export function proveSymbolicSparsePowerFamily(
     lean4UniversalRuleRefs,
     astRoot: sumABC,
     spotChecksBigInt: spotChecks,
-    verifiedByRules: allSpotChecksHold && allLeanRulesVerified,
+    verifiedByRules: false,
     lean4UniversalRulesVerified: allLeanRulesVerified,
-    finiteChecksOnly: !allLeanRulesVerified,
+    finiteChecksOnly: true,
     epistemicStatus,
   };
 

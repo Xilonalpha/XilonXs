@@ -340,7 +340,7 @@ const suiteSummaries: Record<string, { executed: number; passed: number; elapsed
       }
       passed++;
     } else {
-      // 50 Cross-Language External Checks (TS === C++17 === Python 3.11) on DRAT/LRAT/SAT
+      // 50 Cross-Language External Checks (TS === C++17 === Python 3) on DRAT/LRAT/SAT
       const nHoles = 2 + (i % 4); // PHP 2..5
       const php = generatePigeonholeCnf(nHoles);
       const dimacs = formatDimacs(php);
@@ -369,7 +369,7 @@ const suiteSummaries: Record<string, { executed: number; passed: number; elapsed
     executed: count,
     passed,
     elapsedMs: Number((performance.now() - t0).toFixed(2)),
-    notes: 'Disguised XOR-3 + F2 Gauss + Cutting Planes Q + PC(F2) + C++17/Python 3.11 DRAT/LRAT',
+    notes: 'Disguised XOR-3 + F2 Gauss + Cutting Planes Q + PC(F2) + C++17/Python 3 DRAT/LRAT',
   };
 }
 

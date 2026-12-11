@@ -191,7 +191,7 @@ export function auditInternationalMathematicalTools(): {
       binaryPath: sympyPresent ? 'python3 -m sympy' : null,
       version: sympyPresent ? 'installed' : null,
       license: 'BSD-3-Clause',
-      compatibilityNotes: sympyPresent ? 'Disponibil în Python 3.' : 'Modul Python absent (Python 3.11.2 stdlib + fractions.Fraction este activ pentru verificarea independentă).',
+      compatibilityNotes: sympyPresent ? 'Disponibil în Python 3.' : 'Modul Python absent (Python 3 stdlib + fractions.Fraction este activ pentru verificarea independentă).',
       outputFormatSupported: 'Python SymPy (.py)',
       realExecutionVerified: sympyPresent,
     },

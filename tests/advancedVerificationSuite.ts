@@ -195,7 +195,7 @@ runCheck('external_cadical_kissat_drat_lrat_differential_and_forgeries', () => {
   return { checks, details: 'CaDiCaL & Kissat matched 100% across SAT/UNSAT; PHP_5 verified by 6 checkers; all DRAT/LRAT forgeries rejected.' };
 });
 
-// 3. Real Z3 4.8.12 Differential Model & UNSAT Tests
+// 3. Real Z3 Differential Model & UNSAT Tests
 runCheck('z3_real_smt2_verification', () => {
   let checks = 0;
   const php2 = generatePigeonholeCnf(2);
@@ -210,7 +210,7 @@ runCheck('z3_real_smt2_verification', () => {
   assert.equal(verifyWithZ3(generateSmtLib2(k4, 'k4_3col'), k4).verified, true);
   checks++;
 
-  return { checks, details: 'Z3 4.8.12 verified UNSAT (PHP_2, K4_3col) & SAT with independent verifySatModel check (Tseitin_6).' };
+  return { checks, details: 'Z3 verified UNSAT (PHP_2, K4_3col) & SAT with independent verifySatModel check (Tseitin_6).' };
 });
 
 // 4. Addition Chains, Kummer Carries & Unbounded Parametric Proofs (no ceiling!)

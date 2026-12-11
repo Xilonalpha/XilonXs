@@ -55,15 +55,21 @@ function runStage4OriginalityTests() {
     [1024, 500, 3],
     [2048, 1024, 17],
   ]);
-  check('Unbounded Mersenne lifting parametric proof verified up to k=2048 (~617 digits)', () => {
+  check('Mersenne candidate: finite checks up to k=2048 without universal promotion', () => {
     assert.equal(mersenneCert.unbounded, true);
-    assert.equal(mersenneCert.verifiedByRules, true);
+    assert.equal(mersenneCert.verifiedByRules, false);
+    assert.equal(mersenneCert.lean4UniversalRulesVerified, true);
+    assert.equal(mersenneCert.finiteChecksOnly, true);
+    assert.equal(mersenneCert.epistemicStatus, 'PROOF_CANDIDATE');
     const tcb = trustedVerifyParametricProof(mersenneCert);
     assert.equal(tcb.verified, true, tcb.details);
   });
 
-  check('Unbounded sparse 3-power sum parametric proof verified up to 2^2048', () => {
-    assert.equal(sparseCert.verifiedByRules, true);
+  check('Sparse 3-power candidate: finite checks without universal promotion', () => {
+    assert.equal(sparseCert.verifiedByRules, false);
+    assert.equal(sparseCert.lean4UniversalRulesVerified, true);
+    assert.equal(sparseCert.finiteChecksOnly, true);
+    assert.equal(sparseCert.epistemicStatus, 'PROOF_CANDIDATE');
     const tcb = trustedVerifyParametricProof(sparseCert);
     assert.equal(tcb.verified, true, tcb.details);
   });
@@ -184,7 +190,8 @@ function runStage4OriginalityTests() {
   check('Adaptive orchestrator routes heterogeneous problems to optimal verified solvers', () => {
     const paramRes = orchestrateAdaptiveProblem({ kind: 'PARAMETRIC_ADDITION_CHAIN', schema: '2^k-1' });
     assert.equal(paramRes.selectedParadigm, 'SYMBOLIC_PARAMETRIC_BIGINT');
-    assert.equal(paramRes.verifiedIndependently, true);
+    assert.equal(paramRes.verifiedIndependently, false);
+    assert.equal(paramRes.outcome, 'INCONCLUSIVE');
 
     const xorRes = orchestrateAdaptiveProblem({ kind: 'CNF_DIMACS', cnf: generateDisguisedXor3Cnf(8, true).cnf });
     assert.equal(xorRes.selectedParadigm, 'EXACT_ALGEBRA_F2_GAUSS');

@@ -463,7 +463,7 @@ export function runSierpinskiEtapa8Research(): SierpinskiEtapa8ResearchReport {
     }
   }
 
-  // Verify ALL 42 prime witnesses independently via Z3 4.8.12 AND cvc5 1.5.0!
+  // Verify ALL 42 prime witnesses independently via Z3 AND cvc5!
   const smt2Batch = buildSierpinskiBatchSmt2(
     witnesses.map((w) => ({ n: w.smallestPrimeN, x: w.x, y: w.y, z: w.z }))
   );

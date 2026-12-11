@@ -178,7 +178,7 @@ export const CdclSatWorkbench: React.FC = () => {
               Motor SAT CDCL (1-UIP) și Verificator Independent RUP
             </h1>
             <p className="text-xs text-slate-600 mt-1">
-              Rezolvă formule în format DIMACS CNF, emite certificate RUP (subset RUP al DRAT, fără inferențe RAT) și le verifică independent în TypeScript și Python 3.11.
+              Rezolvă formule în format DIMACS CNF, emite certificate RUP (subset RUP al DRAT, fără inferențe RAT) și le verifică independent în TypeScript și Python 3.
             </p>
           </div>
           <label className="inline-flex items-center gap-2 text-xs text-slate-700 cursor-pointer">
@@ -281,7 +281,7 @@ export const CdclSatWorkbench: React.FC = () => {
                   Nicio rulare executată pe formula curentă
                 </div>
                 <p className="text-xs text-slate-500 max-w-md mx-auto">
-                  Apăsați „Execută CDCL + Verificator” pentru a rula solverul cu învățare 1-UIP, a verifica independent în TypeScript + Python 3.11 și a genera exporturile RUP / SMT2 / Lean 4.
+                  Apăsați „Execută CDCL + Verificator” pentru a rula solverul cu învățare 1-UIP, a verifica independent în TypeScript + Python 3 și a genera exporturile RUP / SMT2 / Lean 4.
                 </p>
               </div>
             ) : (
@@ -352,7 +352,7 @@ export const CdclSatWorkbench: React.FC = () => {
                       <div>{response.rupVerification.reason}</div>
                       {response.pythonCrossCheck?.executed && (
                         <div className="font-mono text-[11px] pt-1">
-                          Cross-check Python 3.11: {response.pythonCrossCheck.reason}
+                          Cross-check Python 3: {response.pythonCrossCheck.reason}
                         </div>
                       )}
                     </div>
@@ -364,7 +364,7 @@ export const CdclSatWorkbench: React.FC = () => {
                       <div className="font-mono break-all">{response.result.model.join(' ')}</div>
                       {response.pythonCrossCheck?.executed && (
                         <div className="font-mono text-[11px] pt-1">
-                          Cross-check Python 3.11: {response.pythonCrossCheck.reason}
+                          Cross-check Python 3: {response.pythonCrossCheck.reason}
                         </div>
                       )}
                     </div>

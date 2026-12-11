@@ -745,14 +745,14 @@ function buildManuscript11(
 
 **Authors**: XILONAI Autonomous Mathematical Research Engine (Independent Research Archive, Stage 9)  
 **Date**: 2026-12-10  
-**Classification**: \`BINGO INTERMEDIAR\` (formally proved in Lean 4.14.0 & cross-verified by CaDiCaL 3.1.0, Kissat 4.0.4, drat-trim, lrat-check, Z3 4.8.12, cvc5 1.5.0, C++17; zero claims regarding $P \\neq NP$)
+**Classification**: \`BINGO INTERMEDIAR\` (formally proved in Lean 4.14.0 & cross-verified by CaDiCaL 3.1.0, Kissat 4.0.4, drat-trim, lrat-check, Z3, cvc5, C++17; zero claims regarding $P \\neq NP$)
 
 ## Abstract
 
 We establish three tightly verified results connecting Proof Complexity, certified SAT/DRAT verification, and modular covering systems:
 1. **Formal Lean 4 Fourier ($\\pm 1$) Tseitin collapse**: In \`XilonaiEtapa9.fourier_prod_eq_xor\` and \`XilonaiEtapa9.fourier_tseitin_global_product_contradiction\`, we prove universally that every connected Tseitin instance with odd charge collapses in the multiplicative Fourier ($\\pm 1$) basis to $+1 = -1$ over $\\mathbb{Z}$ and $\\mathbb{Q}$ in a single global product ($|V|$ multiplications), contrasting sharply with Boolean $\\{0,1\\}$ Polynomial Calculus over $\\mathbb{Q}$ (Grigoriev 1998; Buss–Grigoriev–Impagliazzo–Pitassi 2001).
 2. **Exact $\\Theta(n^4)$ complexity of constructive PHP ER-DRAT**: Correcting the earlier $O(n^3)$ step-count documentation error found during the independent audit, we formally prove in Lean 4.14.0 (\`php_drat_exact_extvars_theta_n3\` and \`php_drat_exact_steps_theta_n4\`) that the constructive Cook (1976) ER-DRAT generator uses exactly $E(n) = (n^3 - n)/3 = \\Theta(n^3)$ extension variables and $T(n) = (3 n^4 + 14 n^3 + 3 n^2 - 8 n)/12 = \\Theta(n^4)$ DRAT proof steps.
-3. **Autonomous 3rd open problem — Erdős Problem #1113**: Selected autonomously by XILONAI due to its structural kinship with Sierpiński $5/n$ covering obstructions, we encode finite covering tests for $m \\cdot 2^k + 1$ as exact SAT/SMT formulas verified simultaneously by CDCL, CaDiCaL 3.1.0, and Z3 4.8.12, confirming Selfridge's covering for $m = 78557$, falsifying its 6-prime subset via counterexample, and auto-retracting the falsified hypothesis that Selfridge's pool covers $m = 10223$.
+3. **Autonomous 3rd open problem — Erdős Problem #1113**: Selected autonomously by XILONAI due to its structural kinship with Sierpiński $5/n$ covering obstructions, we encode finite covering tests for $m \\cdot 2^k + 1$ as exact SAT/SMT formulas verified simultaneously by CDCL, CaDiCaL 3.1.0, and Z3, confirming Selfridge's covering for $m = 78557$, falsifying its 6-prime subset via counterexample, and auto-retracting the falsified hypothesis that Selfridge's pool covers $m = 10223$.
 
 ## 1. Exact Closed-Form Verification of Constructive PHP ER-DRAT Complexity
 
@@ -1276,7 +1276,7 @@ ${fixedBugs.map((b) => `- **${b.bugId}** (${b.severity}): ${b.fixImplemented}`).
 
 - Subsisteme verificate: **${massiveSummary.passedSubsystems}/${massiveSummary.totalSubsystems}**
 - Verificări individuale trecute: **${massiveSummary.passedChecks}/${massiveSummary.totalChecks}** (\`allPassed = ${massiveSummary.allPassed}\`)
-- Instrumente externe independente utilizate: \`CaDiCaL 3.1.0\`, \`Kissat 4.0.4\`, \`drat-trim\`, \`lrat-check\`, \`Z3 4.8.12\`, \`cvc5 1.5.0 --check-proofs\`, \`cpp_verifier (C++17)\`, \`Python 3 fractions.Fraction\`, \`Lean 4.14.0\`.
+- Instrumente externe independente utilizate: \`CaDiCaL 3.1.0\`, \`Kissat 4.0.4\`, \`drat-trim\`, \`lrat-check\`, \`Z3\`, \`cvc5 --check-proofs\`, \`cpp_verifier (C++17)\`, \`Python 3 fractions.Fraction\`, \`Lean 4.14.0\`.
 
 ## 3. Audit individual Lean 4 \`#print axioms\` (\`etapa9_lean_individual_axioms_audit.json\`)
 

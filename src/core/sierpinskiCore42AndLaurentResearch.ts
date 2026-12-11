@@ -1416,7 +1416,7 @@ export function runSierpinskiCore42AndLaurentResearch(options?: {
   const all42Payload = {
     generatedAt: new Date().toISOString(),
     epistemicNotice:
-      'Toate cele 42 de soluții de mai jos sunt soluții individuale verificate exact (BigInt + Z3 4.8.12 + cvc5 1.5.0) pentru cel mai mic număr prim n din fiecare dintre cele 42 de clase Core42 mod 278460. Rezolvarea celor 42 de reprezentanți NU rezolvă cele 42 de clase infinite de congruență.',
+      'Toate cele 42 de soluții de mai jos sunt soluții individuale verificate exact (BigInt + Z3 + cvc5) pentru cel mai mic număr prim n din fiecare dintre cele 42 de clase Core42 mod 278460. Rezolvarea celor 42 de reprezentanți NU rezolvă cele 42 de clase infinite de congruență.',
     modulus: 278460,
     totalClasses: witnesses.length,
     all42VerifiedBigInt: witnesses.length === 42 && witnesses.every((w) => w.bigintExactVerified),

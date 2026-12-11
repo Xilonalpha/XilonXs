@@ -391,7 +391,7 @@ export function runAutonomousDiscoveryLoop(
         strategy: '2-WL + Backtracking Isomorphism + Z3 + Lean 4.14 + Incremental RUP',
       },
       stage7IndependentVerification: {
-        verifiersRun: ['Bijection-Check', 'Z3-4.8.12', 'Lean-4.14.0', 'Incremental-RUP'],
+        verifiersRun: ['Bijection-Check', 'Z3', 'Lean-4.14.0', 'Incremental-RUP'],
         allVerified: iso.verifiedBijection && Boolean(z3Res.verified) && Boolean(lean4Res.verified) && incRupOk,
       },
       stage8Archived: { addedNew: c3Added, deduplicatedSkipped: !c3Added },

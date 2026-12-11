@@ -420,10 +420,11 @@ async function main(): Promise<void> {
   record(
     'SECTION_2_SYMBOLIC_PROVER',
     'SYM_05_NO_HARDCODED_UNIVERSAL_WITHOUT_LEAN',
-    'Symbolic prover derives epistemicStatus & lean4UniversalRulesVerified live from Lean 4.14.0',
+    'Verified auxiliary Lean rules do not certify the full parametric theorem',
     genuineMersenne.lean4UniversalRulesVerified === true &&
-      genuineMersenne.epistemicStatus === 'FORMALLY_VERIFIED' &&
-      genuineMersenne.finiteChecksOnly === false,
+      genuineMersenne.epistemicStatus === 'PROOF_CANDIDATE' &&
+      genuineMersenne.finiteChecksOnly === true &&
+      genuineMersenne.verifiedByRules === false,
     `epistemic=${genuineMersenne.epistemicStatus}, leanLive=${genuineMersenne.lean4UniversalRulesVerified}`
   );
 
@@ -690,7 +691,7 @@ async function main(): Promise<void> {
   record(
     'SECTION_7_EXTERNAL_CROSSCHECK',
     'EXT_03_Z3_AND_CVC5_ACCEPT_VALID_REJECT_FORGED',
-    'Both Z3 4.8.12 and cvc5 1.5.0 verify valid 5/7=1/2+1/5+1/70 (UNSAT negation) and reject forged 5/7=1/2+1/5+1/71 (SAT negation)',
+    'Both Z3 and cvc5 verify valid 5/7=1/2+1/5+1/70 (UNSAT negation) and reject forged 5/7=1/2+1/5+1/71 (SAT negation)',
     z3Valid.verdict === 'UNSAT' && z3Fake.verdict === 'SAT' && cvc5Valid.verdict === 'UNSAT' && cvc5Fake.verdict === 'SAT',
     `z3=(${z3Valid.verdict},${z3Fake.verdict}), cvc5=(${cvc5Valid.verdict},${cvc5Fake.verdict})`
   );

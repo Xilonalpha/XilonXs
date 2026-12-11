@@ -201,7 +201,7 @@ export function runEtapa6DiscoveryCampaign(options?: {
 
 **ID Campanie:** \`${campaignId}\`  
 **Dată Audit & Cercetare:** ${result.timestamp}  
-**Mediu Verificat:** Lean \`${leanAudit.leanVersion}\` (fără Mathlib, \`Init\`-only), CaDiCaL 3.1.0, Kissat 4.0.4, Z3 4.8.12, drat-trim, lrat-check, C++17, Python 3.11.2.
+**Mediu Verificat:** Lean \`${leanAudit.leanVersion}\` (fără Mathlib, \`Init\`-only), CaDiCaL 3.1.0, Kissat 4.0.4, Z3, drat-trim, lrat-check, C++17, Python 3.
 
 ---
 

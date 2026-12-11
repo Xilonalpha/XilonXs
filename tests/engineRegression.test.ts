@@ -140,7 +140,7 @@ runSuite('verifySatModel_soundness', () => {
   const pyAccept = runPythonCheck({ kind: 'sat', dimacs: formatDimacs(cnfSat), model: [1, -2] });
   assert.equal(pyAccept.valid, true);
 
-  return '7 cazuri limită SAT verificate atât în TypeScript cât și în Python 3.11';
+  return '7 cazuri limită SAT verificate atât în TypeScript cât și în Python 3';
 });
 
 // Suite 2: Exhaustive Brute-Force Differential Comparison (300 small random + edge CNF formulas)

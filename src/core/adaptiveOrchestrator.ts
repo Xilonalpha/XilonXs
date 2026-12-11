@@ -149,7 +149,7 @@ export function orchestrateAdaptiveProblem(
   candidates.push({
     paradigm: 'SMT_Z3',
     suitabilityScore: cnf.numVars <= 30 ? 84 : 74,
-    reason: 'Motor SMT extern Z3 4.8.12 cu verificare model/UNSAT.',
+    reason: 'Motor SMT extern Z3 cu verificare model/UNSAT.',
   });
   candidates.push({
     paradigm: 'SAT_KISSAT',
@@ -300,7 +300,7 @@ export interface BenchmarkInstanceComparison {
 
 /**
  * Benchmarks XILONAI solvers head-to-head against international tools (CaDiCaL 3.1.0,
- * Kissat 4.0.4, Z3 4.8.12, drat-trim, cpp_verifier) on identical instances and conditions.
+ * Kissat 4.0.4, Z3, drat-trim, cpp_verifier) on identical instances and conditions.
  */
 export function runInternationalBenchmarkComparison(): {
   generatedAt: string;

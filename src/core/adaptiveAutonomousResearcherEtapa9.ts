@@ -12,7 +12,7 @@
  *   3. Adaptive strategy switching on failure + mandatory full 64-char SHA-256 certificate
  *      re-verification before reusing any cached theorem or lemma.
  *   4. Cross-domain mathematical linkage & independent external verification (CaDiCaL, Kissat,
- *      drat-trim, lrat-check, Z3 4.8.12, cvc5 1.5.0 --check-proofs, C++17, Lean 4.14.0).
+ *      drat-trim, lrat-check, Z3, cvc5 --check-proofs, C++17, Lean 4.14.0).
  */
 
 import crypto from 'crypto';
@@ -333,7 +333,7 @@ export function runEtapa9AdaptiveAutonomousResearch(): Etapa9AdaptiveDiscoveryRe
       outcome: 'REFUTED_BY_COUNTEREXAMPLE_AUTO_RETRACTED',
       autoRetracted: true,
       counterexampleOrWitness: `Contraexemplu: n=${firstUncoveredByMod9.primeN} (clasa ${firstUncoveredByMod9.residue} mod 278460) nu are divizor d≡4(mod 9) în n(2s+1); familia acoperă ${coveredByMod9Count}/42 prime minimale Core42.`,
-      independentVerifiers: ['BigInt exact factorization', 'Z3 4.8.12', 'cvc5 1.5.0'],
+      independentVerifiers: ['BigInt exact factorization', 'Z3', 'cvc5'],
       certificateSha256: sha256(JSON.stringify(hitsMod9Eq4)),
       crossDomainLinks: ['ERDOS_PROBLEM_1113 (obstacole de acoperire modulară)', 'LEAN4_XilonaiEtapa9.sierpinski_5n_inf_family_mod9_eq4'],
       elapsedMs: Number((performance.now() - tA0).toFixed(2)),
@@ -469,7 +469,7 @@ export function runEtapa9AdaptiveAutonomousResearch(): Etapa9AdaptiveDiscoveryRe
     outcome: 'COMPUTATIONALLY_CONFIRMED_FINITE_DOMAIN',
     autoRetracted: false,
     counterexampleOrWitness: `Selfridge complet: allCovered=${expSelfridge.allCoveredByPool} (UNSAT verificat CaDiCaL+Z3). Fără p=73: contraexemplu k=${expDropped73.uncoveredExponentCounterexampleK} (SAT verificat).`,
-    independentVerifiers: ['XILONAI CDCL', 'CaDiCaL 3.1.0 + drat-trim', 'Z3 4.8.12'],
+    independentVerifiers: ['XILONAI CDCL', 'CaDiCaL 3.1.0 + drat-trim', 'Z3'],
     certificateSha256: sha256(JSON.stringify([expSelfridge, expDropped73, exp10223])),
     crossDomainLinks: ['SIERPINSKI_5N (obstrucții de acoperire finită)', 'Erdős Problem #1113 (Filaseta–Ford–Konyagin–Pomerance–Yu 2008)'],
     elapsedMs: Number((performance.now() - tC0).toFixed(2)),
@@ -485,7 +485,7 @@ export function runEtapa9AdaptiveAutonomousResearch(): Etapa9AdaptiveDiscoveryRe
       outcome: 'REFUTED_BY_COUNTEREXAMPLE_AUTO_RETRACTED',
       autoRetracted: true,
       counterexampleOrWitness: `Contraexemplu SAT verificat independent (CaDiCaL+Z3): k=${exp10223.uncoveredExponentCounterexampleK} nu este divizibil cu niciun prim din {3,5,7,13,19,37,73} pentru 10223·2^k + 1.`,
-      independentVerifiers: ['XILONAI CDCL', 'CaDiCaL 3.1.0', 'Z3 4.8.12'],
+      independentVerifiers: ['XILONAI CDCL', 'CaDiCaL 3.1.0', 'Z3'],
       certificateSha256: sha256(JSON.stringify(exp10223)),
       crossDomainLinks: ['Erdős Problem #1113', 'Seventeen or Bust open candidates'],
       elapsedMs: Number((performance.now() - tC0).toFixed(2)),

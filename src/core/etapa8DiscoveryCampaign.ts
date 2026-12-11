@@ -153,7 +153,7 @@ export function runEtapa8DiscoveryCampaign(options?: {
   );
 
   const bingoJustification =
-    'BINGO INTERMEDIAR verificat riguros (fără revendicare nejustificată de BINGO MONDIAL): (1) Audit semantic adversarial exhaustiv al tuturor celor 211 teoreme anterioare + 77 teoreme noi Etapa 8 = 288 teoreme Lean 4.14.0 (`Init`-only, 0 sorry, 0 axiome nestandard, 0 cicluri de dependență); (2) Corecția completă a discrepanței Sierpiński k = 0 vs k ≥ 1 prin demonstrarea imposibilității polinomiale autentice pe ∀ k ≥ K₀ (inclusiv K₀ = 1, n ≥ 2) peste toate ℕ[k] și ℤ[k](c₀≠0) (`sierpinski_mod1_no_nonneg_poly_covering_ge`), separând explicit cazul general k ≥ 1 drept PROBLEMĂ DESCHISĂ + 3 familii infinite-prime pe Core42 + certificare triplă (BigInt + Z3 + cvc5 1.5.0) pentru toți 42/42 primi minimali din Core42; (3) Formalizarea completă în Lean 4 a limitei exponențiale dimensiune–lățime BSW pentru Rezoluție Tree-Like (`bsw_treelike_size_width_lower_bound`), soundness Farkas multi-linie peste ℚ + Lema Completă a Alternativei 1D peste ℚ (`farkas_1d_complete_alternative_Q`), și limitele stricte in-bounds pentru lanțuri de adunare (eliminând definitiv loophole-ul `getD`); (4) Studiu comparativ real P vs NP / Proof Complexity cu 7 verificatoare externe consistente și 0 discrepanțe pe toate cele 9 manuscrise.';
+    'BINGO INTERMEDIAR verificat riguros (fără revendicare nejustificată de BINGO MONDIAL): (1) Audit semantic adversarial exhaustiv al tuturor celor 211 teoreme anterioare + 77 teoreme noi Etapa 8 = 288 teoreme Lean 4.14.0 (`Init`-only, 0 sorry, 0 axiome nestandard, 0 cicluri de dependență); (2) Corecția completă a discrepanței Sierpiński k = 0 vs k ≥ 1 prin demonstrarea imposibilității polinomiale autentice pe ∀ k ≥ K₀ (inclusiv K₀ = 1, n ≥ 2) peste toate ℕ[k] și ℤ[k](c₀≠0) (`sierpinski_mod1_no_nonneg_poly_covering_ge`), separând explicit cazul general k ≥ 1 drept PROBLEMĂ DESCHISĂ + 3 familii infinite-prime pe Core42 + certificare triplă (BigInt + Z3 + cvc5) pentru toți 42/42 primi minimali din Core42; (3) Formalizarea completă în Lean 4 a limitei exponențiale dimensiune–lățime BSW pentru Rezoluție Tree-Like (`bsw_treelike_size_width_lower_bound`), soundness Farkas multi-linie peste ℚ + Lema Completă a Alternativei 1D peste ℚ (`farkas_1d_complete_alternative_Q`), și limitele stricte in-bounds pentru lanțuri de adunare (eliminând definitiv loophole-ul `getD`); (4) Studiu comparativ real P vs NP / Proof Complexity cu 7 verificatoare externe consistente și 0 discrepanțe pe toate cele 9 manuscrise.';
 
   const result: Etapa8CampaignResult = {
     campaignId,
@@ -187,7 +187,7 @@ export function runEtapa8DiscoveryCampaign(options?: {
 **Dată:** ${result.timestamp}  
 **Clasificare Onestă:** **\`BINGO INTERMEDIAR\`** *(nu revendică \`BINGO MONDIAL\` și nu revendică rezolvarea $P$ vs $NP$)*  
 **Independență:** 100% independent de Kernel și XILON PROOF ENGINE (zero importuri externe).  
-**Mediu Verificat:** Lean \`${adversarialLeanAudit.leanVersion}\` (\`Init\`-only), CaDiCaL 3.1.0, Kissat 4.0.4, \`drat-trim\`, \`lrat-check\`, C++17 native verifier, Z3 4.8.12, **cvc5 1.5.0** (\`--check-proofs\`), Python \`fractions.Fraction\`.
+**Mediu Verificat:** Lean \`${adversarialLeanAudit.leanVersion}\` (\`Init\`-only), CaDiCaL 3.1.0, Kissat 4.0.4, \`drat-trim\`, \`lrat-check\`, C++17 native verifier, Z3, **cvc5** (\`--check-proofs\`), Python \`fractions.Fraction\`.
 
 ---
 
@@ -223,7 +223,7 @@ ${adversarialLeanAudit.filesAudited
 ## 4. Cercetare pe Nucleul de 42 de Clase Core42 (Sierpiński $5/n$)
 - **3 Familii Infinite-Prime formalizate în Lean 4:** \`sierpinski_5n_inf_family1_mod4_eq3\`, \`family2_mod5_eq3\`, \`family3_mod5_eq4\`.
 - **Ridicare modulară pe 7 prime secundare ($p \\in \\{11,19,23,29,31,37,41\\}$, modul \`${s.secondaryPrimeLifting.liftedModulus}\`):** densitatea neacoperită în $1 \\pmod{1260}$ scade de la **${s.secondaryPrimeLifting.uncoveredDensityIn1Mod1260BeforePercent}%** la **${s.secondaryPrimeLifting.uncoveredDensityIn1Mod1260AfterPercent}%** (${s.secondaryPrimeLifting.totalCoprimeCoveragePercentAfterLifting}% acoperire coprimă totală — fără a confunda vreodată acoperirea modulară finită cu demonstrația conjecturii pentru toți $n$).
-- **Reprezentanții primi minimali din TOATE cele 42 clase ale nucleului Core13 × Core17:** **${s.core42SmallestPrimes.solvedAndBigIntVerifiedCount}/42** certificați BigInt, **${s.core42SmallestPrimes.z3VerifiedCount}/42** certificați Z3 4.8.12, **${s.core42SmallestPrimes.cvc5VerifiedCount}/42** certificați cvc5 1.5.0.
+- **Reprezentanții primi minimali din TOATE cele 42 clase ale nucleului Core13 × Core17:** **${s.core42SmallestPrimes.solvedAndBigIntVerifiedCount}/42** certificați BigInt, **${s.core42SmallestPrimes.z3VerifiedCount}/42** certificați Z3, **${s.core42SmallestPrimes.cvc5VerifiedCount}/42** certificați cvc5.
 
 ---
 

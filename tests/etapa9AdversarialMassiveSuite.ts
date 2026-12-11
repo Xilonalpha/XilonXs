@@ -217,7 +217,7 @@ function main() {
   results.push(
     runSubsystem(
       '1_CDCL_AND_STRICT_DIMACS',
-      ['cadical 3.1.0', 'kissat 4.0.4', 'z3 4.8.12', 'cvc5 1.5.0', 'cpp_verifier'],
+      ['cadical 3.1.0', 'kissat 4.0.4', 'Z3', 'cvc5', 'cpp_verifier'],
       (check, note) => {
         const badDimacsInputs = [
           '1 2 0\n', // missing p cnf header
@@ -592,7 +592,7 @@ function main() {
   results.push(
     runSubsystem(
       '5_F2_GAUSSIAN_ELIMINATION',
-      ['cadical 3.1.0', 'z3 4.8.12'],
+      ['cadical 3.1.0', 'Z3'],
       (check, note) => {
         for (const n of [8, 12, 16]) {
           const odd = generateDisguisedXor3Cnf(n, true).cnf;
@@ -716,7 +716,7 @@ function main() {
   results.push(
     runSubsystem(
       '9_PRESBURGER_AND_FOURIER_MOTZKIN',
-      ['z3 4.8.12'],
+      ['Z3'],
       (check, note) => {
         // EXISTS x in [10, 100]: x ≡ 4 (mod 7) and x ≡ 0 (mod 5) -> e.g. x = 25? 25%7=4, 25%5=0!
         const pExists = decidePresburger1Var(
@@ -793,12 +793,12 @@ function main() {
   );
 
   // ---------------------------------------------------------------------------
-  // 11. SMT (Z3 4.8.12 + cvc5 1.5.0 --check-proofs) Structured Verdicts
+  // 11. SMT (Z3 + cvc5 --check-proofs) Structured Verdicts
   // ---------------------------------------------------------------------------
   results.push(
     runSubsystem(
       '11_SMT_Z3_AND_CVC5_STRUCTURED',
-      ['z3 4.8.12', 'cvc5 1.5.0 (--check-proofs)'],
+      ['Z3', 'cvc5 (--check-proofs)'],
       (check, note) => {
         const smtUnsat = `
 (set-logic QF_LIA)
@@ -836,7 +836,7 @@ function main() {
         const c5S = verifyWithCvc5(smtSat);
         check('z3_qf_nia_sat_structured', Boolean(z3S.verified) && z3S.verdict === 'SAT');
         check('cvc5_qf_nia_sat_structured', Boolean(c5S.verified) && c5S.verdict === 'SAT');
-        note('Both Z3 4.8.12 and cvc5 1.5.0 (--check-proofs) returned structured SAT/UNSAT verdicts with 64-char SHA-256 digests.');
+        note('Both Z3 and cvc5 (--check-proofs) returned structured SAT/UNSAT verdicts with 64-char SHA-256 digests.');
       }
     )
   );
