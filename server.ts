@@ -1,4 +1,6 @@
 import express from 'express';
+import { orchestrateAndRecord } from './src/core/unifiedOrchestrator';
+import { UnifiedRunRegistry } from './src/core/unifiedRunRegistry';
 import fs from 'fs';
 import path from 'path';
 import crypto from 'crypto';
@@ -213,6 +215,21 @@ async function startServer() {
   ensureArchiveDir();
   const app = express();
   app.use(express.json({ limit: '2mb' }));
+  app.post('/api/research/unified/run', (req,res) => {
+    try {
+      if (!req.body || !['STUDIO','REWIND','PARAMETRIC_ADDITION_CHAIN'].includes(req.body.kind)) {
+        res.status(400).json({error:'Unsupported unified problem kind'}); return;
+      }
+      if(req.body.kind==='PARAMETRIC_ADDITION_CHAIN'&&!['2^k-1','sparse_3pow'].includes(req.body.schema)){
+        res.status(400).json({error:'Unsupported schema'}); return;
+      }
+      res.json(orchestrateAndRecord(req.body));
+    } catch(err) {res.status(400).json({error:(err as Error).message});}
+  });
+  app.get('/api/research/unified/run/:id',(req,res)=>{
+    try {res.json(new UnifiedRunRegistry().read(req.params.id));}
+    catch {res.status(404).json({error:'Run unavailable or integrity check failed'});}
+  });
 
   app.get('/api/research/capabilities', (_req, res) => {
     const extProbe = probeExternalVerifiers();
