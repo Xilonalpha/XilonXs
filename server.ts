@@ -1,4 +1,6 @@
 import express from 'express';
+import { runDivisibilityResearch } from './src/core/divisibilityResearchPipeline';
+import { refineBinaryHypotheses } from './src/core/binaryHypothesisRefinement';
 import { orchestrateAndRecord } from './src/core/unifiedOrchestrator';
 import { UnifiedRunRegistry } from './src/core/unifiedRunRegistry';
 import fs from 'fs';
@@ -229,6 +231,16 @@ async function startServer() {
   app.get('/api/research/unified/run/:id',(req,res)=>{
     try {res.json(new UnifiedRunRegistry().read(req.params.id));}
     catch {res.status(404).json({error:'Run unavailable or integrity check failed'});}
+  });
+
+  app.post('/api/research/unified/discovery', (req,res)=>{
+    try {
+      const mode=req.body?.mode;
+      if(mode!=='divisibility'&&mode!=='binary')return res.status(400).json({error:'Unsupported discovery mode'});
+      const records=mode==='divisibility'?runDivisibilityResearch():refineBinaryHypotheses();
+      const runId=new UnifiedRunRegistry().record('RESEARCH_CAMPAIGN',JSON.stringify({mode}),JSON.stringify(records));
+      return res.json({runId,records,novelty:'NOT_ASSESSED',literature:'NOT_CHECKED'});
+    }catch(err){return res.status(500).json({error:'Discovery execution failed'});}
   });
 
   app.get('/api/research/capabilities', (_req, res) => {
