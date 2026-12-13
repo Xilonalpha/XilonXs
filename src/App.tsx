@@ -21,11 +21,15 @@ import { ScalingAndCounterexamplesView } from './components/ScalingAndCounterexa
 import { ExactAlgebraLeanView } from './components/ExactAlgebraLeanView';
 import { ResearchArchiveView } from './components/ResearchArchiveView';
 
+import { UnifiedLabView } from './components/UnifiedLabView';
+type AppSection = WorkbenchSection | 'unified';
+
 const NAV_ITEMS: Array<{
-  id: WorkbenchSection;
+  id: AppSection;
   label: string;
   icon: typeof BookOpen;
 }> = [
+  { id: 'unified', label: 'Laborator Unificat', icon: Cpu },
   { id: 'audit', label: 'Audit Științific', icon: BookOpen },
   { id: 'sat-cdcl', label: 'Motor CDCL & RUP', icon: Cpu },
   { id: 'scaling', label: 'Scalare & Contraexemple', icon: LineChart },
@@ -33,7 +37,8 @@ const NAV_ITEMS: Array<{
   { id: 'archive', label: 'Arhivă Reproductibilă', icon: Archive },
 ];
 
-const SECTION_TITLES: Record<WorkbenchSection, string> = {
+const SECTION_TITLES: Record<AppSection, string> = {
+  unified: 'Laborator matematic unificat',
   audit: 'Audit Științific și Direcții Deschise',
   'sat-cdcl': 'Motor SAT CDCL, RUP/DRAT și Export SMT/Lean 4',
   scaling: 'Experimente Asimptotice și Căutare Combinatorică',
@@ -42,7 +47,7 @@ const SECTION_TITLES: Record<WorkbenchSection, string> = {
 };
 
 export default function App() {
-  const [activeSection, setActiveSection] = useState<WorkbenchSection>('audit');
+  const [activeSection, setActiveSection] = useState<AppSection>('audit');
 
   return (
     <div className="min-h-screen flex bg-[#F8FAFC] text-[#0F172A]">
@@ -137,6 +142,7 @@ export default function App() {
           {activeSection === 'audit' && (
             <ScientificAuditView onNavigate={setActiveSection} />
           )}
+          {activeSection === 'unified' && <UnifiedLabView />}
           {activeSection === 'sat-cdcl' && <CdclSatWorkbench />}
           {activeSection === 'scaling' && <ScalingAndCounterexamplesView />}
           {activeSection === 'algebra-lean' && <ExactAlgebraLeanView />}
