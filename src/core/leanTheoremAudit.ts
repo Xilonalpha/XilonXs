@@ -22,6 +22,7 @@ export interface AuditedLeanTheorem {
   signature: string;
   dependsOnSymbols: string[];
   axioms: string[];
+  axiomAuditStatus: 'VERIFIED' | 'UNKNOWN';
   hasSorry: boolean;
   usesCustomAxiom: boolean;
   semanticAuditStatus:
@@ -44,6 +45,7 @@ export interface LeanFullAuditReport {
     helperLemmaCount: number;
     compiledExitZero: boolean;
     elapsedMs: number;
+    diagnostic?: string;
   }>;
   totalTheoremsAudited: number;
   prior46TheoremsCount: number;
@@ -53,6 +55,7 @@ export interface LeanFullAuditReport {
   centralTheoremsCount: number;
   helperLemmasCount: number;
   sorryCount: number;
+  unknownAxiomCount: number;
   customAxiomCount: number;
   unresolvedDiscrepanciesCount: number;
   discrepanciesFoundInAudit: Array<{
@@ -329,6 +332,7 @@ export function runCompleteLeanTheoremAudit(options?: {
 
     let compiledExitZero = false;
     let elapsedMs = 0;
+    let diagnostic: string | undefined;
     const axiomsMap = new Map<string, string[]>();
 
     if (leanBinaryAvailable) {
@@ -339,10 +343,12 @@ export function runCompleteLeanTheoremAudit(options?: {
       const proc = spawnSync('lean', ['--stdin'], {
         input: `${source}\n${printCmds}\n`,
         encoding: 'utf-8',
-        timeout: 120000,
+        timeout: 300000,
+        maxBuffer: 16 * 1024 * 1024,
       });
       elapsedMs = Date.now() - t0;
-      compiledExitZero = proc.status === 0;
+      compiledExitZero = proc.status === 0 && !proc.error;
+      if (!compiledExitZero) diagnostic = [proc.error?.message, `exit=${proc.status}, signal=${proc.signal}`, proc.stderr, proc.stdout].filter(Boolean).join('\n').slice(-16000);
       const stdout = proc.stdout || '';
 
       for (const line of stdout.split('\n')) {
@@ -373,6 +379,7 @@ export function runCompleteLeanTheoremAudit(options?: {
       if (theoremTier === 'CENTRAL_THEOREM') fileCentralCount++;
       else fileHelperCount++;
 
+      const axiomAuditStatus = compiledExitZero && axiomsMap.has(fullName) ? 'VERIFIED' : 'UNKNOWN';
       const axioms = axiomsMap.get(fullName) ?? [];
       const hasSorry =
         axioms.includes('sorryAx') || /\bsorry\b/.test(th.bodyText) || /\badmit\b/.test(th.bodyText);
@@ -395,6 +402,7 @@ export function runCompleteLeanTheoremAudit(options?: {
         signature: th.signature,
         dependsOnSymbols: deps,
         axioms,
+        axiomAuditStatus,
         hasSorry,
         usesCustomAxiom,
         semanticAuditStatus: sem ? sem.status : 'MATCH_EXACT',
@@ -404,6 +412,11 @@ export function runCompleteLeanTheoremAudit(options?: {
       });
     }
 
+    if (compiledExitZero && parsed.some(p => !axiomsMap.has(`${target.namespace}.${p.name}`))) {
+      compiledExitZero = false;
+      diagnostic = 'Missing #print axioms output for one or more theorems';
+    }
+    if (!compiledExitZero) console.error(`[Lean audit] ${target.file}: ${diagnostic ?? 'Lean unavailable'}`);
     filesAudited.push({
       file: target.file,
       namespace: target.namespace,
@@ -413,6 +426,7 @@ export function runCompleteLeanTheoremAudit(options?: {
       helperLemmaCount: fileHelperCount,
       compiledExitZero,
       elapsedMs,
+      diagnostic,
     });
   }
 
@@ -494,6 +508,7 @@ export function runCompleteLeanTheoremAudit(options?: {
     etapa8NewTheoremsCount: etapa8Count,
     centralTheoremsCount: centralCount,
     helperLemmasCount: helperCount,
+    unknownAxiomCount: auditedTheorems.filter(t => t.axiomAuditStatus === 'UNKNOWN').length,
     sorryCount: auditedTheorems.filter((t) => t.hasSorry).length,
     customAxiomCount: auditedTheorems.filter((t) => t.usesCustomAxiom).length,
     unresolvedDiscrepanciesCount,
