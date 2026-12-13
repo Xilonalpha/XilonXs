@@ -6,7 +6,7 @@ const digest = (s: string) => createHash('sha256').update(s,'utf8').digest('hex'
 const limit = 16 * 1024 * 1024;
 export class UnifiedRunRegistry {
   constructor(private root = resolve(process.cwd(),'research_archive','unified_runs')) {}
-  record(engine: 'XILONXS' | 'STUDIO_PRODUCTION' | 'STUDIO_REWIND', requestJson: string, resultJson: string): string {
+  record(engine: 'XILONXS' | 'STUDIO_PRODUCTION' | 'STUDIO_REWIND' | 'RESEARCH_CAMPAIGN', requestJson: string, resultJson: string): string {
     if (Buffer.byteLength(requestJson)+Buffer.byteLength(resultJson)>limit) throw new Error('Record exceeds budget');
     JSON.parse(requestJson); JSON.parse(resultJson);
     const raw = JSON.stringify({schema:'xilon.run/v1',engine,requestJson,resultJson,verification:'NOT_ESTABLISHED_BY_STORAGE'});
