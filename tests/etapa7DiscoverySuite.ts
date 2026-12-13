@@ -14,9 +14,12 @@ import { validateOmxfDocument } from '../src/core/universalOpenExchangeFormat';
 async function runTests() {
   console.log('--- TEST SUITE ETAPA 7: TEOREME GENERALE LEAN 4, MOD 278460, BSW ARBITRAR, SPDR ∀ k ≥ 0 ---');
 
+  console.log('[START] Lean compilation and axiom audit');
   // 1. Audit complet al tuturor celor 4 module Lean 4
   const audit = runCompleteLeanTheoremAudit({ includeEtapa6: true, includeEtapa7: true });
+  console.log('[Lean audit]', JSON.stringify(audit.filesAudited, null, 2));
   assert.strictEqual(audit.leanBinaryAvailable, true, 'Lean 4 trebuie să fie disponibil');
+  assert.strictEqual(audit.unknownAxiomCount, 0, 'Every theorem requires explicit axiom evidence');
   assert.strictEqual(audit.filesAudited.length, 4, 'Trebuie auditate toate cele 4 fișiere Lean 4');
   assert(
     audit.filesAudited.every((f) => f.compiledExitZero),
