@@ -38,3 +38,11 @@ export * from './etapa9ConsolidationCampaign';
 
 export * from './studioBridge';
 export * from './unifiedOrchestrator';
+
+export * from './unifiedResearchCampaign';
+export * from './persistentResearchCampaign';
+export * from './binaryHypothesisSearch';
+export * from './binaryHypothesisRefinement';
+export * from './divisibilityHypothesisSearch';
+export * from './divisibilityCertificate';
+export * from './divisibilityResearchPipeline';
