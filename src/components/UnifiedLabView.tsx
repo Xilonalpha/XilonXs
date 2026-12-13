@@ -1,0 +1,40 @@
+import { useState } from 'react';
+
+const examples = {
+  STUDIO: {kind:'STUDIO',request:{operation:'sparse',problem:{terms:[[0,1],[128,1]]}}},
+  XILONXS: {kind:'PARAMETRIC_ADDITION_CHAIN',schema:'2^k-1'},
+  REWIND: {kind:'REWIND',mode:'rewind',request:{}}
+};
+export function UnifiedLabView(){
+  const [input,setInput]=useState(JSON.stringify(examples.STUDIO,null,2));
+  const [output,setOutput]=useState('');
+  const [id,setId]=useState('');
+  const [busy,setBusy]=useState(false);
+  const [error,setError]=useState('');
+  async function execute(retrieve=false){
+    setBusy(true);setError('');setOutput('');
+    try{
+      if(retrieve&&!/^[a-f0-9]{64}$/.test(id))throw new Error('Identificator SHA-256 invalid');
+      const body=retrieve?undefined:JSON.stringify(JSON.parse(input));
+      const response=await fetch(retrieve?'/api/research/unified/run/'+id:'/api/research/unified/run',retrieve?{}:{method:'POST',headers:{'Content-Type':'application/json'},body});
+      const data=await response.json();
+      if(!response.ok)throw new Error(data.error||'Eroare HTTP '+response.status);
+      setOutput(JSON.stringify(data,null,2));
+      if(typeof data.runId==='string')setId(data.runId);
+    }catch(e){setError(e instanceof Error?e.message:String(e));}
+    finally{setBusy(false);}
+  }
+  return <section className="space-y-5">
+    <h2 className="text-xl font-semibold">Laborator matematic unificat</h2>
+    <p className="text-sm text-slate-600">Execută probleme prin motoarele originale. Un rezultat COMPLETED nu implică validare matematică independentă.</p>
+    <div className="flex flex-wrap gap-2">{Object.entries(examples).map(([name,value])=><button key={name} disabled={busy} className="border rounded px-3 py-2" onClick={()=>setInput(JSON.stringify(value,null,2))}>{name}</button>)}</div>
+    <p className="text-xs text-slate-500">Pentru Rewind, completează obiectul request cu regulile originale și modificate.</p>
+    <label className="block text-sm font-medium" htmlFor="unified-input">Problemă JSON</label>
+    <textarea id="unified-input" disabled={busy} className="w-full min-h-64 border rounded-lg p-3 font-mono text-sm" value={input} onChange={e=>setInput(e.target.value)}/>
+    <button disabled={busy} className="bg-blue-900 text-white rounded px-4 py-2 disabled:opacity-50" onClick={()=>void execute()}>{busy?'Se procesează…':'Execută și arhivează'}</button>
+    <label className="block text-sm font-medium" htmlFor="unified-id">Identificator experiment</label>
+    <div className="flex flex-wrap gap-2"><input id="unified-id" disabled={busy} className="flex-1 min-w-0 border rounded p-2 font-mono text-xs" value={id} onChange={e=>setId(e.target.value)}/><button disabled={busy} className="border rounded px-3" onClick={()=>void execute(true)}>Recuperează</button></div>
+    {error&&<p role="alert" className="text-red-700">{error}</p>}
+    {output&&<pre className="overflow-auto max-h-[36rem] bg-white border rounded-lg p-4 text-xs whitespace-pre-wrap break-all">{output}</pre>}
+  </section>;
+}
