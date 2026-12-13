@@ -1,4 +1,5 @@
 import express from 'express';
+import { runResolutionWidthResearch } from './src/core/resolutionWidthResearch';
 import { runDivisibilityResearch } from './src/core/divisibilityResearchPipeline';
 import { refineBinaryHypotheses } from './src/core/binaryHypothesisRefinement';
 import { orchestrateAndRecord } from './src/core/unifiedOrchestrator';
@@ -236,8 +237,8 @@ async function startServer() {
   app.post('/api/research/unified/discovery', (req,res)=>{
     try {
       const mode=req.body?.mode;
-      if(mode!=='divisibility'&&mode!=='binary')return res.status(400).json({error:'Unsupported discovery mode'});
-      const records=mode==='divisibility'?runDivisibilityResearch():refineBinaryHypotheses();
+      if(mode!=='divisibility'&&mode!=='binary'&&mode!=='resolution')return res.status(400).json({error:'Unsupported discovery mode'});
+      const records=mode==='divisibility'?runDivisibilityResearch():mode==='binary'?refineBinaryHypotheses():runResolutionWidthResearch();
       const runId=new UnifiedRunRegistry().record('RESEARCH_CAMPAIGN',JSON.stringify({mode}),JSON.stringify(records));
       return res.json({runId,records,novelty:'NOT_ASSESSED',literature:'NOT_CHECKED'});
     }catch(err){return res.status(500).json({error:'Discovery execution failed'});}
