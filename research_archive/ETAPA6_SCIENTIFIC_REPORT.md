@@ -1,8 +1,8 @@
 # XILONAI — RAPORT ȘTIINȚIFIC ETAPA 6 (CAMPANIE DE DESCOPERIRE ORIGINALĂ)
 
-**ID Campanie:** `ETAPA6-2026-12-10T17-10-45-308Z`  
-**Dată Audit & Cercetare:** 2026-12-10T17:11:18.087Z  
-**Mediu Verificat:** Lean `Lean (version 4.14.0, x86_64-unknown-linux-gnu, commit 410fab728470, Release)` (fără Mathlib, `Init`-only), CaDiCaL 3.1.0, Kissat 4.0.4, Z3 4.8.12, drat-trim, lrat-check, C++17, Python 3.11.2.
+**ID Campanie:** `ETAPA6-2026-12-13T01-00-06-096Z`  
+**Dată Audit & Cercetare:** 2026-12-13T01:00:44.855Z  
+**Mediu Verificat:** Lean `Lean (version 4.14.0, aarch64-unknown-linux-gnu, commit 410fab728470, Release)` (fără Mathlib, `Init`-only), CaDiCaL 3.1.0, Kissat 4.0.4, Z3, drat-trim, lrat-check, C++17, Python 3.
 
 ---
 

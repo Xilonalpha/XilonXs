@@ -1,0 +1,140 @@
+{
+  "name": "Tseitin_twisted_6_SAT",
+  "width": 0,
+  "originalClauses": 0,
+  "compactClauses": 0,
+  "originalPairs": 0,
+  "compactPairs": 0,
+  "verified": true,
+  "cnf": {
+    "numVars": 9,
+    "clauses": [
+      [
+        -1,
+        6,
+        7
+      ],
+      [
+        1,
+        -6,
+        7
+      ],
+      [
+        1,
+        6,
+        -7
+      ],
+      [
+        -1,
+        -6,
+        -7
+      ],
+      [
+        -1,
+        2,
+        9
+      ],
+      [
+        1,
+        -2,
+        9
+      ],
+      [
+        1,
+        2,
+        -9
+      ],
+      [
+        -1,
+        -2,
+        -9
+      ],
+      [
+        -2,
+        3,
+        8
+      ],
+      [
+        2,
+        -3,
+        8
+      ],
+      [
+        2,
+        3,
+        -8
+      ],
+      [
+        -2,
+        -3,
+        -8
+      ],
+      [
+        -3,
+        4,
+        7
+      ],
+      [
+        3,
+        -4,
+        7
+      ],
+      [
+        3,
+        4,
+        -7
+      ],
+      [
+        -3,
+        -4,
+        -7
+      ],
+      [
+        -4,
+        5,
+        9
+      ],
+      [
+        4,
+        -5,
+        9
+      ],
+      [
+        4,
+        5,
+        -9
+      ],
+      [
+        -4,
+        -5,
+        -9
+      ],
+      [
+        -5,
+        6,
+        8
+      ],
+      [
+        5,
+        -6,
+        8
+      ],
+      [
+        5,
+        6,
+        -8
+      ],
+      [
+        -5,
+        -6,
+        -8
+      ]
+    ],
+    "comments": [
+      "XILONAI Benchmark: Formulă Tseitin (twisted) pe graf cu 6 vârfuri (9 muchii)",
+      "Suma sarcinilor = 0 (mod 2) => SAT."
+    ],
+    "parseWarnings": []
+  },
+  "certificate": []
+}

@@ -7,7 +7,7 @@
     "exactCounterexampleOrCause": "Familia acoperă 7/42 prime minimale Core42; 35 prime (primul: n=1670761) necesită alte familii sau căutare SMT.",
     "autoRetractedFromClaims": true,
     "lessonExtractedForStrategySwitch": "Acoperirea completă a nucleului Core42 nu se reduce la o singură condiție de divizibilitate; motorul combină familiile Lean 4 cu obstruțiile algebrice ℤ[k] și verificarea triplă SMT.",
-    "recordedAt": "2026-12-10T19:43:11.382Z"
+    "recordedAt": "2026-12-13T01:11:55.879Z"
   },
   {
     "attemptId": "FAIL_E9_02_SIERPINSKI_TYPE1_ARBITRARY_DEGREE_POLE_CANCELLATION",
@@ -17,7 +17,7 @@
     "exactCounterexampleOrCause": "Teorema 5 (Etapa 9) demonstrează că P₁(0)+Q₁(0)=0 este condiție necesară, iar contraexemplul Etapa 8 (k≥1) confirmă că identități algebrice cu anulare de pol există punctual; închiderea completă pentru toți k≥1 și grad arbitrar rămâne deschisă (legată de conjectura Sierpiński / Schinzel).",
     "autoRetractedFromClaims": true,
     "lessonExtractedForStrategySwitch": "Marcată transparent ca frontieră deschisă în manuscrisul 10; nu se revendică soluționarea completă a conjecturii Sierpiński.",
-    "recordedAt": "2026-12-10T19:43:11.382Z"
+    "recordedAt": "2026-12-13T01:13:37.303Z"
   },
   {
     "attemptId": "FAIL_E9_03_ERDOS1113_10223_SELFRIDGE_POOL",
@@ -27,6 +27,6 @@
     "exactCounterexampleOrCause": "Contraexemplu k=29: 10223·2^29+1 nu este divizibil cu niciun prim din pool-ul Selfridge (verificat SAT de CDCL, CaDiCaL și Z3).",
     "autoRetractedFromClaims": true,
     "lessonExtractedForStrategySwitch": "Există o problemă deschisă autentică (Erdős #1113): demonstrarea existenței unui număr Sierpiński fără niciun sistem finit de acoperire necesită metode analitice/ciur dincolo de acoperiri fixe.",
-    "recordedAt": "2026-12-10T19:43:12.081Z"
+    "recordedAt": "2026-12-13T01:14:44.456Z"
   }
 ]

@@ -1,0 +1,140 @@
+{
+  "name": "Tseitin_circulant_6_UNSAT",
+  "width": 1,
+  "originalClauses": 0,
+  "compactClauses": 0,
+  "originalPairs": 0,
+  "compactPairs": 0,
+  "verified": true,
+  "cnf": {
+    "numVars": 9,
+    "clauses": [
+      [
+        1,
+        6,
+        7
+      ],
+      [
+        -1,
+        -6,
+        7
+      ],
+      [
+        -1,
+        6,
+        -7
+      ],
+      [
+        1,
+        -6,
+        -7
+      ],
+      [
+        -1,
+        2,
+        8
+      ],
+      [
+        1,
+        -2,
+        8
+      ],
+      [
+        1,
+        2,
+        -8
+      ],
+      [
+        -1,
+        -2,
+        -8
+      ],
+      [
+        -2,
+        3,
+        9
+      ],
+      [
+        2,
+        -3,
+        9
+      ],
+      [
+        2,
+        3,
+        -9
+      ],
+      [
+        -2,
+        -3,
+        -9
+      ],
+      [
+        -3,
+        4,
+        7
+      ],
+      [
+        3,
+        -4,
+        7
+      ],
+      [
+        3,
+        4,
+        -7
+      ],
+      [
+        -3,
+        -4,
+        -7
+      ],
+      [
+        -4,
+        5,
+        8
+      ],
+      [
+        4,
+        -5,
+        8
+      ],
+      [
+        4,
+        5,
+        -8
+      ],
+      [
+        -4,
+        -5,
+        -8
+      ],
+      [
+        -5,
+        6,
+        9
+      ],
+      [
+        5,
+        -6,
+        9
+      ],
+      [
+        5,
+        6,
+        -9
+      ],
+      [
+        -5,
+        -6,
+        -9
+      ]
+    ],
+    "comments": [
+      "XILONAI Benchmark: Formulă Tseitin (circulant) pe graf cu 6 vârfuri (9 muchii)",
+      "Suma sarcinilor = 1 (mod 2) => UNSAT prin paritate, verificabil algebric în O(n³) peste F₂."
+    ],
+    "parseWarnings": []
+  },
+  "certificate": []
+}

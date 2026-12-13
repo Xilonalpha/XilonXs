@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-10T17:14:26.994Z",
+  "generatedAt": "2026-12-13T00:59:14.679Z",
   "externalToolsProbe": {
     "cppNativeVerifier": true,
     "python3": true,
@@ -30,7 +30,7 @@
       "name": "z3_real_smt2_verification",
       "passed": true,
       "checks": 3,
-      "details": "Z3 4.8.12 verified UNSAT (PHP_2, K4_3col) & SAT with independent verifySatModel check (Tseitin_6)."
+      "details": "Z3 verified UNSAT (PHP_2, K4_3col) & SAT with independent verifySatModel check (Tseitin_6)."
     },
     {
       "name": "addition_chains_kummer_legendre_and_unbounded_lifting",

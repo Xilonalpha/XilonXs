@@ -1,0 +1,1037 @@
+{
+  "cnf": {
+    "numVars": 6,
+    "clauses": [
+      [
+        1,
+        3,
+        4
+      ],
+      [
+        -1,
+        -3,
+        4
+      ],
+      [
+        -1,
+        3,
+        -4
+      ],
+      [
+        1,
+        -3,
+        -4
+      ],
+      [
+        -1,
+        4,
+        6
+      ],
+      [
+        1,
+        -4,
+        6
+      ],
+      [
+        1,
+        4,
+        -6
+      ],
+      [
+        -1,
+        -4,
+        -6
+      ],
+      [
+        -2,
+        3,
+        5
+      ],
+      [
+        2,
+        -3,
+        5
+      ],
+      [
+        2,
+        3,
+        -5
+      ],
+      [
+        -2,
+        -3,
+        -5
+      ],
+      [
+        -2,
+        5,
+        6
+      ],
+      [
+        2,
+        -5,
+        6
+      ],
+      [
+        2,
+        5,
+        -6
+      ],
+      [
+        -2,
+        -5,
+        -6
+      ]
+    ],
+    "comments": [
+      "XILONAI Benchmark: Formulă Tseitin (ladder) pe graf cu 4 vârfuri (6 muchii)",
+      "Suma sarcinilor = 1 (mod 2) => UNSAT prin paritate, verificabil algebric în O(n³) peste F₂."
+    ],
+    "parseWarnings": []
+  },
+  "name": "Tseitin_ladder_4_UNSAT",
+  "expected": "UNSAT",
+  "variables": 6,
+  "clauses": 16,
+  "formulaSha256": "7bdc77967efa2a198fee89cdfa095efcc0680cae17bb44a01be17fbc6457ec66",
+  "resolution": {
+    "status": "CERTIFIED_EXACT_MINIMUM",
+    "minimumWidth": 3,
+    "lowerBound": 3,
+    "upperBound": 3,
+    "trials": [
+      {
+        "status": "NO_REFUTATION_AT_WIDTH",
+        "width": 0,
+        "clausesGenerated": 0,
+        "activeClauses": 0,
+        "pairsExamined": 0,
+        "proof": null,
+        "trace": null,
+        "saturationCertificate": []
+      },
+      {
+        "status": "NO_REFUTATION_AT_WIDTH",
+        "width": 1,
+        "clausesGenerated": 0,
+        "activeClauses": 0,
+        "pairsExamined": 0,
+        "proof": null,
+        "trace": null,
+        "saturationCertificate": []
+      },
+      {
+        "status": "NO_REFUTATION_AT_WIDTH",
+        "width": 2,
+        "clausesGenerated": 0,
+        "activeClauses": 0,
+        "pairsExamined": 0,
+        "proof": null,
+        "trace": null,
+        "saturationCertificate": []
+      },
+      {
+        "status": "REFUTED",
+        "width": 3,
+        "clausesGenerated": 59,
+        "activeClauses": 1,
+        "pairsExamined": 235,
+        "proof": [
+          [
+            1,
+            3,
+            4
+          ],
+          [
+            -3,
+            -1,
+            4
+          ],
+          [
+            -4,
+            -1,
+            3
+          ],
+          [
+            -4,
+            -3,
+            1
+          ],
+          [
+            -1,
+            4,
+            6
+          ],
+          [
+            -4,
+            1,
+            6
+          ],
+          [
+            -6,
+            1,
+            4
+          ],
+          [
+            -6,
+            -4,
+            -1
+          ],
+          [
+            -2,
+            3,
+            5
+          ],
+          [
+            -3,
+            2,
+            5
+          ],
+          [
+            -5,
+            2,
+            3
+          ],
+          [
+            -5,
+            -3,
+            -2
+          ],
+          [
+            -2,
+            5,
+            6
+          ],
+          [
+            -5,
+            2,
+            6
+          ],
+          [
+            -6,
+            2,
+            5
+          ],
+          [
+            -6,
+            -5,
+            -2
+          ],
+          [
+            3,
+            4,
+            6
+          ],
+          [
+            -1,
+            3,
+            6
+          ],
+          [
+            1,
+            3,
+            6
+          ],
+          [
+            -4,
+            3,
+            6
+          ],
+          [
+            -6,
+            -3,
+            4
+          ],
+          [
+            -6,
+            -3,
+            1
+          ],
+          [
+            -6,
+            -3,
+            -1
+          ],
+          [
+            -6,
+            -4,
+            -3
+          ],
+          [
+            -3,
+            5,
+            6
+          ],
+          [
+            -3,
+            -2,
+            6
+          ],
+          [
+            -3,
+            2,
+            6
+          ],
+          [
+            -5,
+            -3,
+            6
+          ],
+          [
+            -6,
+            3,
+            5
+          ],
+          [
+            -6,
+            2,
+            3
+          ],
+          [
+            -6,
+            -2,
+            3
+          ],
+          [
+            -6,
+            -5,
+            3
+          ],
+          [
+            3,
+            6
+          ],
+          [
+            -6,
+            -3
+          ],
+          [
+            -3,
+            6
+          ],
+          [
+            -6,
+            3
+          ],
+          [
+            2,
+            5,
+            6
+          ],
+          [
+            -5,
+            -2,
+            6
+          ],
+          [
+            2,
+            3,
+            5
+          ],
+          [
+            -5,
+            -2,
+            3
+          ],
+          [
+            -6,
+            -2,
+            5
+          ],
+          [
+            -6,
+            -5,
+            2
+          ],
+          [
+            -3,
+            -2,
+            5
+          ],
+          [
+            -5,
+            -3,
+            2
+          ],
+          [
+            1,
+            4,
+            6
+          ],
+          [
+            -4,
+            -1,
+            6
+          ],
+          [
+            -3,
+            1,
+            4
+          ],
+          [
+            -4,
+            -3,
+            -1
+          ],
+          [
+            6
+          ],
+          [
+            -6,
+            -1,
+            4
+          ],
+          [
+            -6,
+            -4,
+            1
+          ],
+          [
+            -6
+          ],
+          [
+            3,
+            5
+          ],
+          [
+            -5,
+            3
+          ],
+          [
+            -3,
+            5
+          ],
+          [
+            -5,
+            -3
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            -3,
+            -1
+          ],
+          []
+        ],
+        "trace": [
+          {
+            "clause": [
+              1,
+              3,
+              4
+            ],
+            "axiom": true
+          },
+          {
+            "clause": [
+              -3,
+              -1,
+              4
+            ],
+            "axiom": true
+          },
+          {
+            "clause": [
+              -4,
+              -1,
+              3
+            ],
+            "axiom": true
+          },
+          {
+            "clause": [
+              -4,
+              -3,
+              1
+            ],
+            "axiom": true
+          },
+          {
+            "clause": [
+              -1,
+              4,
+              6
+            ],
+            "axiom": true
+          },
+          {
+            "clause": [
+              -4,
+              1,
+              6
+            ],
+            "axiom": true
+          },
+          {
+            "clause": [
+              -6,
+              1,
+              4
+            ],
+            "axiom": true
+          },
+          {
+            "clause": [
+              -6,
+              -4,
+              -1
+            ],
+            "axiom": true
+          },
+          {
+            "clause": [
+              -2,
+              3,
+              5
+            ],
+            "axiom": true
+          },
+          {
+            "clause": [
+              -3,
+              2,
+              5
+            ],
+            "axiom": true
+          },
+          {
+            "clause": [
+              -5,
+              2,
+              3
+            ],
+            "axiom": true
+          },
+          {
+            "clause": [
+              -5,
+              -3,
+              -2
+            ],
+            "axiom": true
+          },
+          {
+            "clause": [
+              -2,
+              5,
+              6
+            ],
+            "axiom": true
+          },
+          {
+            "clause": [
+              -5,
+              2,
+              6
+            ],
+            "axiom": true
+          },
+          {
+            "clause": [
+              -6,
+              2,
+              5
+            ],
+            "axiom": true
+          },
+          {
+            "clause": [
+              -6,
+              -5,
+              -2
+            ],
+            "axiom": true
+          },
+          {
+            "clause": [
+              3,
+              4,
+              6
+            ],
+            "axiom": false,
+            "left": 4,
+            "right": 0,
+            "pivot": -1
+          },
+          {
+            "clause": [
+              -1,
+              3,
+              6
+            ],
+            "axiom": false,
+            "left": 4,
+            "right": 2,
+            "pivot": 4
+          },
+          {
+            "clause": [
+              1,
+              3,
+              6
+            ],
+            "axiom": false,
+            "left": 5,
+            "right": 0,
+            "pivot": -4
+          },
+          {
+            "clause": [
+              -4,
+              3,
+              6
+            ],
+            "axiom": false,
+            "left": 5,
+            "right": 2,
+            "pivot": 1
+          },
+          {
+            "clause": [
+              -6,
+              -3,
+              4
+            ],
+            "axiom": false,
+            "left": 6,
+            "right": 1,
+            "pivot": 1
+          },
+          {
+            "clause": [
+              -6,
+              -3,
+              1
+            ],
+            "axiom": false,
+            "left": 6,
+            "right": 3,
+            "pivot": 4
+          },
+          {
+            "clause": [
+              -6,
+              -3,
+              -1
+            ],
+            "axiom": false,
+            "left": 7,
+            "right": 1,
+            "pivot": -4
+          },
+          {
+            "clause": [
+              -6,
+              -4,
+              -3
+            ],
+            "axiom": false,
+            "left": 7,
+            "right": 3,
+            "pivot": -1
+          },
+          {
+            "clause": [
+              -3,
+              5,
+              6
+            ],
+            "axiom": false,
+            "left": 12,
+            "right": 9,
+            "pivot": -2
+          },
+          {
+            "clause": [
+              -3,
+              -2,
+              6
+            ],
+            "axiom": false,
+            "left": 12,
+            "right": 11,
+            "pivot": 5
+          },
+          {
+            "clause": [
+              -3,
+              2,
+              6
+            ],
+            "axiom": false,
+            "left": 13,
+            "right": 9,
+            "pivot": -5
+          },
+          {
+            "clause": [
+              -5,
+              -3,
+              6
+            ],
+            "axiom": false,
+            "left": 13,
+            "right": 11,
+            "pivot": 2
+          },
+          {
+            "clause": [
+              -6,
+              3,
+              5
+            ],
+            "axiom": false,
+            "left": 14,
+            "right": 8,
+            "pivot": 2
+          },
+          {
+            "clause": [
+              -6,
+              2,
+              3
+            ],
+            "axiom": false,
+            "left": 14,
+            "right": 10,
+            "pivot": 5
+          },
+          {
+            "clause": [
+              -6,
+              -2,
+              3
+            ],
+            "axiom": false,
+            "left": 15,
+            "right": 8,
+            "pivot": -5
+          },
+          {
+            "clause": [
+              -6,
+              -5,
+              3
+            ],
+            "axiom": false,
+            "left": 15,
+            "right": 10,
+            "pivot": -2
+          },
+          {
+            "clause": [
+              3,
+              6
+            ],
+            "axiom": false,
+            "left": 18,
+            "right": 17,
+            "pivot": 1
+          },
+          {
+            "clause": [
+              -6,
+              -3
+            ],
+            "axiom": false,
+            "left": 22,
+            "right": 21,
+            "pivot": -1
+          },
+          {
+            "clause": [
+              -3,
+              6
+            ],
+            "axiom": false,
+            "left": 26,
+            "right": 25,
+            "pivot": 2
+          },
+          {
+            "clause": [
+              -6,
+              3
+            ],
+            "axiom": false,
+            "left": 30,
+            "right": 29,
+            "pivot": -2
+          },
+          {
+            "clause": [
+              2,
+              5,
+              6
+            ],
+            "axiom": false,
+            "left": 32,
+            "right": 9,
+            "pivot": 3
+          },
+          {
+            "clause": [
+              -5,
+              -2,
+              6
+            ],
+            "axiom": false,
+            "left": 32,
+            "right": 11,
+            "pivot": 3
+          },
+          {
+            "clause": [
+              2,
+              3,
+              5
+            ],
+            "axiom": false,
+            "left": 32,
+            "right": 14,
+            "pivot": 6
+          },
+          {
+            "clause": [
+              -5,
+              -2,
+              3
+            ],
+            "axiom": false,
+            "left": 32,
+            "right": 15,
+            "pivot": 6
+          },
+          {
+            "clause": [
+              -6,
+              -2,
+              5
+            ],
+            "axiom": false,
+            "left": 33,
+            "right": 8,
+            "pivot": -3
+          },
+          {
+            "clause": [
+              -6,
+              -5,
+              2
+            ],
+            "axiom": false,
+            "left": 33,
+            "right": 10,
+            "pivot": -3
+          },
+          {
+            "clause": [
+              -3,
+              -2,
+              5
+            ],
+            "axiom": false,
+            "left": 33,
+            "right": 12,
+            "pivot": -6
+          },
+          {
+            "clause": [
+              -5,
+              -3,
+              2
+            ],
+            "axiom": false,
+            "left": 33,
+            "right": 13,
+            "pivot": -6
+          },
+          {
+            "clause": [
+              1,
+              4,
+              6
+            ],
+            "axiom": false,
+            "left": 34,
+            "right": 0,
+            "pivot": -3
+          },
+          {
+            "clause": [
+              -4,
+              -1,
+              6
+            ],
+            "axiom": false,
+            "left": 34,
+            "right": 2,
+            "pivot": -3
+          },
+          {
+            "clause": [
+              -3,
+              1,
+              4
+            ],
+            "axiom": false,
+            "left": 34,
+            "right": 6,
+            "pivot": 6
+          },
+          {
+            "clause": [
+              -4,
+              -3,
+              -1
+            ],
+            "axiom": false,
+            "left": 34,
+            "right": 7,
+            "pivot": 6
+          },
+          {
+            "clause": [
+              6
+            ],
+            "axiom": false,
+            "left": 34,
+            "right": 32,
+            "pivot": -3
+          },
+          {
+            "clause": [
+              -6,
+              -1,
+              4
+            ],
+            "axiom": false,
+            "left": 35,
+            "right": 1,
+            "pivot": 3
+          },
+          {
+            "clause": [
+              -6,
+              -4,
+              1
+            ],
+            "axiom": false,
+            "left": 35,
+            "right": 3,
+            "pivot": 3
+          },
+          {
+            "clause": [
+              -6
+            ],
+            "axiom": false,
+            "left": 35,
+            "right": 33,
+            "pivot": 3
+          },
+          {
+            "clause": [
+              3,
+              5
+            ],
+            "axiom": false,
+            "left": 38,
+            "right": 8,
+            "pivot": 2
+          },
+          {
+            "clause": [
+              -5,
+              3
+            ],
+            "axiom": false,
+            "left": 39,
+            "right": 10,
+            "pivot": -2
+          },
+          {
+            "clause": [
+              -3,
+              5
+            ],
+            "axiom": false,
+            "left": 42,
+            "right": 9,
+            "pivot": -2
+          },
+          {
+            "clause": [
+              -5,
+              -3
+            ],
+            "axiom": false,
+            "left": 43,
+            "right": 11,
+            "pivot": 2
+          },
+          {
+            "clause": [
+              1,
+              4
+            ],
+            "axiom": false,
+            "left": 46,
+            "right": 0,
+            "pivot": -3
+          },
+          {
+            "clause": [
+              -3,
+              -1
+            ],
+            "axiom": false,
+            "left": 47,
+            "right": 1,
+            "pivot": -4
+          },
+          {
+            "clause": [],
+            "axiom": false,
+            "left": 51,
+            "right": 48,
+            "pivot": -6
+          }
+        ],
+        "saturationCertificate": null
+      }
+    ]
+  },
+  "external": {
+    "solver": "cadical",
+    "solverStatus": "UNSAT",
+    "mathematicallyVerified": true,
+    "model": null,
+    "dratText": "-4 6 3 0\n6 3 0\nd -4 6 3 0\n-2 -5 0\nd -2 -3 -5 0\n4 -5 0\n2 -5 0\nd 2 3 -5 0\n-5 0\n-4 -6 0\n-6 0\n-2 0\n3 0\n0\n",
+    "dratTrimCheck": {
+      "tool": "drat-trim (Marijn Heule)",
+      "executed": true,
+      "verified": true,
+      "status": "VERIFIED",
+      "verdict": "UNSAT",
+      "certificateSha256": "c4604c0d7d3d56bef7e5e497084bc1b6f374b4dbc49a636a9eabda3757f58e9e",
+      "details": "\rc 9 of 12 lemmas in core using 36 resolution steps | \rc 0 RAT lemmas in core; 0 redundant literals in core lemmas | \rs VERIFIED | \rc verification time: 0.123 seconds"
+    },
+    "cppCheck": {
+      "tool": "cpp_verifier (C++17)",
+      "executed": true,
+      "verified": true,
+      "status": "VERIFIED",
+      "verdict": "UNSAT",
+      "certificateSha256": "c4604c0d7d3d56bef7e5e497084bc1b6f374b4dbc49a636a9eabda3757f58e9e",
+      "details": "C++17 native DRAT verifier: VALID (full syntax validated)"
+    },
+    "details": "cadical UNSAT verificat independent: drat-trim=true, C++=true"
+  },
+  "externalConfirmed": true,
+  "algebraicConsistency": false,
+  "contradiction": false,
+  "elapsedMs": 224.6138020000003
+}

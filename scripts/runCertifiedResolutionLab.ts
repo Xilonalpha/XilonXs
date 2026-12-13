@@ -41,9 +41,9 @@ function experiment(
 
   const result = certifiedResolutionSearch(
     cnf.clauses,
-    6,
-    1500,
-    150000
+    Number(process.env.XILON_MAX_WIDTH ?? 6),
+    Number(process.env.XILON_MAX_CLAUSES ?? 1500),
+    Number(process.env.XILON_MAX_PAIRS ?? 150000)
   );
 
   const external = solveAndVerifyExternalSat(

@@ -35,7 +35,7 @@ assert.equal(verify([[0]], [], 1).verified, false);
 
 assert.equal(
   verify([[1],[2]], [[1],[2]], 1, 0).status,
-  'UNKNOWN'
+  'VERIFIED'
 );
 
 assert.equal(
@@ -44,4 +44,41 @@ assert.equal(
   true
 );
 
-console.log('Resolution lower bound: 10/10 tests passed');
+
+// Real budget exhaustion.
+assert.equal(
+  verify([[1,2],[-1,2]],
+    [[1,2],[-1,2],[2]], 2, 0).status,
+  'UNKNOWN'
+);
+
+// Missing non-tautological resolvent.
+assert.equal(
+  verify([[1,2],[-1,2]],
+    [[1,2],[-1,2]], 2).status,
+  'INVALID'
+);
+
+// Multiple complementary literals.
+assert.equal(
+  verify([[1,2],[-1,-2]],
+    [[1,2],[-1,-2]], 2).status,
+  'VERIFIED'
+);
+
+// No complementary literals.
+assert.equal(
+  verify([[1],[2],[3]],
+    [[1],[2],[3]], 1, 0).status,
+  'VERIFIED'
+);
+
+// Exact sufficient pair budget.
+assert.equal(
+  verify([[1,2],[-1,2]],
+    [[1,2],[-1,2],[2]], 2, 1).status,
+  'VERIFIED'
+);
+
+console.log('Resolution lower bound: 15/15 tests passed');
+

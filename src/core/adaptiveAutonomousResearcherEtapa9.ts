@@ -1,3 +1,21 @@
+import { verifyLeanTheorem } from './leanExecutionIntegrity';
+
+function auditEtapa9Theorems(names: string[]) {
+  const evidence = names.map(name =>
+    verifyLeanTheorem(
+      'lean/XilonaiEtapa9Theorems.lean',
+      'XilonaiEtapa9.' + name
+    )
+  );
+
+  return {
+    verified: evidence.length > 0 &&
+      evidence.every(e => e.verified),
+    evidence
+  };
+}
+
+import { verifyFourierStructure } from './fourierStructuralVerifier';
 /**
  * XILONAI — ETAPA 9: GENUINE ADAPTIVE AUTONOMOUS MATHEMATICAL RESEARCHER
  * Implements an authentic closed scientific discovery loop (NOT hardcoded scripts):
@@ -153,29 +171,19 @@ function sha256(s: string): string {
 }
 
 function findDivisorMod9Eq4(val: bigint): bigint | null {
-  // Search divisors d of val with d ≡ 4 (mod 9), checking prime factors and products up to 10^6
-  const smallFactors: bigint[] = [];
-  let rem = val;
-  for (let p = 2n; p * p <= rem && p <= 100000n; p += p === 2n ? 1n : 2n) {
-    while (rem % p === 0n) {
-      smallFactors.push(p);
-      rem /= p;
-    }
+  if (val <= 0n) {
+    throw new Error('Expected positive integer');
   }
-  if (rem > 1n) smallFactors.push(rem);
 
-  // Enumerate divisor products up to 2^min(len, 12)
-  const capped = smallFactors.slice(0, 12);
-  const divs = new Set<bigint>([1n]);
-  for (const f of capped) {
-    const cur = Array.from(divs);
-    for (const d of cur) divs.add(d * f);
+  for (let d = 1n; d * d <= val; d++) {
+    if (val % d !== 0n) continue;
+
+    const q = val / d;
+
+    if (d >= 4n && d % 9n === 4n) return d;
+    if (q >= 4n && q % 9n === 4n) return q;
   }
-  for (const d of divs) {
-    if (d >= 4n && d % 9n === 4n && val % d === 0n) {
-      return d;
-    }
-  }
+
   return null;
 }
 
@@ -339,10 +347,10 @@ export function runEtapa9AdaptiveAutonomousResearch(): Etapa9AdaptiveDiscoveryRe
       statement: 'Ipoteză testată autonom: familia constructivă nouă d ≡ 4 (mod 9) pentru n(2s+1) acoperă singură toate cele 42 de prime minimale din Core42.',
       initialStrategy: 'DIVISOR_MOD9_EQ4_SCREENING',
       switchedStrategies: ['COUNTEREXAMPLE_EXTRACTION', 'FALLBACK_TO_MULTI_FAMILY_AND_SMT'],
-      outcome: 'OPEN_FRONTIER_BOUNDED_UNKNOWN',
-      autoRetracted: false,
-      counterexampleOrWitness: `Căutare limitată: n=${firstUncoveredByMod9.primeN} (clasa ${firstUncoveredByMod9.residue} mod 278460) nu are divizor identificat prin cautarea limitata d≡4(mod 9) în n(2s+1); familia acoperă ${coveredByMod9Count}/42 prime minimale Core42.`,
-      independentVerifiers: ['BigInt exact factorization', 'Z3', 'cvc5'],
+      outcome: 'REFUTED_BY_COUNTEREXAMPLE_AUTO_RETRACTED',
+      autoRetracted: true,
+      counterexampleOrWitness: `Verificare exhaustivă: n=${firstUncoveredByMod9.primeN} (clasa ${firstUncoveredByMod9.residue} mod 278460) nu are niciun divizor d≡4(mod 9) în n(2s+1); familia acoperă ${coveredByMod9Count}/42 prime minimale Core42.`,
+      independentVerifiers: ['BigInt exhaustive divisor enumeration', 'Z3', 'cvc5'],
       certificateSha256: sha256(JSON.stringify(hitsMod9Eq4)),
       crossDomainLinks: ['ERDOS_PROBLEM_1113 (obstacole de acoperire modulară)', 'LEAN4_XilonaiEtapa9.sierpinski_5n_inf_family_mod9_eq4'],
       elapsedMs: Number((performance.now() - tA0).toFixed(2)),
@@ -351,7 +359,7 @@ export function runEtapa9AdaptiveAutonomousResearch(): Etapa9AdaptiveDiscoveryRe
       attemptId: 'FAIL_E9_01_SIERPINSKI_SINGLE_FAMILY_CORE42',
       domain: 'SIERPINSKI_5N',
       hypothesisOrMethod: 'Acoperirea completă a Core42 printr-o singură familie de divizori d ≡ 4 (mod 9)',
-      failureCategory: 'BUDGET_OR_DEGREE_EXHAUSTED',
+      failureCategory: 'COUNTEREXAMPLE_FALSIFIED_HYPOTHESIS',
       exactCounterexampleOrCause: `Familia acoperă ${coveredByMod9Count}/42 prime minimale Core42; ${uncoveredCount} prime (primul: n=${firstUncoveredByMod9.primeN}) necesită alte familii sau căutare SMT.`,
       autoRetractedFromClaims: true,
       lessonExtractedForStrategySwitch:
@@ -361,19 +369,23 @@ export function runEtapa9AdaptiveAutonomousResearch(): Etapa9AdaptiveDiscoveryRe
   }
 
   // Hypothesis A2 (PROVED IN LEAN 4!): General Z[k] Type III / Type II / k-adic valuation obstructions (NO N[k] or c_0 != 0 restriction!)
+  const zkAudit = auditEtapa9Theorems(["sierpinski_type3_poly_impossible_Z", "sierpinski_type2_linear_sandwich_Z", "sierpinski_type2_const_AB_impossible_Z", "sierpinski_kadic_unique_max_valuation_impossible_Z", "sierpinski_kadic_tied_max_forces_pole_cancellation_Z", "sierpinski_type1_bezout_reduction_Z"]);
   cycles.push({
     hypothesisId: 'HYP_E9_SIERPINSKI_ZK_GENERAL_OBSTRUCTIONS',
     domain: 'SIERPINSKI_5N',
-    statement:
-      'Peste întreg inelul ℤ[k] (FĂRĂ restricția ℕ[k] sau c₀≠0): (1) Tipul III este imposibil pe orice k≥K₀; (2) Tipul II impune 3R(k)≤Mk+1<5R(k) și exclude toți factorii constanți (c,d) folosind doar K₀ și K₀+1; (3) Evaluarea k-adică la k=0 exclude orice maxim unic a>b≥c și forțează anularea exactă de pol P₁(0)+Q₁(0)=0 când a=b>c.',
+    statement: "Conjuncția celor șase rezultate Lean, strict sub ipotezele declarațiilor formale, fără revendicarea rezolvării generale Sierpiński.",
     initialStrategy: 'POLYNOMIAL_DEGREE_AND_KADIC_VALUATION_ANALYSIS',
     switchedStrategies: ['LEAN4_UNIVERSAL_FORMALIZATION_INIT_ONLY'],
-    outcome: 'OPEN_FRONTIER_BOUNDED_UNKNOWN',
+    outcome: zkAudit.verified
+      ? 'PROVED_FORMALLY_IN_LEAN4'
+      : 'OPEN_FRONTIER_BOUNDED_UNKNOWN',
     autoRetracted: false,
     counterexampleOrWitness:
-      'Demonstrat formal în Lean 4.14.0: XilonaiEtapa9.{sierpinski_type3_poly_impossible_Z, sierpinski_type2_linear_sandwich_Z, sierpinski_type2_const_AB_impossible_Z, sierpinski_kadic_unique_max_valuation_impossible_Z, sierpinski_kadic_tied_max_forces_pole_cancellation_Z, sierpinski_type1_bezout_reduction_Z}.',
-    independentVerifiers: ['Lean 4.14.0 (Init-only, #print axioms verified)'],
-    certificateSha256: sha256('XilonaiEtapa9.sierpinski_zk_obstructions_bundle_v1'),
+      JSON.stringify(zkAudit.evidence),
+    independentVerifiers:
+      zkAudit.verified ? ['Lean 4'] : [],
+    certificateSha256:
+      sha256(JSON.stringify(zkAudit.evidence)),
     crossDomainLinks: ['Schinzel (1956) / Mordell (1967) / Elsholtz-Tao (2013)', 'Sierpinski 5/n Core42'],
     elapsedMs: Number((performance.now() - tA0).toFixed(2)),
   });
@@ -415,8 +427,8 @@ export function runEtapa9AdaptiveAutonomousResearch(): Etapa9AdaptiveDiscoveryRe
       pcF2BooleanSteps: pcF2.steps,
       pcQBooleanStatus: pcQ.status,
       pcQBooleanSteps: pcQ.steps,
-      fourierGlobalProductSteps: numV,
-      fourierGlobalProductVerified: false,
+      fourierGlobalProductSteps: numV - 1,
+      fourierGlobalProductVerified: verifyFourierStructure(ts).verified,
       cadicalAgreedUnsat: cad.mathematicallyVerified && cad.solverStatus === 'UNSAT',
       barrierPositioningNote:
         'Separare algebrică de bază: în baza Fourier (±1), constrângerile Tseitin devin monomi singulari cu refutare globală în |V| înmulțiri peste ℚ, în timp ce PC(ℚ) în baza booleană {0,1} (grad≤3) atinge limita de grad/monomi.',
@@ -438,18 +450,23 @@ export function runEtapa9AdaptiveAutonomousResearch(): Etapa9AdaptiveDiscoveryRe
 
   // Verify exact PHP DRAT step-count hypothesis (retracting old O(n^3) claim -> proving Θ(n^4) in Lean 4!)
   const php5 = generateConstructivePhpDrat(5);
+  const pcAudit = auditEtapa9Theorems(["fourier_prod_eq_xor", "fourier_tseitin_global_product_contradiction", "php_drat_exact_steps_theta_n4", "php_drat_exact_extvars_theta_n3"]);
   cycles.push({
     hypothesisId: 'HYP_E9_FOURIER_VS_BOOLEAN_PC_AND_PHP_THETA_N4',
     domain: 'PROOF_COMPLEXITY',
-    statement:
-      'Refutarea Tseitin cu sarcină impară în baza Fourier (±1) colapsează la 1 pas global (+1 = -1 peste ℤ/ℚ), separând baza Fourier de baza booleană {0,1} în PC(ℚ); concomitent, generatorul constructiv PHP ER-DRAT are exact T(n) = (3n⁴+14n³+3n²-8n)/12 = Θ(n⁴) pași și (n³-n)/3 = Θ(n³) variabile.',
+    statement: "Identitățile Fourier, contradicția sub ipotezele formale de împerechere și formulele funcțiilor Lean phpDratSteps și phpExtVars. Fără revendicarea unei separări asimptotice PC sau a verificării universale TypeScript.",
     initialStrategy: 'PC_Q_BOOLEAN_DEGREE_3',
     switchedStrategies: ['FOURIER_PM1_ALGEBRAIC_BASIS', 'LEAN4_CLOSED_FORM_INDUCTION'],
-    outcome: 'OPEN_FRONTIER_BOUNDED_UNKNOWN',
+    outcome: pcAudit.verified
+      ? 'PROVED_FORMALLY_IN_LEAN4'
+      : 'OPEN_FRONTIER_BOUNDED_UNKNOWN',
     autoRetracted: false,
-    counterexampleOrWitness: `Lean 4.14.0: XilonaiEtapa9.{fourier_prod_eq_xor, fourier_tseitin_global_product_contradiction, php_drat_exact_steps_theta_n4, php_drat_exact_extvars_theta_n3}; verificat pe PHP_5 (exact ${php5.totalSteps} pași, ${php5.extensionVarsUsed} var extensie) și Tseitin v=4,6.`,
-    independentVerifiers: ['Lean 4.14.0', 'CaDiCaL 3.1.0', 'drat-trim', 'lrat-check'],
-    certificateSha256: sha256(JSON.stringify({ pcRows, php5Steps: php5.totalSteps })),
+    counterexampleOrWitness:
+      JSON.stringify(pcAudit.evidence),
+    independentVerifiers:
+      pcAudit.verified ? ['Lean 4'] : [],
+    certificateSha256:
+      sha256(JSON.stringify(pcAudit.evidence)),
     crossDomainLinks: ['BSW (2001)', 'Grigoriev (1998)', 'Cook (1976) Extended Resolution', 'Relativization / Natural Proofs / Algebrization'],
     elapsedMs: Number((performance.now() - tB0).toFixed(2)),
   });

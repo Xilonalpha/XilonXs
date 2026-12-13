@@ -1,0 +1,152 @@
+{
+  "cnf": {
+    "numVars": 2,
+    "clauses": [
+      [
+        1
+      ],
+      [
+        2
+      ],
+      [
+        -1,
+        -2
+      ]
+    ],
+    "comments": [
+      "XILONAI Benchmark: Principiul Cutiei PHP_1^{2}",
+      "Formula este garantat UNSAT (limita inferioară Haken 1985 în Rezoluție generală: 2^Ω(n))."
+    ],
+    "parseWarnings": []
+  },
+  "name": "PHP_1",
+  "expected": "UNSAT",
+  "variables": 2,
+  "clauses": 3,
+  "formulaSha256": "ea1c6891bfa2c72c2ba632169cde7e44b193fb4bbefe4194fcb2035496691d7d",
+  "resolution": {
+    "status": "CERTIFIED_EXACT_MINIMUM",
+    "minimumWidth": 2,
+    "lowerBound": 2,
+    "upperBound": 2,
+    "trials": [
+      {
+        "status": "NO_REFUTATION_AT_WIDTH",
+        "width": 0,
+        "clausesGenerated": 0,
+        "activeClauses": 0,
+        "pairsExamined": 0,
+        "proof": null,
+        "trace": null,
+        "saturationCertificate": []
+      },
+      {
+        "status": "NO_REFUTATION_AT_WIDTH",
+        "width": 1,
+        "clausesGenerated": 2,
+        "activeClauses": 2,
+        "pairsExamined": 0,
+        "proof": null,
+        "trace": null,
+        "saturationCertificate": [
+          [
+            1
+          ],
+          [
+            2
+          ]
+        ]
+      },
+      {
+        "status": "REFUTED",
+        "width": 2,
+        "clausesGenerated": 5,
+        "activeClauses": 1,
+        "pairsExamined": 2,
+        "proof": [
+          [
+            1
+          ],
+          [
+            2
+          ],
+          [
+            -2,
+            -1
+          ],
+          [
+            -2
+          ],
+          []
+        ],
+        "trace": [
+          {
+            "clause": [
+              1
+            ],
+            "axiom": true
+          },
+          {
+            "clause": [
+              2
+            ],
+            "axiom": true
+          },
+          {
+            "clause": [
+              -2,
+              -1
+            ],
+            "axiom": true
+          },
+          {
+            "clause": [
+              -2
+            ],
+            "axiom": false,
+            "left": 2,
+            "right": 0,
+            "pivot": -1
+          },
+          {
+            "clause": [],
+            "axiom": false,
+            "left": 3,
+            "right": 1,
+            "pivot": -2
+          }
+        ],
+        "saturationCertificate": null
+      }
+    ]
+  },
+  "external": {
+    "solver": "cadical",
+    "solverStatus": "UNSAT",
+    "mathematicallyVerified": true,
+    "model": null,
+    "dratText": "0\nd -1 -2 0\n",
+    "dratTrimCheck": {
+      "tool": "drat-trim (Marijn Heule)",
+      "executed": true,
+      "verified": true,
+      "status": "VERIFIED",
+      "verdict": "UNSAT",
+      "certificateSha256": "0172fd66901a591c52f7f7e35e2da1395da346f36c3845b00788d081db5d209e",
+      "details": "\rc 1 of 2 lemmas in core using 3 resolution steps | \rc 0 RAT lemmas in core; 0 redundant literals in core lemmas | \rs VERIFIED | \rc verification time: 0.125 seconds"
+    },
+    "cppCheck": {
+      "tool": "cpp_verifier (C++17)",
+      "executed": true,
+      "verified": true,
+      "status": "VERIFIED",
+      "verdict": "UNSAT",
+      "certificateSha256": "0172fd66901a591c52f7f7e35e2da1395da346f36c3845b00788d081db5d209e",
+      "details": "C++17 native DRAT verifier: VALID (full syntax validated)"
+    },
+    "details": "cadical UNSAT verificat independent: drat-trim=true, C++=true"
+  },
+  "externalConfirmed": true,
+  "contradiction": false,
+  "elapsedMs": 202.44869800000004
+}

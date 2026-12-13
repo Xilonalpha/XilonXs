@@ -2,7 +2,7 @@
 
 - **Clasificare științifică onestă**: **`BINGO INTERMEDIAR`** (`bingoMondialClaimed = false`)
 - **Independență față de Kernel**: **100% confirmată**
-- **Data generării**: `2026-12-10T19:43:12.375Z`
+- **Data generării**: `2026-12-13T01:14:45.279Z`
 - **Raport diferențe Etapa 8 → Etapa 9**: `research_archive/ETAPA9_VS_ETAPA8_DIFF_REPORT.md`
 
 ## 1. Corectarea defectelor din auditul independent (`etapa9_fixed_bugs_registry.json`)
@@ -30,11 +30,11 @@ Au fost reproduse, corectate și verificate **17/17** categorii de defecte:
 
 - Subsisteme verificate: **12/12**
 - Verificări individuale trecute: **697/697** (`allPassed = true`)
-- Instrumente externe independente utilizate: `CaDiCaL 3.1.0`, `Kissat 4.0.4`, `drat-trim`, `lrat-check`, `Z3 4.8.12`, `cvc5 1.5.0 --check-proofs`, `cpp_verifier (C++17)`, `Python 3 fractions.Fraction`, `Lean 4.14.0`.
+- Instrumente externe independente utilizate: `CaDiCaL 3.1.0`, `Kissat 4.0.4`, `drat-trim`, `lrat-check`, `Z3`, `cvc5 --check-proofs`, `cpp_verifier (C++17)`, `Python 3 fractions.Fraction`, `Lean 4.14.0`.
 
 ## 3. Audit individual Lean 4 `#print axioms` (`etapa9_lean_individual_axioms_audit.json`)
 
-- Versiune Lean: `Lean (version 4.14.0, x86_64-unknown-linux-gnu, commit 410fab728470, Release)`
+- Versiune Lean: `Lean (version 4.14.0, aarch64-unknown-linux-gnu, commit 410fab728470, Release)`
 - Module compilate curat: **6/6**
 - Total teoreme publice auditate individual cu `#print axioms`: **311** (288/288 anterioare verificate + **23** noi în Etapa 9)
 - Teoreme centrale: **57** (41 anterioare + **16** noi în Etapa 9, fără umplutură)
@@ -55,4 +55,4 @@ Au fost reproduse, corectate și verificate **17/17** categorii de defecte:
 
 - Manuscrise auditate: **11/11** trecute cu **0** discrepanțe (inclusiv `manuscript_10` și `manuscript_11` actualizate).
 - Bibliografie verificată primar: **17** intrări reale, **0** citări fabricate.
-- OMXF v1 (`xilon_open_exchange_v1.json`): valid=`true`, teoreme=`49`, SHA-256=`5d8a6ec37592b0655d964edc9fe58fd595428d16c5a2e9b78633bb40376214a8`.
+- OMXF v1 (`xilon_open_exchange_v1.json`): valid=`true`, teoreme=`49`, SHA-256=`657e95b39a284a03b23d34a6c45ce39f4e20f30903ec5355ada28529f7692f97`.

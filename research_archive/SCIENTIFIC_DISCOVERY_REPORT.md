@@ -1,6 +1,6 @@
-# XILONAI — Raport Științific Autonom (lab_1796931694600)
+# XILONAI — Raport Științific Autonom (lab_1797124682330)
 
-Generat la: `2026-12-10T19:41:46.177Z` (reluat din checkpoint: `true`, faze executate acum: `3`, limita max/rulare: `10`).
+Generat la: `2026-12-13T01:18:23.147Z` (reluat din checkpoint: `true`, faze executate acum: `0`, limita max/rulare: `10`).
 
 ## 0. Separare Epistemică (Cunoștințe Manuale vs Descoperiri Autonome)
 - **MANUAL_PRIOR_KNOWLEDGE**: 3 componente introduse manual (MANUAL_LEAN_ENGINE_RULES, MANUAL_LITERATURE_BENCHMARKS, MANUAL_BENCHMARK_FAMILIES).
@@ -31,4 +31,4 @@ Generat la: `2026-12-10T19:41:46.177Z` (reluat din checkpoint: `true`, faze exec
 
 ## 5. Audit Instrumente Internaționale & Schimb Deschis (`xilon-omxf/v1`)
 - Instrumente instalate și verificate real în sandbox: **6/13**.
-- Export universal independent de limbaj: `/app/applet/research_archive/xilon_open_exchange_v1.json` (`integritySha256: 9e9ad80df49ae29ed82f5420ee37771e2b327c0883367195fdbcbd6af29f2a48`).
+- Export universal independent de limbaj: `/data/data/com.termux/files/home/XilonXs/research_archive/xilon_open_exchange_v1.json` (`integritySha256: 219993a0fd1a5dce5bc37f36835ad2c896df65f191a076d75dc2e9fd41f75806`).

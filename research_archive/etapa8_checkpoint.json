@@ -1,11 +1,11 @@
 {
-  "campaignId": "ETAPA8-2026-12-10T17-13-04-163Z",
+  "campaignId": "ETAPA8-2026-12-13T01-01-31-656Z",
   "phase": "PHASE_4_ETAPA8_COMPLETE",
-  "updatedAt": "2026-12-10T17:14:20.909Z",
+  "updatedAt": "2026-12-13T01:03:08.648Z",
   "totalTheoremsAudited": 288,
   "manuscriptsPassed": 9,
   "totalDiscrepancies": 0,
-  "reportMdPath": "/app/applet/research_archive/ETAPA8_SCIENTIFIC_REPORT.md",
-  "reportJsonPath": "/app/applet/research_archive/ETAPA8_SCIENTIFIC_REPORT.json",
-  "theoremRegistryPath": "/app/applet/research_archive/etapa8_adversarial_theorem_registry.json"
+  "reportMdPath": "/data/data/com.termux/files/home/XilonXs/research_archive/ETAPA8_SCIENTIFIC_REPORT.md",
+  "reportJsonPath": "/data/data/com.termux/files/home/XilonXs/research_archive/ETAPA8_SCIENTIFIC_REPORT.json",
+  "theoremRegistryPath": "/data/data/com.termux/files/home/XilonXs/research_archive/etapa8_adversarial_theorem_registry.json"
 }

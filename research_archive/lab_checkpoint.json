@@ -1,7 +1,7 @@
 {
-  "campaignId": "lab_1796931694600",
-  "startedAt": "2026-12-10T19:41:34.600Z",
-  "updatedAt": "2026-12-10T19:41:46.170Z",
+  "campaignId": "lab_1797124682330",
+  "startedAt": "2026-12-13T01:18:02.330Z",
+  "updatedAt": "2026-12-13T01:18:23.126Z",
   "completedPhases": [
     "PHASE_1_TOOLS_AND_LITERATURE_AUDIT",
     "PHASE_2_LEAN4_UNIVERSAL_PROOFS",
@@ -12,7 +12,7 @@
   "phaseOutputs": {
     "PHASE_1_TOOLS_AND_LITERATURE_AUDIT": {
       "tools": {
-        "auditedAt": "2026-12-10T19:41:34.847Z",
+        "auditedAt": "2026-12-13T01:18:04.116Z",
         "sandboxSummary": {
           "totalEvaluated": 13,
           "installedAndVerified": 6,
@@ -24,8 +24,8 @@
             "name": "Lean 4 (+ Mathlib check)",
             "category": "PROOF_ASSISTANT",
             "installed": true,
-            "binaryPath": "/usr/local/bin/lean",
-            "version": "Lean (version 4.14.0, x86_64-unknown-linux-gnu, commit 410fab728470, Release) | Mathlib local: absent (Init pur)",
+            "binaryPath": "/data/data/com.termux/files/usr/bin/lean",
+            "version": "Lean (version 4.14.0, aarch64-unknown-linux-gnu, commit 410fab728470, Release) | Mathlib local: absent (Init pur)",
             "license": "Apache-2.0",
             "compatibilityNotes": "Activ cu kernel-ul Init (fără Mathlib instalat local); verifică direct lean/XilonaiEngineRules.lean și lean/XilonaiResearchTheorems.lean.",
             "outputFormatSupported": "Lean 4 (.lean)",
@@ -84,8 +84,8 @@
             "name": "cvc5 SMT Solver",
             "category": "SMT_SOLVER",
             "installed": true,
-            "binaryPath": "/usr/local/bin/cvc5",
-            "version": "cvc5 1.5.0 [git 2a078f0 on branch HEAD]",
+            "binaryPath": "/data/data/com.termux/files/usr/bin/cvc5",
+            "version": "This is cvc5 version 1.1.2",
             "license": "BSD-3-Clause",
             "compatibilityNotes": "Activ în sandbox; executat real pe formule SMT-LIB 2.6 cu verificare internă a demonstrațiilor (--check-proofs) și reverificare independentă a modelelor SAT.",
             "outputFormatSupported": "SMT-LIB 2.6 (.smt2)",
@@ -96,8 +96,8 @@
             "name": "Z3 Theorem Prover",
             "category": "SMT_SOLVER",
             "installed": true,
-            "binaryPath": "/usr/bin/z3",
-            "version": "Z3 version 4.8.12 - 64 bit",
+            "binaryPath": "/data/data/com.termux/files/usr/bin/z3",
+            "version": "Z3 version 5.5.0 - 64 bit",
             "license": "MIT",
             "compatibilityNotes": "Activ în sandbox; executat real pe formule SMT-LIB 2.6 cu reverificare independentă a modelelor SAT.",
             "outputFormatSupported": "SMT-LIB 2.6 (.smt2)",
@@ -135,7 +135,7 @@
             "binaryPath": null,
             "version": null,
             "license": "BSD-3-Clause",
-            "compatibilityNotes": "Modul Python absent (Python 3.11.2 stdlib + fractions.Fraction este activ pentru verificarea independentă).",
+            "compatibilityNotes": "Modul Python absent (Python 3 stdlib + fractions.Fraction este activ pentru verificarea independentă).",
             "outputFormatSupported": "Python SymPy (.py)",
             "realExecutionVerified": false
           },
@@ -144,7 +144,7 @@
             "name": "CaDiCaL SAT Solver",
             "category": "SAT_SOLVER",
             "installed": true,
-            "binaryPath": "/usr/local/bin/cadical",
+            "binaryPath": "/data/data/com.termux/files/usr/bin/cadical",
             "version": "3.1.0",
             "license": "MIT",
             "compatibilityNotes": "Compilat nativ și integrat complet cu verificare DRAT independentă (drat-trim + C++17).",
@@ -156,7 +156,7 @@
             "name": "Kissat SAT Solver",
             "category": "SAT_SOLVER",
             "installed": true,
-            "binaryPath": "/usr/local/bin/kissat",
+            "binaryPath": "/data/data/com.termux/files/usr/bin/kissat",
             "version": "4.0.4",
             "license": "MIT",
             "compatibilityNotes": "Compilat nativ și integrat complet cu verificare DRAT independentă (drat-trim + C++17).",
@@ -168,7 +168,7 @@
             "name": "drat-trim & lrat-check",
             "category": "PROOF_CHECKER",
             "installed": true,
-            "binaryPath": "/usr/local/bin/drat-trim + /usr/local/bin/lrat-check",
+            "binaryPath": "/data/data/com.termux/files/usr/bin/drat-trim + /data/data/com.termux/files/usr/bin/lrat-check",
             "version": "Standard SAT proof checkers",
             "license": "MIT",
             "compatibilityNotes": "Verificatoare externe autentice pentru certificate DRAT și LRAT.",
@@ -183,11 +183,11 @@
     },
     "PHASE_2_LEAN4_UNIVERSAL_PROOFS": {
       "engineRules": {
-        "tool": "lean (4.14.0)",
+        "tool": "Lean (version 4.14.0, aarch64-unknown-linux-gnu, commit 410fab728470, Release)",
         "executed": true,
         "verified": true,
         "status": "VERIFIED",
-        "details": "Compilare Lean 4.14.0 reușită fără erori și fără sorry/axiom.",
+        "details": "Compilare Lean reușită; filtrul lexical a fost trecut.",
         "theoremNames": [
           "pow2_pos",
           "hamming_zero",
@@ -212,14 +212,14 @@
           "farkas_nonneg_scale_le",
           "farkas_dual_contradiction"
         ],
-        "filePath": "/app/applet/lean/XilonaiEngineRules.lean"
+        "filePath": "/data/data/com.termux/files/home/XilonXs/lean/XilonaiEngineRules.lean"
       },
       "researchTheorems": {
-        "tool": "lean (4.14.0)",
+        "tool": "Lean (version 4.14.0, aarch64-unknown-linux-gnu, commit 410fab728470, Release)",
         "executed": true,
         "verified": true,
         "status": "VERIFIED",
-        "details": "Compilare Lean 4.14.0 reușită fără erori și fără sorry/axiom.",
+        "details": "Compilare Lean reușită; filtrul lexical a fost trecut.",
         "theoremNames": [
           "hw_zero",
           "hw_unfold",
@@ -246,7 +246,7 @@
           "erdos_straus_mod8_eq5_universal",
           "erdos_straus_mod24_eq17_universal"
         ],
-        "filePath": "/app/applet/lean/XilonaiResearchTheorems.lean"
+        "filePath": "/data/data/com.termux/files/home/XilonXs/lean/XilonaiResearchTheorems.lean"
       }
     },
     "PHASE_3_FORMAL_ENGINES": {
@@ -259,11 +259,11 @@
         "inductiveStepDifferenceZero": true,
         "provenByAlgebra": true,
         "lean4Verification": {
-          "tool": "lean (4.14.0)",
+          "tool": "Lean (version 4.14.0, aarch64-unknown-linux-gnu, commit 410fab728470, Release)",
           "executed": true,
           "verified": true,
           "status": "VERIFIED",
-          "details": "Compilare Lean 4.14.0 reușită fără erori și fără sorry/axiom."
+          "details": "Compilare Lean reușită; filtrul lexical a fost trecut."
         },
         "lean4Source": "-- XILONAI Automated Induction Theorem: sum_even_2i\ndef sum_even_2i_f (i : Nat) : Nat := 2 * i\ndef sum_even_2i_sum : Nat → Nat\n  | 0 => sum_even_2i_f 0\n  | n + 1 => sum_even_2i_sum n + sum_even_2i_f (n + 1)\ntheorem sum_even_2i_closed_form (n : Nat) : sum_even_2i_sum n = 1 * n + 1 * (n * n) := by\n  induction n with\n  | zero => decide\n  | succ k ih =>\n    simp only [sum_even_2i_sum, ih, sum_even_2i_f]\n    simp only [Nat.mul_add, Nat.add_mul, Nat.mul_assoc, Nat.mul_one, Nat.one_mul]\n    omega"
       },
@@ -1465,7 +1465,7 @@
             "budget": 5,
             "algorithmVersion": "xilonai-etapa9-ext-v1",
             "knownLemmasCount": 25,
-            "failedAt": "2026-12-10T19:41:46.021Z",
+            "failedAt": "2026-12-13T01:18:22.869Z",
             "reason": "CDCL_BUDGET_EXCEEDED după 5 conflicte (buget=5)."
           },
           {
@@ -1474,7 +1474,7 @@
             "budget": 10,
             "algorithmVersion": "xilonai-etapa9-ext-v1",
             "knownLemmasCount": 26,
-            "failedAt": "2026-12-10T19:41:46.037Z",
+            "failedAt": "2026-12-13T01:18:22.912Z",
             "reason": "CDCL_BUDGET_EXCEEDED după 10 conflicte (buget=10)."
           },
           {
@@ -1483,7 +1483,7 @@
             "budget": 10,
             "algorithmVersion": "xilonai-etapa9-ext-v1",
             "knownLemmasCount": 27,
-            "failedAt": "2026-12-10T19:41:46.089Z",
+            "failedAt": "2026-12-13T01:18:23.012Z",
             "reason": "CDCL_BUDGET_EXCEEDED după 10 conflicte (buget=10)."
           }
         ]
@@ -1505,7 +1505,7 @@
             "succeeded": false,
             "failureDiagnosis": "CDCL_BUDGET_EXCEEDED după 5 conflicte (buget=5).",
             "missingIntermediateLemmaHint": "Lipsesc leme de paritate lineară XOR peste F_2 (CDCL nu comprimă cicluri de paritate).",
-            "elapsedMs": 0.23
+            "elapsedMs": 0.37
           },
           {
             "strategy": "F2_GAUSSIAN_XOR",
@@ -1518,7 +1518,7 @@
             "succeeded": true,
             "failureDiagnosis": null,
             "missingIntermediateLemmaHint": null,
-            "elapsedMs": 0.3
+            "elapsedMs": 0.23
           }
         ],
         "reusedCachedLemmaOrResult": false,
@@ -1541,7 +1541,7 @@
             "succeeded": false,
             "failureDiagnosis": "CDCL_BUDGET_EXCEEDED după 10 conflicte (buget=10).",
             "missingIntermediateLemmaHint": "Lipsește lema auxiliară Extended-Resolution (variabile de extensie PHP: Θ(n⁴) pași DRAT, Θ(n³) variabile).",
-            "elapsedMs": 0.63
+            "elapsedMs": 0.43
           },
           {
             "strategy": "CONSTRUCTIVE_ER_DRAT_LRAT",
@@ -1554,7 +1554,7 @@
             "succeeded": true,
             "failureDiagnosis": null,
             "missingIntermediateLemmaHint": null,
-            "elapsedMs": 21.94
+            "elapsedMs": 39.78
           }
         ],
         "reusedCachedLemmaOrResult": false,
@@ -1577,7 +1577,7 @@
             "succeeded": false,
             "failureDiagnosis": "CDCL_BUDGET_EXCEEDED după 10 conflicte (buget=10).",
             "missingIntermediateLemmaHint": "Lățimea clauzelor RUP depășește bugetul inițial; necesită sistem algebric sau solver nativ.",
-            "elapsedMs": 0.25
+            "elapsedMs": 0.5
           },
           {
             "strategy": "CUTTING_PLANES_Q_FARKAS",
@@ -1590,7 +1590,7 @@
             "succeeded": true,
             "failureDiagnosis": null,
             "missingIntermediateLemmaHint": null,
-            "elapsedMs": 29.33
+            "elapsedMs": 56.57
           }
         ],
         "reusedCachedLemmaOrResult": false,

@@ -1,0 +1,100 @@
+{
+  "name": "Tseitin_twisted_4_UNSAT",
+  "width": 2,
+  "originalClauses": 0,
+  "compactClauses": 0,
+  "originalPairs": 0,
+  "compactPairs": 0,
+  "verified": true,
+  "cnf": {
+    "numVars": 6,
+    "clauses": [
+      [
+        1,
+        4,
+        5
+      ],
+      [
+        -1,
+        -4,
+        5
+      ],
+      [
+        -1,
+        4,
+        -5
+      ],
+      [
+        1,
+        -4,
+        -5
+      ],
+      [
+        -1,
+        2,
+        6
+      ],
+      [
+        1,
+        -2,
+        6
+      ],
+      [
+        1,
+        2,
+        -6
+      ],
+      [
+        -1,
+        -2,
+        -6
+      ],
+      [
+        -2,
+        3,
+        6
+      ],
+      [
+        2,
+        -3,
+        6
+      ],
+      [
+        2,
+        3,
+        -6
+      ],
+      [
+        -2,
+        -3,
+        -6
+      ],
+      [
+        -3,
+        4,
+        5
+      ],
+      [
+        3,
+        -4,
+        5
+      ],
+      [
+        3,
+        4,
+        -5
+      ],
+      [
+        -3,
+        -4,
+        -5
+      ]
+    ],
+    "comments": [
+      "XILONAI Benchmark: Formulă Tseitin (twisted) pe graf cu 4 vârfuri (6 muchii)",
+      "Suma sarcinilor = 1 (mod 2) => UNSAT prin paritate, verificabil algebric în O(n³) peste F₂."
+    ],
+    "parseWarnings": []
+  },
+  "certificate": []
+}

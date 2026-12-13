@@ -46,11 +46,11 @@ Sample triple-verified witnesses for `XilonaiEtapa9.sierpinski_5n_inf_family_mod
 | Residue mod 278460 | Prime $n$ | $s$ | Divisor $d \equiv 4 \pmod 9$ | $x$ | $y$ | $z$ | Triple Verification |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | 97021 | 97021 | 4851 | 31 | 19406 | 212573011 | 13179526682 | BigInt=true, Z3=true, cvc5=true |
-| 30241 | 30241 | 1512 | 121 | 6050 | 20412675 | 4939867350 | BigInt=true, Z3=true, cvc5=true |
+| 30241 | 30241 | 1512 | 3659161 | 6050 | 20328675 | 148771789483350 | BigInt=true, Z3=true, cvc5=true |
 | 120961 | 956341 | 47817 | 31 | 191270 | 20652183895 | 1280435401490 | BigInt=true, Z3=true, cvc5=true |
-| 153721 | 710641 | 35532 | 1165 | 142130 | 11227417159 | 26159881980470 | BigInt=true, Z3=true, cvc5=true |
+| 153721 | 710641 | 35532 | 827896765 | 142130 | 11222600599 | 18582309461598324470 | BigInt=true, Z3=true, cvc5=true |
 | 137341 | 137341 | 6867 | 67 | 27470 | 422323575 | 56591359050 | BigInt=true, Z3=true, cvc5=true |
-| 152461 | 152461 | 7623 | 193 | 30494 | 517910017 | 199913266562 | BigInt=true, Z3=true, cvc5=true |
+| 152461 | 152461 | 7623 | 29424973 | 30494 | 516571757 | 30400220004575122 | BigInt=true, Z3=true, cvc5=true |
 
 ## 4. Exhaustive Individual Lean 4 Axiom Audit
 

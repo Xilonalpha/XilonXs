@@ -1,10 +1,10 @@
 {
-  "campaignId": "ETAPA6-2026-12-10T17-10-45-308Z",
-  "timestamp": "2026-12-10T17:11:18.087Z",
+  "campaignId": "ETAPA6-2026-12-13T01-00-06-096Z",
+  "timestamp": "2026-12-13T01:00:44.855Z",
   "leanAudit": {
-    "timestamp": "2026-12-10T17:11:12.372Z",
+    "timestamp": "2026-12-13T01:00:37.905Z",
     "leanBinaryAvailable": true,
-    "leanVersion": "Lean (version 4.14.0, x86_64-unknown-linux-gnu, commit 410fab728470, Release)",
+    "leanVersion": "Lean (version 4.14.0, aarch64-unknown-linux-gnu, commit 410fab728470, Release)",
     "filesAudited": [
       {
         "file": "lean/XilonaiEngineRules.lean",
@@ -14,7 +14,7 @@
         "centralTheoremCount": 4,
         "helperLemmaCount": 18,
         "compiledExitZero": true,
-        "elapsedMs": 4102
+        "elapsedMs": 4958
       },
       {
         "file": "lean/XilonaiResearchTheorems.lean",
@@ -24,7 +24,7 @@
         "centralTheoremCount": 3,
         "helperLemmaCount": 21,
         "compiledExitZero": true,
-        "elapsedMs": 4270
+        "elapsedMs": 6121
       },
       {
         "file": "lean/XilonaiEtapa6Theorems.lean",
@@ -34,7 +34,7 @@
         "centralTheoremCount": 6,
         "helperLemmaCount": 49,
         "compiledExitZero": true,
-        "elapsedMs": 18602
+        "elapsedMs": 20198
       }
     ],
     "totalTheoremsAudited": 101,
@@ -2753,12 +2753,20 @@
       "length": 17,
       "lambdaLog2": 13,
       "hammingWeight": 8,
+      "bigStepsCount": 13,
+      "smallStepsCount": 4,
       "smallStepsDeficit": 4,
       "valid": true,
       "invalidReason": null,
       "doublingCount": 13,
       "nonDoublingCount": 4,
+      "bigNonDoublingStepsCount": 0,
+      "doublingCarries": 19,
+      "nonDoublingCarries": 0,
       "totalCumulativeCarries": 19,
+      "isStarChain": false,
+      "isHansenChain": true,
+      "optimalityProved": false,
       "telescopingIdentityVerified": true,
       "stolarskyExponentialHolds": true,
       "linear2sHolds": true,
@@ -2769,6 +2777,8 @@
           "j": 0,
           "value": "2",
           "opKind": "DOUBLING",
+          "isBigStep": true,
+          "isSmallStep": false,
           "hammingWeight": 1,
           "carriesInAddition": 1,
           "kummerVerified": true
@@ -2779,6 +2789,8 @@
           "j": 1,
           "value": "4",
           "opKind": "DOUBLING",
+          "isBigStep": true,
+          "isSmallStep": false,
           "hammingWeight": 1,
           "carriesInAddition": 1,
           "kummerVerified": true
@@ -2789,6 +2801,8 @@
           "j": 2,
           "value": "8",
           "opKind": "DOUBLING",
+          "isBigStep": true,
+          "isSmallStep": false,
           "hammingWeight": 1,
           "carriesInAddition": 1,
           "kummerVerified": true
@@ -2799,6 +2813,8 @@
           "j": 3,
           "value": "16",
           "opKind": "DOUBLING",
+          "isBigStep": true,
+          "isSmallStep": false,
           "hammingWeight": 1,
           "carriesInAddition": 1,
           "kummerVerified": true
@@ -2809,6 +2825,8 @@
           "j": 0,
           "value": "17",
           "opKind": "STAR_ADD",
+          "isBigStep": false,
+          "isSmallStep": true,
           "hammingWeight": 2,
           "carriesInAddition": 0,
           "kummerVerified": true
@@ -2819,6 +2837,8 @@
           "j": 4,
           "value": "32",
           "opKind": "DOUBLING",
+          "isBigStep": true,
+          "isSmallStep": false,
           "hammingWeight": 1,
           "carriesInAddition": 1,
           "kummerVerified": true
@@ -2829,6 +2849,8 @@
           "j": 6,
           "value": "64",
           "opKind": "DOUBLING",
+          "isBigStep": true,
+          "isSmallStep": false,
           "hammingWeight": 1,
           "carriesInAddition": 1,
           "kummerVerified": true
@@ -2839,6 +2861,8 @@
           "j": 7,
           "value": "128",
           "opKind": "DOUBLING",
+          "isBigStep": true,
+          "isSmallStep": false,
           "hammingWeight": 1,
           "carriesInAddition": 1,
           "kummerVerified": true
@@ -2849,6 +2873,8 @@
           "j": 8,
           "value": "256",
           "opKind": "DOUBLING",
+          "isBigStep": true,
+          "isSmallStep": false,
           "hammingWeight": 1,
           "carriesInAddition": 1,
           "kummerVerified": true
@@ -2859,6 +2885,8 @@
           "j": 9,
           "value": "512",
           "opKind": "DOUBLING",
+          "isBigStep": true,
+          "isSmallStep": false,
           "hammingWeight": 1,
           "carriesInAddition": 1,
           "kummerVerified": true
@@ -2869,6 +2897,8 @@
           "j": 10,
           "value": "1024",
           "opKind": "DOUBLING",
+          "isBigStep": true,
+          "isSmallStep": false,
           "hammingWeight": 1,
           "carriesInAddition": 1,
           "kummerVerified": true
@@ -2879,6 +2909,8 @@
           "j": 5,
           "value": "1041",
           "opKind": "STAR_ADD",
+          "isBigStep": false,
+          "isSmallStep": true,
           "hammingWeight": 3,
           "carriesInAddition": 0,
           "kummerVerified": true
@@ -2889,6 +2921,8 @@
           "j": 12,
           "value": "2082",
           "opKind": "DOUBLING",
+          "isBigStep": true,
+          "isSmallStep": false,
           "hammingWeight": 3,
           "carriesInAddition": 3,
           "kummerVerified": true
@@ -2899,6 +2933,8 @@
           "j": 13,
           "value": "4164",
           "opKind": "DOUBLING",
+          "isBigStep": true,
+          "isSmallStep": false,
           "hammingWeight": 3,
           "carriesInAddition": 3,
           "kummerVerified": true
@@ -2909,6 +2945,8 @@
           "j": 14,
           "value": "8328",
           "opKind": "DOUBLING",
+          "isBigStep": true,
+          "isSmallStep": false,
           "hammingWeight": 3,
           "carriesInAddition": 3,
           "kummerVerified": true
@@ -2919,6 +2957,8 @@
           "j": 14,
           "value": "12492",
           "opKind": "STAR_ADD",
+          "isBigStep": false,
+          "isSmallStep": true,
           "hammingWeight": 6,
           "carriesInAddition": 0,
           "kummerVerified": true
@@ -2929,6 +2969,8 @@
           "j": 5,
           "value": "12509",
           "opKind": "STAR_ADD",
+          "isBigStep": false,
+          "isSmallStep": true,
           "hammingWeight": 8,
           "carriesInAddition": 0,
           "kummerVerified": true
@@ -3085,7 +3127,7 @@
         ],
         "criticalPathDepth": 16,
         "isStarChain": false,
-        "isHansenChain": false
+        "isHansenChain": true
       }
     },
     "spdr12509Family": [
@@ -3364,7 +3406,7 @@
       "id": "ET6-REG-01",
       "title": "Reducere Constructivă Sierpiński 5/n mod 1260 (9 Reguli R1/R2) & Obstrucții Pătratice mod 278460",
       "filename": "manuscript_01_sierpinski_5n_mod1260_mordell.md",
-      "absPath": "/app/applet/research_archive/manuscripts/manuscript_01_sierpinski_5n_mod1260_mordell.md",
+      "absPath": "/data/data/com.termux/files/home/XilonXs/research_archive/manuscripts/manuscript_01_sierpinski_5n_mod1260_mordell.md",
       "status": "EXTENSIE_REZULTAT_CUNOSCUT",
       "wordCount": 575
     },
@@ -3372,7 +3414,7 @@
       "id": "ET6-REG-02",
       "title": "Invariantul Universal de Tăietură BSW și Generalizarea Tseitin peste Grupul Ciclic Z_m",
       "filename": "manuscript_02_bsw_cut_parity_cyclic_tseitin_zm.md",
-      "absPath": "/app/applet/research_archive/manuscripts/manuscript_02_bsw_cut_parity_cyclic_tseitin_zm.md",
+      "absPath": "/data/data/com.termux/files/home/XilonXs/research_archive/manuscripts/manuscript_02_bsw_cut_parity_cyclic_tseitin_zm.md",
       "status": "TEOREMA_DEMONSTRATA_ORIGINALITATE_AUDITATA",
       "wordCount": 427
     },
@@ -3380,7 +3422,7 @@
       "id": "ET6-REG-03",
       "title": "Criteriul SPDR (Shared-Prefix Doubling Reuse) pentru Lanțuri de Adunare Ne-Stea și Familia 12509·2^k",
       "filename": "manuscript_03_spdr_nonstar_addition_chains.md",
-      "absPath": "/app/applet/research_archive/manuscripts/manuscript_03_spdr_nonstar_addition_chains.md",
+      "absPath": "/data/data/com.termux/files/home/XilonXs/research_archive/manuscripts/manuscript_03_spdr_nonstar_addition_chains.md",
       "status": "CONTRIBUTIE_POTENTIAL_ORIGINALA",
       "wordCount": 450
     }
@@ -3427,8 +3469,8 @@
       "preservedArtifactRef": "src/core/literatureAndDirections2026.ts"
     }
   ],
-  "checkpointPath": "/app/applet/research_archive/etapa6_checkpoint.json",
-  "failedAttemptsPath": "/app/applet/research_archive/etapa6_failed_attempts.json",
-  "reportMdPath": "/app/applet/research_archive/ETAPA6_SCIENTIFIC_REPORT.md",
-  "reportJsonPath": "/app/applet/research_archive/ETAPA6_SCIENTIFIC_REPORT.json"
+  "checkpointPath": "/data/data/com.termux/files/home/XilonXs/research_archive/etapa6_checkpoint.json",
+  "failedAttemptsPath": "/data/data/com.termux/files/home/XilonXs/research_archive/etapa6_failed_attempts.json",
+  "reportMdPath": "/data/data/com.termux/files/home/XilonXs/research_archive/ETAPA6_SCIENTIFIC_REPORT.md",
+  "reportJsonPath": "/data/data/com.termux/files/home/XilonXs/research_archive/ETAPA6_SCIENTIFIC_REPORT.json"
 }

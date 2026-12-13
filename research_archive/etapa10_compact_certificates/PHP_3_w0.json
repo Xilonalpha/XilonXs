@@ -1,0 +1,112 @@
+{
+  "name": "PHP_3",
+  "width": 0,
+  "originalClauses": 0,
+  "compactClauses": 0,
+  "originalPairs": 0,
+  "compactPairs": 0,
+  "verified": true,
+  "cnf": {
+    "numVars": 12,
+    "clauses": [
+      [
+        1,
+        2,
+        3
+      ],
+      [
+        4,
+        5,
+        6
+      ],
+      [
+        7,
+        8,
+        9
+      ],
+      [
+        10,
+        11,
+        12
+      ],
+      [
+        -1,
+        -4
+      ],
+      [
+        -1,
+        -7
+      ],
+      [
+        -1,
+        -10
+      ],
+      [
+        -4,
+        -7
+      ],
+      [
+        -4,
+        -10
+      ],
+      [
+        -7,
+        -10
+      ],
+      [
+        -2,
+        -5
+      ],
+      [
+        -2,
+        -8
+      ],
+      [
+        -2,
+        -11
+      ],
+      [
+        -5,
+        -8
+      ],
+      [
+        -5,
+        -11
+      ],
+      [
+        -8,
+        -11
+      ],
+      [
+        -3,
+        -6
+      ],
+      [
+        -3,
+        -9
+      ],
+      [
+        -3,
+        -12
+      ],
+      [
+        -6,
+        -9
+      ],
+      [
+        -6,
+        -12
+      ],
+      [
+        -9,
+        -12
+      ]
+    ],
+    "comments": [
+      "XILONAI Benchmark: Principiul Cutiei PHP_3^{4}",
+      "Formula este garantat UNSAT (limita inferioară Haken 1985 în Rezoluție generală: 2^Ω(n))."
+    ],
+    "parseWarnings": []
+  },
+  "certificate": []
+}

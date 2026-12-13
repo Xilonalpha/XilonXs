@@ -1,3 +1,4 @@
+import { verifyCompactSaturation } from './compactResolutionVerifier';
 import { exactResolutionWidth } from './exactResolutionWidth';
 import { verifyResolutionTrace } from './resolutionTraceVerifier';
 import { verifyWidthLowerBound } from './resolutionLowerBound';
@@ -63,7 +64,12 @@ export function certifiedResolutionSearch(
       };
     }
 
-    const audit = verifyWidthLowerBound(
+    const verifier =
+      process.env.XILON_SUBSUMPTION === '1'
+        ? verifyCompactSaturation
+        : verifyWidthLowerBound;
+
+    const audit = verifier(
       input, certificate, width, maxPairs
     );
 

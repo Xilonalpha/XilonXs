@@ -1,7 +1,7 @@
 {
-  "timestamp": "2026-12-10T17:14:17.005Z",
+  "timestamp": "2026-12-13T01:02:59.432Z",
   "leanBinaryAvailable": true,
-  "leanVersion": "Lean (version 4.14.0, x86_64-unknown-linux-gnu, commit 410fab728470, Release)",
+  "leanVersion": "Lean (version 4.14.0, aarch64-unknown-linux-gnu, commit 410fab728470, Release)",
   "filesAudited": [
     {
       "file": "lean/XilonaiEngineRules.lean",
@@ -10,7 +10,7 @@
       "theoremCount": 22,
       "centralTheoremCount": 4,
       "compiledExitZero": true,
-      "elapsedMs": 3889
+      "elapsedMs": 5279
     },
     {
       "file": "lean/XilonaiResearchTheorems.lean",
@@ -19,7 +19,7 @@
       "theoremCount": 24,
       "centralTheoremCount": 3,
       "compiledExitZero": true,
-      "elapsedMs": 4092
+      "elapsedMs": 6357
     },
     {
       "file": "lean/XilonaiEtapa6Theorems.lean",
@@ -28,7 +28,7 @@
       "theoremCount": 55,
       "centralTheoremCount": 6,
       "compiledExitZero": true,
-      "elapsedMs": 18199
+      "elapsedMs": 20939
     },
     {
       "file": "lean/XilonaiEtapa7Theorems.lean",
@@ -37,7 +37,7 @@
       "theoremCount": 110,
       "centralTheoremCount": 16,
       "compiledExitZero": true,
-      "elapsedMs": 24403
+      "elapsedMs": 27840
     },
     {
       "file": "lean/XilonaiEtapa8Theorems.lean",
@@ -46,7 +46,7 @@
       "theoremCount": 77,
       "centralTheoremCount": 12,
       "compiledExitZero": true,
-      "elapsedMs": 22121
+      "elapsedMs": 26744
     }
   ],
   "totalTheoremsAudited": 288,

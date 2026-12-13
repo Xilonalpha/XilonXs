@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-10T19:43:12.189Z",
-  "epistemicNotice": "Toate cele 42 de soluții de mai jos sunt soluții individuale verificate exact (BigInt + Z3 4.8.12 + cvc5 1.5.0) pentru cel mai mic număr prim n din fiecare dintre cele 42 de clase Core42 mod 278460. Rezolvarea celor 42 de reprezentanți NU rezolvă cele 42 de clase infinite de congruență.",
+  "generatedAt": "2026-12-13T01:14:44.998Z",
+  "epistemicNotice": "Toate cele 42 de soluții de mai jos sunt soluții individuale verificate exact (BigInt + Z3 + cvc5) pentru cel mai mic număr prim n din fiecare dintre cele 42 de clase Core42 mod 278460. Rezolvarea celor 42 de reprezentanți NU rezolvă cele 42 de clase infinite de congruență.",
   "modulus": 278460,
   "totalClasses": 42,
   "all42VerifiedBigInt": true,

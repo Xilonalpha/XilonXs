@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-10T19:43:12.367Z",
+  "generatedAt": "2026-12-13T01:14:45.262Z",
   "totalManuscriptsAudited": 11,
   "passedManuscripts": 11,
   "totalDiscrepancies": 0,
@@ -28,8 +28,8 @@
     },
     {
       "filename": "manuscript_03_spdr_nonstar_addition_chains.md",
-      "sha256": "c11de88cdbde06fe9c9036a5602cca13332359f6371a564da1643b18e75bdd10",
-      "bytes": 3470,
+      "sha256": "e9bc92e469762ab64eaf9ae4bfca165fccbd367f37886d0f1b6b9a2fe8f89889",
+      "bytes": 2977,
       "hasRetractedK0Overclaim": false,
       "hasWrongPhpOn3StepsClaim": false,
       "hasSpeculativePvsNpClaim": false,
@@ -72,8 +72,8 @@
     },
     {
       "filename": "manuscript_07_etapa8_adversarial_audit_sierpinski_kge1_core42.md",
-      "sha256": "d84d2fa7e757e53852405eb8be84e5f68dd7f1665a8b64142788e8e453f8d682",
-      "bytes": 6428,
+      "sha256": "81da926cc6e3584313ef93559a3b460ad67cfa95fc1ac9c50fd063a9471ee439",
+      "bytes": 6402,
       "hasRetractedK0Overclaim": false,
       "hasWrongPhpOn3StepsClaim": false,
       "hasSpeculativePvsNpClaim": false,
@@ -83,8 +83,8 @@
     },
     {
       "filename": "manuscript_08_bsw_treelike_size_width_farkas_q_pvsnp.md",
-      "sha256": "0d20f5605479f419cbce19c679c47c59f2bd3c59a5dbb4b1bc6c4019569e50cf",
-      "bytes": 4769,
+      "sha256": "1aa354aebedd4004c7076423aa3df47930c835af83277b2b1c8ad1b538ae8af0",
+      "bytes": 4756,
       "hasRetractedK0Overclaim": false,
       "hasWrongPhpOn3StepsClaim": false,
       "hasSpeculativePvsNpClaim": false,
@@ -105,8 +105,8 @@
     },
     {
       "filename": "manuscript_10_etapa9_sierpinski_zk_obstructions_and_audit.md",
-      "sha256": "9fd39a023184baba2e2270b6bb1f256e12fd1718dd7a6088977492c07aeeb224",
-      "bytes": 8817,
+      "sha256": "5c801b48d524b4b6a8522b66066aa7731c506a93dcfb1743bd06ff766eb5cb0a",
+      "bytes": 8847,
       "hasRetractedK0Overclaim": false,
       "hasWrongPhpOn3StepsClaim": false,
       "hasSpeculativePvsNpClaim": false,
@@ -116,8 +116,8 @@
     },
     {
       "filename": "manuscript_11_etapa9_proof_complexity_pc_fourier_and_autonomous_lab.md",
-      "sha256": "3a82bdf5f8d0aeaef4649edccdfeffe0ff2ca4b4e7db7c9ead388984fa744123",
-      "bytes": 8247,
+      "sha256": "fdde861828f17e1f896d29fc599a8ddc6d2dce1660734dd5181d69ea10ef1a81",
+      "bytes": 8227,
       "hasRetractedK0Overclaim": false,
       "hasWrongPhpOn3StepsClaim": false,
       "hasSpeculativePvsNpClaim": false,

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-10T19:43:49.126Z",
+  "generatedAt": "2026-12-13T01:04:38.959Z",
   "suite": "etapa9CriticalKernelAdversarialSuite",
   "totalChecks": 29,
   "passedChecks": 29,
@@ -128,9 +128,9 @@
     {
       "id": "SYM_05_NO_HARDCODED_UNIVERSAL_WITHOUT_LEAN",
       "section": "SECTION_2_SYMBOLIC_PROVER",
-      "description": "Symbolic prover derives epistemicStatus & lean4UniversalRulesVerified live from Lean 4.14.0",
+      "description": "Verified auxiliary Lean rules do not certify the full parametric theorem",
       "passed": true,
-      "details": "epistemic=FORMALLY_VERIFIED, leanLive=true"
+      "details": "epistemic=PROOF_CANDIDATE, leanLive=true"
     },
     {
       "id": "AC_01_SMALL_STEPS_NEQ_NON_DOUBLINGS_1235",
@@ -205,7 +205,7 @@
     {
       "id": "EXT_03_Z3_AND_CVC5_ACCEPT_VALID_REJECT_FORGED",
       "section": "SECTION_7_EXTERNAL_CROSSCHECK",
-      "description": "Both Z3 4.8.12 and cvc5 1.5.0 verify valid 5/7=1/2+1/5+1/70 (UNSAT negation) and reject forged 5/7=1/2+1/5+1/71 (SAT negation)",
+      "description": "Both Z3 and cvc5 verify valid 5/7=1/2+1/5+1/70 (UNSAT negation) and reject forged 5/7=1/2+1/5+1/71 (SAT negation)",
       "passed": true,
       "details": "z3=(UNSAT,SAT), cvc5=(UNSAT,SAT)"
     }

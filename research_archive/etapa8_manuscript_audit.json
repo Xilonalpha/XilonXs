@@ -1,8 +1,8 @@
 {
-  "timestamp": "2026-12-10T17:14:20.902Z",
+  "timestamp": "2026-12-13T01:03:08.622Z",
   "manuscriptsAudited": 9,
   "manuscriptsPassed": 9,
-  "totalLeanReferencesChecked": 82,
+  "totalLeanReferencesChecked": 81,
   "totalDiscrepancies": 0,
   "allPassed": true,
   "items": [
@@ -48,9 +48,8 @@
     },
     {
       "filename": "manuscript_03_spdr_nonstar_addition_chains.md",
-      "wordCount": 514,
+      "wordCount": 450,
       "referencedLeanTheorems": [
-        "XilonaiEtapa7.spdr_universal_doubling_extension",
         "spdr_chain_step_identity",
         "spdr_doubling_prefix_reuse",
         "spdr_nonstar_12509_family",
@@ -127,7 +126,7 @@
     },
     {
       "filename": "manuscript_07_etapa8_adversarial_audit_sierpinski_kge1_core42.md",
-      "wordCount": 900,
+      "wordCount": 896,
       "referencedLeanTheorems": [
         "XilonaiEtapa7.bsw_cyclic_tseitin_width_lower_bound",
         "XilonaiEtapa7.farkas_multi_row_unsat_universal",
@@ -152,7 +151,7 @@
     },
     {
       "filename": "manuscript_08_bsw_treelike_size_width_farkas_q_pvsnp.md",
-      "wordCount": 654,
+      "wordCount": 652,
       "referencedLeanTheorems": [
         "XilonaiEtapa7.farkas_multi_row_unsat_universal",
         "XilonaiEtapa8.bsw_treelike_size_width_lower_bound",

@@ -1,12 +1,12 @@
 {
-  "campaignId": "ETAPA8-2026-12-10T17-13-04-163Z",
-  "timestamp": "2026-12-10T17:14:20.902Z",
+  "campaignId": "ETAPA8-2026-12-13T01-01-31-656Z",
+  "timestamp": "2026-12-13T01:03:08.624Z",
   "bingoClassification": "BINGO_INTERMEDIAR",
-  "bingoJustification": "BINGO INTERMEDIAR verificat riguros (fără revendicare nejustificată de BINGO MONDIAL): (1) Audit semantic adversarial exhaustiv al tuturor celor 211 teoreme anterioare + 77 teoreme noi Etapa 8 = 288 teoreme Lean 4.14.0 (`Init`-only, 0 sorry, 0 axiome nestandard, 0 cicluri de dependență); (2) Corecția completă a discrepanței Sierpiński k = 0 vs k ≥ 1 prin demonstrarea imposibilității polinomiale autentice pe ∀ k ≥ K₀ (inclusiv K₀ = 1, n ≥ 2) peste toate ℕ[k] și ℤ[k](c₀≠0) (`sierpinski_mod1_no_nonneg_poly_covering_ge`), separând explicit cazul general k ≥ 1 drept PROBLEMĂ DESCHISĂ + 3 familii infinite-prime pe Core42 + certificare triplă (BigInt + Z3 + cvc5 1.5.0) pentru toți 42/42 primi minimali din Core42; (3) Formalizarea completă în Lean 4 a limitei exponențiale dimensiune–lățime BSW pentru Rezoluție Tree-Like (`bsw_treelike_size_width_lower_bound`), soundness Farkas multi-linie peste ℚ + Lema Completă a Alternativei 1D peste ℚ (`farkas_1d_complete_alternative_Q`), și limitele stricte in-bounds pentru lanțuri de adunare (eliminând definitiv loophole-ul `getD`); (4) Studiu comparativ real P vs NP / Proof Complexity cu 7 verificatoare externe consistente și 0 discrepanțe pe toate cele 9 manuscrise.",
+  "bingoJustification": "BINGO INTERMEDIAR verificat riguros (fără revendicare nejustificată de BINGO MONDIAL): (1) Audit semantic adversarial exhaustiv al tuturor celor 211 teoreme anterioare + 77 teoreme noi Etapa 8 = 288 teoreme Lean 4.14.0 (`Init`-only, 0 sorry, 0 axiome nestandard, 0 cicluri de dependență); (2) Corecția completă a discrepanței Sierpiński k = 0 vs k ≥ 1 prin demonstrarea imposibilității polinomiale autentice pe ∀ k ≥ K₀ (inclusiv K₀ = 1, n ≥ 2) peste toate ℕ[k] și ℤ[k](c₀≠0) (`sierpinski_mod1_no_nonneg_poly_covering_ge`), separând explicit cazul general k ≥ 1 drept PROBLEMĂ DESCHISĂ + 3 familii infinite-prime pe Core42 + certificare triplă (BigInt + Z3 + cvc5) pentru toți 42/42 primi minimali din Core42; (3) Formalizarea completă în Lean 4 a limitei exponențiale dimensiune–lățime BSW pentru Rezoluție Tree-Like (`bsw_treelike_size_width_lower_bound`), soundness Farkas multi-linie peste ℚ + Lema Completă a Alternativei 1D peste ℚ (`farkas_1d_complete_alternative_Q`), și limitele stricte in-bounds pentru lanțuri de adunare (eliminând definitiv loophole-ul `getD`); (4) Studiu comparativ real P vs NP / Proof Complexity cu 7 verificatoare externe consistente și 0 discrepanțe pe toate cele 9 manuscrise.",
   "adversarialLeanAudit": {
-    "timestamp": "2026-12-10T17:14:17.005Z",
+    "timestamp": "2026-12-13T01:02:59.432Z",
     "leanBinaryAvailable": true,
-    "leanVersion": "Lean (version 4.14.0, x86_64-unknown-linux-gnu, commit 410fab728470, Release)",
+    "leanVersion": "Lean (version 4.14.0, aarch64-unknown-linux-gnu, commit 410fab728470, Release)",
     "filesAudited": [
       {
         "file": "lean/XilonaiEngineRules.lean",
@@ -15,7 +15,7 @@
         "theoremCount": 22,
         "centralTheoremCount": 4,
         "compiledExitZero": true,
-        "elapsedMs": 3889
+        "elapsedMs": 5279
       },
       {
         "file": "lean/XilonaiResearchTheorems.lean",
@@ -24,7 +24,7 @@
         "theoremCount": 24,
         "centralTheoremCount": 3,
         "compiledExitZero": true,
-        "elapsedMs": 4092
+        "elapsedMs": 6357
       },
       {
         "file": "lean/XilonaiEtapa6Theorems.lean",
@@ -33,7 +33,7 @@
         "theoremCount": 55,
         "centralTheoremCount": 6,
         "compiledExitZero": true,
-        "elapsedMs": 18199
+        "elapsedMs": 20939
       },
       {
         "file": "lean/XilonaiEtapa7Theorems.lean",
@@ -42,7 +42,7 @@
         "theoremCount": 110,
         "centralTheoremCount": 16,
         "compiledExitZero": true,
-        "elapsedMs": 24403
+        "elapsedMs": 27840
       },
       {
         "file": "lean/XilonaiEtapa8Theorems.lean",
@@ -51,7 +51,7 @@
         "theoremCount": 77,
         "centralTheoremCount": 12,
         "compiledExitZero": true,
-        "elapsedMs": 22121
+        "elapsedMs": 26744
       }
     ],
     "totalTheoremsAudited": 288,
@@ -7929,7 +7929,7 @@
     ]
   },
   "discovery": {
-    "timestamp": "2026-12-10T17:14:20.894Z",
+    "timestamp": "2026-12-13T01:03:08.589Z",
     "sierpinski": {
       "k0VsKGe1Separation": {
         "retractedOverclaim": "Etapa 7 (`XilonaiEtapa7.sierpinski_mod1_no_r1_r2_covering`) folosea k = 0 (n = 1), în afara domeniului Sierpiński n ≥ 2; nu mai este revendicată nicăieri ca imposibilitate generală pe k ≥ 1.",
@@ -9204,7 +9204,7 @@
         "XilonaiEtapa8.sierpinski_5n_inf_family2_mod5_eq3",
         "XilonaiEtapa8.sierpinski_5n_inf_family3_mod5_eq4"
       ],
-      "independentVerificationSummary": "42/42 primi minimali din Core42 certificați triplu (BigInt + Z3 4.8.12 + cvc5 1.5.0); ridicare modulară pe 7 prime secundare reduce densitatea neacoperită din 1 mod 1260 de la 21.875% la 5.125%.",
+      "independentVerificationSummary": "42/42 primi minimali din Core42 certificați triplu (BigInt + Z3 + cvc5); ridicare modulară pe 7 prime secundare reduce densitatea neacoperită din 1 mod 1260 de la 21.875% la 5.125%.",
       "primaryLiteratureComparisonDec2026": "Extinde analiza modulară Stewart (1964) / Elsholtz–Tao (2013) / Ghermoul (2025) prin formalizarea completă Lean 4 `Init`-only a imposibilității polinomiale autentice pe domeniul k ≥ 1 (`ℕ[k]` și `ℤ[k](c₀≠0)`), corectând eroarea k=0 din Etapa 7.",
       "manuscriptFilename": "manuscript_07_etapa8_adversarial_audit_sierpinski_kge1_core42.md"
     },
@@ -9235,7 +9235,7 @@
         "XilonaiEtapa8.substitute_unit_proof",
         "XilonaiEtapa8.bsw_treelike_size_width_lower_bound"
       ],
-      "independentVerificationSummary": "Compilat Lean 4 Exit 0 + studiu empiric comparativ pe 6 benchmark-uri (Tseitin/PHP/Coloring) cu 7 verificatoare reale (CaDiCaL+drat-trim+C++17, Kissat, LRAT/lrat-check, Gauss 𝔽₂, Cutting Planes ℚ/Python Fraction, Z3, cvc5 1.5.0): allConsistent = true.",
+      "independentVerificationSummary": "Compilat Lean 4 Exit 0 + studiu empiric comparativ pe 6 benchmark-uri (Tseitin/PHP/Coloring) cu 7 verificatoare reale (CaDiCaL+drat-trim+C++17, Kissat, LRAT/lrat-check, Gauss 𝔽₂, Cutting Planes ℚ/Python Fraction, Z3, cvc5): allConsistent = true.",
       "primaryLiteratureComparisonDec2026": "Rezultatul matematic aparține lui Ben-Sasson & Wigderson (JACM 2001, Thm 3.1). Clasificat onest ca `FORMALIZARE_INDEPENDENTA` în Lean 4 fără Mathlib.",
       "manuscriptFilename": "manuscript_08_bsw_treelike_size_width_farkas_q_pvsnp.md"
     },
@@ -9330,32 +9330,32 @@
       "id": "ET8-REG-01",
       "title": "Imposibilitate Polinomială Autentică pe ∀ k ≥ K₀ (K₀ = 1, n ≥ 2) pentru Sierpiński 5/(Mk+1) peste ℕ[k] și ℤ[k](c₀≠0) + 3 Familii Infinite-Prime pe Core42",
       "filename": "manuscript_07_etapa8_adversarial_audit_sierpinski_kge1_core42.md",
-      "absPath": "/app/applet/research_archive/manuscripts/manuscript_07_etapa8_adversarial_audit_sierpinski_kge1_core42.md",
+      "absPath": "/data/data/com.termux/files/home/XilonXs/research_archive/manuscripts/manuscript_07_etapa8_adversarial_audit_sierpinski_kge1_core42.md",
       "tier": "EXTENSIE_ORIGINALA_POSIBILA",
-      "wordCount": 900
+      "wordCount": 896
     },
     {
       "id": "ET8-REG-03",
       "title": "Teorema Ben-Sasson–Wigderson (2001) Dimensiune–Lățime în Rezoluție Tree-Like (`2^(W-w₀) ≤ 2·p.leaves`) în Lean 4 Pure Init",
       "filename": "manuscript_08_bsw_treelike_size_width_farkas_q_pvsnp.md",
-      "absPath": "/app/applet/research_archive/manuscripts/manuscript_08_bsw_treelike_size_width_farkas_q_pvsnp.md",
+      "absPath": "/data/data/com.termux/files/home/XilonXs/research_archive/manuscripts/manuscript_08_bsw_treelike_size_width_farkas_q_pvsnp.md",
       "tier": "FORMALIZARE_INDEPENDENTA",
-      "wordCount": 654
+      "wordCount": 652
     },
     {
       "id": "ET8-REG-05",
       "title": "Limite Inferioare & Superioare Stricte In-Bounds pentru Lanțuri de Adunare + Reducere Topologică DAG și Familii cu 9 Pași Mici (Independent de Kernel)",
       "filename": "manuscript_09_addition_chains_strict_bounds_dag_topology.md",
-      "absPath": "/app/applet/research_archive/manuscripts/manuscript_09_addition_chains_strict_bounds_dag_topology.md",
+      "absPath": "/data/data/com.termux/files/home/XilonXs/research_archive/manuscripts/manuscript_09_addition_chains_strict_bounds_dag_topology.md",
       "tier": "FORMALIZARE_INDEPENDENTA",
       "wordCount": 555
     }
   ],
   "manuscriptAuditAll9": {
-    "timestamp": "2026-12-10T17:14:20.902Z",
+    "timestamp": "2026-12-13T01:03:08.622Z",
     "manuscriptsAudited": 9,
     "manuscriptsPassed": 9,
-    "totalLeanReferencesChecked": 82,
+    "totalLeanReferencesChecked": 81,
     "totalDiscrepancies": 0,
     "allPassed": true,
     "items": [
@@ -9401,9 +9401,8 @@
       },
       {
         "filename": "manuscript_03_spdr_nonstar_addition_chains.md",
-        "wordCount": 514,
+        "wordCount": 450,
         "referencedLeanTheorems": [
-          "XilonaiEtapa7.spdr_universal_doubling_extension",
           "spdr_chain_step_identity",
           "spdr_doubling_prefix_reuse",
           "spdr_nonstar_12509_family",
@@ -9480,7 +9479,7 @@
       },
       {
         "filename": "manuscript_07_etapa8_adversarial_audit_sierpinski_kge1_core42.md",
-        "wordCount": 900,
+        "wordCount": 896,
         "referencedLeanTheorems": [
           "XilonaiEtapa7.bsw_cyclic_tseitin_width_lower_bound",
           "XilonaiEtapa7.farkas_multi_row_unsat_universal",
@@ -9505,7 +9504,7 @@
       },
       {
         "filename": "manuscript_08_bsw_treelike_size_width_farkas_q_pvsnp.md",
-        "wordCount": 654,
+        "wordCount": 652,
         "referencedLeanTheorems": [
           "XilonaiEtapa7.farkas_multi_row_unsat_universal",
           "XilonaiEtapa8.bsw_treelike_size_width_lower_bound",
@@ -9567,10 +9566,10 @@
       "preservedArtifactRef": "lean/XilonaiEtapa8Theorems.lean#bsw_treelike_size_width_lower_bound"
     }
   ],
-  "theoremRegistryPath": "/app/applet/research_archive/etapa8_adversarial_theorem_registry.json",
-  "checkpointPath": "/app/applet/research_archive/etapa8_checkpoint.json",
-  "failedAttemptsPath": "/app/applet/research_archive/etapa8_failed_attempts.json",
-  "manuscriptAuditPath": "/app/applet/research_archive/etapa8_manuscript_audit.json",
-  "reportMdPath": "/app/applet/research_archive/ETAPA8_SCIENTIFIC_REPORT.md",
-  "reportJsonPath": "/app/applet/research_archive/ETAPA8_SCIENTIFIC_REPORT.json"
+  "theoremRegistryPath": "/data/data/com.termux/files/home/XilonXs/research_archive/etapa8_adversarial_theorem_registry.json",
+  "checkpointPath": "/data/data/com.termux/files/home/XilonXs/research_archive/etapa8_checkpoint.json",
+  "failedAttemptsPath": "/data/data/com.termux/files/home/XilonXs/research_archive/etapa8_failed_attempts.json",
+  "manuscriptAuditPath": "/data/data/com.termux/files/home/XilonXs/research_archive/etapa8_manuscript_audit.json",
+  "reportMdPath": "/data/data/com.termux/files/home/XilonXs/research_archive/ETAPA8_SCIENTIFIC_REPORT.md",
+  "reportJsonPath": "/data/data/com.termux/files/home/XilonXs/research_archive/ETAPA8_SCIENTIFIC_REPORT.json"
 }

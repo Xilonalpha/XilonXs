@@ -1,0 +1,30 @@
+{
+  "name": "PHP_1",
+  "width": 0,
+  "originalClauses": 0,
+  "compactClauses": 0,
+  "originalPairs": 0,
+  "compactPairs": 0,
+  "verified": true,
+  "cnf": {
+    "numVars": 2,
+    "clauses": [
+      [
+        1
+      ],
+      [
+        2
+      ],
+      [
+        -1,
+        -2
+      ]
+    ],
+    "comments": [
+      "XILONAI Benchmark: Principiul Cutiei PHP_1^{2}",
+      "Formula este garantat UNSAT (limita inferioară Haken 1985 în Rezoluție generală: 2^Ω(n))."
+    ],
+    "parseWarnings": []
+  },
+  "certificate": []
+}

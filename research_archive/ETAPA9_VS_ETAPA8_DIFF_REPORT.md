@@ -1,6 +1,6 @@
 # XILONAI — Raport Explicit de Diferențe: Etapa 8 → Etapa 9 Extinsă
 
-Generat la: `2026-12-10T19:43:12.375Z`
+Generat la: `2026-12-13T01:14:45.279Z`
 
 | Domeniu | Stare Etapa 8 | Stare Etapa 9 Extinsă (Auditată și Verificată) |
 | :--- | :--- | :--- |

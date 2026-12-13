@@ -1,11 +1,11 @@
 {
-  "campaignId": "ETAPA7-2026-12-10T17-12-10-908Z",
+  "campaignId": "ETAPA7-2026-12-13T07-24-19-626Z",
   "phase": "PHASE_4_COMPLETE",
-  "updatedAt": "2026-12-10T17:13:02.892Z",
+  "updatedAt": "2026-12-13T07:25:19.759Z",
   "totalTheoremsAudited": 211,
   "centralTheoremsCount": 29,
   "unresolvedDiscrepanciesCount": 0,
   "manuscriptAuditAllPassed": true,
-  "reportMdPath": "/app/applet/research_archive/ETAPA7_SCIENTIFIC_REPORT.md",
-  "reportJsonPath": "/app/applet/research_archive/ETAPA7_SCIENTIFIC_REPORT.json"
+  "reportMdPath": "/data/data/com.termux/files/home/XilonXs/research_archive/ETAPA7_SCIENTIFIC_REPORT.md",
+  "reportJsonPath": "/data/data/com.termux/files/home/XilonXs/research_archive/ETAPA7_SCIENTIFIC_REPORT.json"
 }

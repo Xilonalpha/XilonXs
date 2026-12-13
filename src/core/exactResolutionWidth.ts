@@ -4,6 +4,7 @@ export interface ResolutionWidthResult {
   status: 'REFUTED' | 'NO_REFUTATION_AT_WIDTH' | 'UNKNOWN';
   width: number;
   clausesGenerated: number;
+  activeClauses?: number;
   pairsExamined: number;
   proof: number[][] | null;
   trace: ResolutionTraceStep[] | null;
@@ -25,7 +26,92 @@ export function exactResolutionWidth(
   const clauses: number[][] = [];
   const trace: ResolutionTraceStep[] = [];
   const seen = new Set<string>();
+  const active: boolean[] = [];
+  const activeIds = new Set<number>();
+  const backwardEnabled =
+    process.env.XILON_SUBSUMPTION === '1' &&
+    process.env.XILON_BACKWARD_SUBSUMPTION === '1';
+
+  const activeLiteralIndex = new Map<number, Set<number>>();
+
+  function deactivate(id: number): void {
+    active[id] = false;
+    activeIds.delete(id);
+    for (const lit of clauses[id]) {
+      activeLiteralIndex.get(lit)?.delete(id);
+    }
+  }
+
+  function removeSupersets(c: number[]): void {
+    if (!backwardEnabled) return;
+
+    if (!c.length) {
+      for (const id of activeIds) deactivate(id);
+      return;
+    }
+
+    let candidates = activeLiteralIndex.get(c[0]);
+
+    for (const lit of c) {
+      const bucket = activeLiteralIndex.get(lit);
+      if (!bucket) return;
+      if (!candidates || bucket.size < candidates.size) {
+        candidates = bucket;
+      }
+    }
+
+    if (!candidates) return;
+
+    for (const id of candidates) {
+      const old = clauses[id];
+      if (old.length > c.length &&
+          c.every(lit => old.includes(lit))) {
+        deactivate(id);
+      }
+    }
+  }
+  
+  const maxHistoricalClauses = Math.min(
+    Number.MAX_SAFE_INTEGER,
+    maxClauses * 8
+  );
+
+  function clauseBudgetExceeded(): boolean {
+    if (!backwardEnabled) {
+      return clauses.length >= maxClauses;
+    }
+
+    return activeIds.size >= maxClauses ||
+      clauses.length >= maxHistoricalClauses;
+  }
+
   let pairs = 0;
+
+
+  const subsumptionEnabled =
+    process.env.XILON_SUBSUMPTION === '1';
+
+  function hasSubclause(c: number[]): boolean {
+    function visit(start: number, sub: number[]): boolean {
+      if (sub.length < c.length &&
+          seen.has(sub.join(','))) {
+        return true;
+      }
+
+      for (let i = start; i < c.length; i++) {
+        sub.push(c[i]);
+        const found = visit(i + 1, sub);
+        sub.pop();
+
+        if (found) return true;
+      }
+
+      return false;
+    }
+
+    return visit(0, []);
+  }
+
 
   const result = (
     status: ResolutionWidthResult['status']
@@ -33,12 +119,16 @@ export function exactResolutionWidth(
     status,
     width,
     clausesGenerated: clauses.length,
+    activeClauses: activeIds.size,
     pairsExamined: pairs,
     proof: status === 'REFUTED' ? clauses : null,
     trace: status === 'REFUTED' ? trace : null,
     saturationCertificate:
       status === 'NO_REFUTATION_AT_WIDTH'
-        ? clauses : null
+      ? (backwardEnabled
+          ? clauses.filter((_, id) => active[id])
+          : clauses)
+      : null
   });
 
   function add(raw: number[], origin?: {
@@ -59,8 +149,26 @@ export function exactResolutionWidth(
     const key = c.join(',');
     if (seen.has(key)) return false;
 
+    if (subsumptionEnabled && hasSubclause(c)) {
+      return false;
+    }
+
+    removeSupersets(c);
+
+    const id = clauses.length;
     seen.add(key);
     clauses.push(c);
+    active.push(true);
+    activeIds.add(id);
+
+    if (backwardEnabled) {
+      for (const lit of c) {
+        const bucket =
+          activeLiteralIndex.get(lit) ?? new Set<number>();
+        bucket.add(id);
+        activeLiteralIndex.set(lit, bucket);
+      }
+    }
     trace.push(origin
       ? { clause: c, axiom: false, ...origin }
       : { clause: c, axiom: true });
@@ -70,7 +178,7 @@ export function exactResolutionWidth(
   for (const c of input) {
     add(c);
     if (seen.has('')) return result('REFUTED');
-    if (clauses.length >= maxClauses) {
+    if (clauseBudgetExceeded()) {
       return result('UNKNOWN');
     }
   }
@@ -78,11 +186,12 @@ export function exactResolutionWidth(
   const literalIndex = new Map<number, number[]>();
 
   for (let i = 0; i < clauses.length; i++) {
+    if (!active[i]) continue;
     const candidates = new Set<number>();
 
     for (const lit of clauses[i]) {
       for (const j of literalIndex.get(-lit) ?? []) {
-        candidates.add(j);
+        if (active[j]) candidates.add(j);
       }
     }
 
@@ -93,27 +202,53 @@ export function exactResolutionWidth(
     }
 
     for (const j of [...candidates].sort((a,b) => a-b)) {
+      if (!active[i]) break;
+      if (!active[j]) continue;
+
       if (++pairs > maxPairs) {
         return result('UNKNOWN');
       }
+
 
       const a = clauses[i];
       const b = clauses[j];
       const bs = new Set(b);
 
-      for (const pivot of a) {
-        if (!bs.has(-pivot)) continue;
+      let pivot = 0;
+      let conflicts = 0;
 
-        add([
-          ...a.filter(x => x !== pivot),
-          ...b.filter(x => x !== -pivot)
-        ], { left: i, right: j, pivot });
-
-        if (seen.has('')) return result('REFUTED');
-
-        if (clauses.length >= maxClauses) {
-          return result('UNKNOWN');
+      for (const lit of a) {
+        if (bs.has(-lit)) {
+          pivot = lit;
+          if (++conflicts > 1) break;
         }
+      }
+
+      // Multiple conflicts produce only tautologies.
+      if (conflicts !== 1) continue;
+
+      const resolvent = new Set<number>();
+
+      for (const lit of a) {
+        if (lit !== pivot) resolvent.add(lit);
+      }
+
+      for (const lit of b) {
+        if (lit !== -pivot) resolvent.add(lit);
+      }
+
+      if (resolvent.size > width) continue;
+
+      add([...resolvent], {
+        left: i,
+        right: j,
+        pivot
+      });
+
+      if (seen.has('')) return result('REFUTED');
+
+      if (clauseBudgetExceeded()) {
+        return result('UNKNOWN');
       }
     }
   }

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-10T19:43:47.569Z",
+  "generatedAt": "2026-12-13T01:03:35.987Z",
   "stage": "ETAPA_9_MASSIVE_ADVERSARIAL_CAMPAIGN",
   "subsystemsCount": 12,
   "totalChecks": 697,
@@ -15,11 +15,11 @@
       "externalToolsUsed": [
         "cadical 3.1.0",
         "kissat 4.0.4",
-        "z3 4.8.12",
-        "cvc5 1.5.0",
+        "Z3",
+        "cvc5",
         "cpp_verifier"
       ],
-      "elapsedMs": 2493.41,
+      "elapsedMs": 10699.57,
       "highlights": [
         "Rejected all 11 malformed DIMACS inputs without silent auto-correction.",
         "200 seeded CNF trials (75 SAT, 125 UNSAT): 100% agreement with brute force; 10 4-way external checks (CaDiCaL+Kissat+Z3+cvc5)."
@@ -35,7 +35,7 @@
         "lrat-check",
         "cpp_verifier (C++17)"
       ],
-      "elapsedMs": 1113.22,
+      "elapsedMs": 1797.27,
       "highlights": [
         "Exact PHP DRAT step formula (3n^4+14n^3+3n^2-8n)/12 = Θ(n⁴) and ext vars (n^3-n)/3 = Θ(n³) verified for n=1..7, externally audited for n=2..5.",
         "All 6 RUP, 8 DRAT, and 9 LRAT adversarial corruptions (incl. \"00\", \"-0\", duplicate IDs, post-⊥ trailing syntax) rejected 100% by TS and C++17."
@@ -49,7 +49,7 @@
       "externalToolsUsed": [
         "python3 (fractions.Fraction)"
       ],
-      "elapsedMs": 45.9,
+      "elapsedMs": 73.85,
       "highlights": [
         "Rejected all 18 malformed rational strings and 6 unsafe JS numbers in both BigRat and ExactRat.",
         "Exact 40+ digit BigInt rational arithmetic verified 100% against Python fractions.Fraction."
@@ -63,7 +63,7 @@
       "externalToolsUsed": [
         "python3 (fractions.Fraction)"
       ],
-      "elapsedMs": 79.28,
+      "elapsedMs": 103.57,
       "highlights": [
         "Rejected all 6 invalid-dimension/format LP systems; verified UNKNOWN on budget exhaustion.",
         "41 multidimensional LP systems (15 FEASIBLE, 26 FARKAS, incl. 25-digit BigInt) 100% verified by Python fractions.Fraction."
@@ -76,9 +76,9 @@
       "failed": 0,
       "externalToolsUsed": [
         "cadical 3.1.0",
-        "z3 4.8.12"
+        "Z3"
       ],
-      "elapsedMs": 159.21,
+      "elapsedMs": 271.24,
       "highlights": [
         "Verified F_2 Gaussian elimination on disguised XOR-3 (n=8,12,16) and Tseitin-10 with CaDiCaL cross-check."
       ]
@@ -91,7 +91,7 @@
       "externalToolsUsed": [
         "cadical 3.1.0"
       ],
-      "elapsedMs": 41.78,
+      "elapsedMs": 75.78,
       "highlights": [
         "Verified PC(F_2) and PC(Q) exact ideal saturation on PHP_2, OP_3, Tseitin_4, and non-refutation on SAT."
       ]
@@ -104,7 +104,7 @@
       "externalToolsUsed": [
         "cadical 3.1.0"
       ],
-      "elapsedMs": 77.87,
+      "elapsedMs": 61.35,
       "highlights": [
         "Verified Cutting Planes Q + Clique Cuts on PHP_3, K_4, K_5 (Farkas certified) and fractional LP feasibility on Tseitin_4."
       ]
@@ -115,7 +115,7 @@
       "passed": 2,
       "failed": 0,
       "externalToolsUsed": [],
-      "elapsedMs": 1.86,
+      "elapsedMs": 4.64,
       "highlights": [
         "Verified Buchberger Gröbner basis over Q on inconsistent (1 ∈ I) and consistent (1 ∉ I) ideals."
       ]
@@ -126,9 +126,9 @@
       "passed": 5,
       "failed": 0,
       "externalToolsUsed": [
-        "z3 4.8.12"
+        "Z3"
       ],
-      "elapsedMs": 1.17,
+      "elapsedMs": 2.15,
       "highlights": [
         "Verified Presburger 1-var existential/unsat decisions and Fourier–Motzkin QE (feasible & contradictory)."
       ]
@@ -139,7 +139,7 @@
       "passed": 2,
       "failed": 0,
       "externalToolsUsed": [],
-      "elapsedMs": 2.35,
+      "elapsedMs": 7.96,
       "highlights": [
         "E-Graph equality saturation proved Kummer doubling identity and rejected non-equivalent term."
       ]
@@ -150,12 +150,12 @@
       "passed": 6,
       "failed": 0,
       "externalToolsUsed": [
-        "z3 4.8.12",
-        "cvc5 1.5.0 (--check-proofs)"
+        "Z3",
+        "cvc5 (--check-proofs)"
       ],
-      "elapsedMs": 144.82,
+      "elapsedMs": 850.11,
       "highlights": [
-        "Both Z3 4.8.12 and cvc5 1.5.0 (--check-proofs) returned structured SAT/UNSAT verdicts with 64-char SHA-256 digests."
+        "Both Z3 and cvc5 (--check-proofs) returned structured SAT/UNSAT verdicts with 64-char SHA-256 digests."
       ]
     },
     {
@@ -164,7 +164,7 @@
       "passed": 11,
       "failed": 0,
       "externalToolsUsed": [],
-      "elapsedMs": 6669.28,
+      "elapsedMs": 11470.44,
       "highlights": [
         "Verified 64-char SHA-256 IDs, mandatory cache certificate re-verification, automatic retraction of corrupted cache, and resumable maxPhasesPerRun enforcement."
       ]

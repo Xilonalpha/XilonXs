@@ -1,7 +1,7 @@
 # XILONAI — Registrul Individual Complet al Celor 311 Teoreme Lean 4
 
-- **Generat la**: `2026-12-10T19:43:10.729Z`
-- **Compilator**: `Lean (version 4.14.0, x86_64-unknown-linux-gnu, commit 410fab728470, Release)`
+- **Generat la**: `2026-12-13T01:11:51.492Z`
+- **Compilator**: `Lean (version 4.14.0, aarch64-unknown-linux-gnu, commit 410fab728470, Release)`
 - **Module compilate curat**: **6/6**
 - **Total teoreme publice**: **311** (288 anterioare + 23 Etapa 9)
 - **sorryAx / axiome custom**: **0 / 0**

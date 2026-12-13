@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-10T19:43:12.356Z",
+  "generatedAt": "2026-12-13T01:14:45.245Z",
   "epistemicWarning": "SEPARARE EPISTEMICĂ STRICTĂ: (1) Cele 42 de soluții individuale rezolvă 42 de numere prime concrete, NU 42 de clase infinite. (2) Densitatea extinsă de 99.982205% este verificată exact, dar acoperirea modulo orice M finit lasă n ≡ 1 (mod M) cu o infinitate de numere prime. (3) Imposibilitatea polinomială completă peste întreg ℤ[k] (inclusiv P(0)=Q(0)=R(0)=0) exclude acoperirile polinomiale pe n ≡ 1 (mod M), în timp ce conjectura Sierpiński completă pentru toți n ≥ 2 rămâne o PROBLEMĂ DESCHISĂ.",
   "all42Core42SolutionsExport": {
     "filePath": "research_archive/sierpinski_core42_all42_solutions.json",
@@ -7,7 +7,7 @@
     "all42VerifiedBigInt": true,
     "all42VerifiedZ3": true,
     "all42VerifiedCvc5": true,
-    "sha256": "68ab6c65958bf615a085f0101f1dfd6777b8746cf3ab45e553d841368580d7e3",
+    "sha256": "fe7f0e50437f985d5ad2a99e9f8f291c57d64f85881f6b79f41a5bdb5fcbda96",
     "witnesses": [
       {
         "index": 1,
@@ -600,7 +600,7 @@
     ]
   },
   "mod278460CertificatesSummary": {
-    "generatedAt": "2026-12-10T19:43:12.228Z",
+    "generatedAt": "2026-12-13T01:14:45.068Z",
     "modulus": 278460,
     "totalCoprimeClasses": 55296,
     "classesIn1Mod1260": 192,

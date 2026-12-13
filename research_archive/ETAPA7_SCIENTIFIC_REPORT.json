@@ -1,12 +1,12 @@
 {
-  "campaignId": "ETAPA7-2026-12-10T17-12-10-908Z",
-  "timestamp": "2026-12-10T17:13:02.886Z",
+  "campaignId": "ETAPA7-2026-12-13T07-24-19-626Z",
+  "timestamp": "2026-12-13T07:25:19.748Z",
   "bingoClassification": "BINGO_INTERMEDIAR",
   "bingoJustification": "BINGO INTERMEDIAR verificat riguros (fără revendicare nejustificată de BINGO MONDIAL): (1) Formalizare generală end-to-end în Lean 4 (Init-only, zero sorry, zero axiome nestandard) a limitei inferioare BSW pe lățime pentru sisteme Z_m-Tseitin pe ORICE graf conex fără bucle și ORICE modul m ≥ 2 + punte către Rezoluția CNF Booleană (`bsw_cyclic_tseitin_width_lower_bound`, `resolution_bsw_width_lower_bound`), plus dualitate Farkas multi-linie (`farkas_multi_row_unsat_universal`); (2) Reducere formală completă Sierpiński 5/n mod 278460 (150/192 din 1 mod 1260; 55,254/55,296 total = 99.9240%), caracterizarea exactă a nucleului 42 = Core13 × Core17 și două teoreme de imposibilitate polinomială; (3) Compilator constructiv SPDR strict in-bounds demonstrat pentru ∀ k ≥ 0 (`spdr_universal_doubling_extension`, `spdr_clift12509_all_k`), aliniat onest cu literatura primară Stewart (1964), Ben-Sasson & Wigderson (2001), Knuth (1969), Hansen (1959) și Clift (2005/2011).",
   "leanAudit": {
-    "timestamp": "2026-12-10T17:13:02.794Z",
+    "timestamp": "2026-12-13T07:25:19.642Z",
     "leanBinaryAvailable": true,
-    "leanVersion": "Lean (version 4.14.0, x86_64-unknown-linux-gnu, commit 410fab728470, Release)",
+    "leanVersion": "Lean (version 4.14.0, aarch64-unknown-linux-gnu, commit 410fab728470, Release)",
     "filesAudited": [
       {
         "file": "lean/XilonaiEngineRules.lean",
@@ -16,7 +16,7 @@
         "centralTheoremCount": 4,
         "helperLemmaCount": 18,
         "compiledExitZero": true,
-        "elapsedMs": 3838
+        "elapsedMs": 5809
       },
       {
         "file": "lean/XilonaiResearchTheorems.lean",
@@ -26,7 +26,7 @@
         "centralTheoremCount": 3,
         "helperLemmaCount": 21,
         "compiledExitZero": true,
-        "elapsedMs": 4015
+        "elapsedMs": 6762
       },
       {
         "file": "lean/XilonaiEtapa6Theorems.lean",
@@ -36,7 +36,7 @@
         "centralTheoremCount": 6,
         "helperLemmaCount": 49,
         "compiledExitZero": true,
-        "elapsedMs": 18872
+        "elapsedMs": 19967
       },
       {
         "file": "lean/XilonaiEtapa7Theorems.lean",
@@ -46,7 +46,7 @@
         "centralTheoremCount": 16,
         "helperLemmaCount": 94,
         "compiledExitZero": true,
-        "elapsedMs": 25067
+        "elapsedMs": 26898
       }
     ],
     "totalTheoremsAudited": 211,
@@ -5258,7 +5258,7 @@
         "excessAboveScholz": 0,
         "allStepsStrictlyInBoundsValid": true,
         "lastEqualsTwoPowNMinusOneExactBigInt": true,
-        "elapsedMs": 38
+        "elapsedMs": 37
       },
       "modularVerificationRange": {
         "kMin": 0,
@@ -5441,7 +5441,7 @@
       "id": "ET7-REG-01",
       "title": "Reducere Completă Sierpiński 5/n mod 278460 (15 Reguli R1/R2), Nucleul Exact 42 = Core13 × Core17 și Imposibilitatea Polinomială pe n ≡ 1 (mod M)",
       "filename": "manuscript_04_sierpinski_5n_mod278460_impossibility.md",
-      "absPath": "/app/applet/research_archive/manuscripts/manuscript_04_sierpinski_5n_mod278460_impossibility.md",
+      "absPath": "/data/data/com.termux/files/home/XilonXs/research_archive/manuscripts/manuscript_04_sierpinski_5n_mod278460_impossibility.md",
       "status": "EXTENSIE_REZULTAT_CUNOSCUT",
       "wordCount": 852
     },
@@ -5449,7 +5449,7 @@
       "id": "ET7-REG-02",
       "title": "Teorema Generală BSW de Limită Inferioară pe Lățimea Demonstrațiilor Z_m-Tseitin și Rezoluție CNF pentru Familii Arbitrare de Grafuri Conexe",
       "filename": "manuscript_05_bsw_general_zm_tseitin_resolution_lean4.md",
-      "absPath": "/app/applet/research_archive/manuscripts/manuscript_05_bsw_general_zm_tseitin_resolution_lean4.md",
+      "absPath": "/data/data/com.termux/files/home/XilonXs/research_archive/manuscripts/manuscript_05_bsw_general_zm_tseitin_resolution_lean4.md",
       "status": "TEOREMA_DEMONSTRATA_ORIGINALITATE_AUDITATA",
       "wordCount": 521
     },
@@ -5457,13 +5457,13 @@
       "id": "ET7-REG-03",
       "title": "Compilator Constructiv SPDR Strict In-Bounds și Extensia Universală ∀ k ≥ 0 pentru Lanțuri de Adunare (12509 · 2^k)",
       "filename": "manuscript_06_spdr_universal_all_k_hansen_clift.md",
-      "absPath": "/app/applet/research_archive/manuscripts/manuscript_06_spdr_universal_all_k_hansen_clift.md",
+      "absPath": "/data/data/com.termux/files/home/XilonXs/research_archive/manuscripts/manuscript_06_spdr_universal_all_k_hansen_clift.md",
       "status": "EXTENSIE_REZULTAT_CUNOSCUT",
       "wordCount": 578
     }
   ],
   "manuscriptAudit": {
-    "timestamp": "2026-12-10T17:13:02.885Z",
+    "timestamp": "2026-12-13T07:25:19.747Z",
     "manuscriptsAudited": 6,
     "manuscriptsPassed": 6,
     "totalLeanReferencesChecked": 59,
@@ -5617,9 +5617,9 @@
       "preservedArtifactRef": "src/core/discoverySearchesEtapa7.ts#runSpdrUniversalEtapa7Study"
     }
   ],
-  "checkpointPath": "/app/applet/research_archive/etapa7_checkpoint.json",
-  "failedAttemptsPath": "/app/applet/research_archive/etapa7_failed_attempts.json",
-  "manuscriptAuditPath": "/app/applet/research_archive/etapa7_manuscript_audit.json",
-  "reportMdPath": "/app/applet/research_archive/ETAPA7_SCIENTIFIC_REPORT.md",
-  "reportJsonPath": "/app/applet/research_archive/ETAPA7_SCIENTIFIC_REPORT.json"
+  "checkpointPath": "/data/data/com.termux/files/home/XilonXs/research_archive/etapa7_checkpoint.json",
+  "failedAttemptsPath": "/data/data/com.termux/files/home/XilonXs/research_archive/etapa7_failed_attempts.json",
+  "manuscriptAuditPath": "/data/data/com.termux/files/home/XilonXs/research_archive/etapa7_manuscript_audit.json",
+  "reportMdPath": "/data/data/com.termux/files/home/XilonXs/research_archive/ETAPA7_SCIENTIFIC_REPORT.md",
+  "reportJsonPath": "/data/data/com.termux/files/home/XilonXs/research_archive/ETAPA7_SCIENTIFIC_REPORT.json"
 }

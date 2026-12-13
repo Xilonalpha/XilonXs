@@ -55,10 +55,36 @@ export function verifyWidthLowerBound(
       return invalid('Missing input axiom');
   }
 
+
   let pairs = 0;
 
+  // Independent index of all certificate clauses.
+  const postings = new Map<number, number[]>();
+  const sets = clauses.map(c => new Set(c));
+
   for (let i = 0; i < clauses.length; i++) {
-    for (let j = 0; j < i; j++) {
+    for (const lit of clauses[i]) {
+      let bucket = postings.get(lit);
+      if (!bucket) {
+        bucket = [];
+        postings.set(lit, bucket);
+      }
+      bucket.push(i);
+    }
+  }
+
+  for (let i = 0; i < clauses.length; i++) {
+    const a = clauses[i];
+    const candidates = new Set<number>();
+
+    for (const lit of a) {
+      for (const j of postings.get(-lit) ?? []) {
+        if (j >= i) break;
+        candidates.add(j);
+      }
+    }
+
+    for (const j of candidates) {
       if (++pairs > maxPairs) {
         return {
           status: 'UNKNOWN' as const,
@@ -67,22 +93,30 @@ export function verifyWidthLowerBound(
         };
       }
 
-      const a = clauses[i];
       const b = clauses[j];
+      let pivot = 0;
+      let conflicts = 0;
 
-      for (const pivot of a) {
-        if (!b.includes(-pivot)) continue;
+      for (const lit of a) {
+        if (sets[j].has(-lit)) {
+          pivot = lit;
+          if (++conflicts > 1) break;
+        }
+      }
 
-        const r = normalize([
-          ...a.filter(x => x !== pivot),
-          ...b.filter(x => x !== -pivot)
-        ]);
+      // Multiple complementary pairs imply
+      // every single-pivot resolvent is tautological.
+      if (conflicts !== 1) continue;
 
-        if (tautology(r) || r.length > width)
-          continue;
+      const r = normalize([
+        ...a.filter(x => x !== pivot),
+        ...b.filter(x => x !== -pivot)
+      ]);
 
-        if (!known.has(key(r)))
-          return invalid('Missing resolvent: ' + key(r));
+      if (r.length > width) continue;
+
+      if (!known.has(key(r))) {
+        return invalid('Missing resolvent: ' + key(r));
       }
     }
   }
