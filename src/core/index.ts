@@ -35,3 +35,6 @@ export * from './adaptiveAutonomousResearcherEtapa9';
 export * from './pcProofVerifier';
 export * from './sierpinskiCore42AndLaurentResearch';
 export * from './etapa9ConsolidationCampaign';
+
+export * from './studioBridge';
+export * from './unifiedOrchestrator';
