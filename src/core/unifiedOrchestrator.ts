@@ -1,14 +1,17 @@
 import { orchestrateAdaptiveProblem } from './adaptiveOrchestrator';
+import { runRewind } from './rewindBridge';
 import { runStudioOperation } from './studioBridge';
 import { verifyIntegerCertificate } from './integerCertificateVerifier';
 
 export type UnifiedProblem =
   | Parameters<typeof orchestrateAdaptiveProblem>[0]
-  | { kind: 'STUDIO'; request: unknown };
+  | { kind: 'STUDIO'; request: unknown }
+  | { kind: 'REWIND'; mode: 'rewind' | 'rewind-replay'; request: unknown };
 
 export type UnifiedResult =
   | { engine: 'XILONXS'; result: ReturnType<typeof orchestrateAdaptiveProblem> }
   | { engine: 'STUDIO_PRODUCTION'; result: ReturnType<typeof runStudioOperation>; verification: 'NOT_INDEPENDENTLY_ESTABLISHED' | 'INTEGER_CERTIFICATE_REPLAYED' | 'INTEGER_CERTIFICATE_NOT_ACCEPTED' }
+  | { engine: 'STUDIO_REWIND'; result: ReturnType<typeof runRewind>; verification: 'NOT_INDEPENDENTLY_ESTABLISHED' }
   | { engine: 'NONE'; reason: string };
 
 export function orchestrateUnifiedProblem(input: UnifiedProblem): UnifiedResult {
@@ -17,6 +20,8 @@ export function orchestrateUnifiedProblem(input: UnifiedProblem): UnifiedResult 
     case 'CNF_DIMACS':
     case 'PARAMETRIC_ADDITION_CHAIN':
       return {engine:'XILONXS',result:orchestrateAdaptiveProblem(input)};
+    case 'REWIND':
+      return {engine:'STUDIO_REWIND',result:runRewind(input.mode,input.request),verification:'NOT_INDEPENDENTLY_ESTABLISHED'};
     case 'STUDIO': {
       const result = runStudioOperation(input.request);
       let verification: 'NOT_INDEPENDENTLY_ESTABLISHED' | 'INTEGER_CERTIFICATE_REPLAYED' | 'INTEGER_CERTIFICATE_NOT_ACCEPTED' = 'NOT_INDEPENDENTLY_ESTABLISHED';
