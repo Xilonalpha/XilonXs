@@ -11,14 +11,15 @@ const operations = new Set([
   'combinatorics','verify-combinatorics','graph','bounded','verify-graph','verify-bounded'
 ]);
 export type StudioReply =
-  | { status: 'COMPLETED'; result: unknown }
+  | { status: 'COMPLETED'; result: string }
   | { status: 'UNKNOWN'; reason: string };
 
-export function runStudioOperation(request: unknown, studioRoot = process.env.XILON_STUDIO_ROOT): StudioReply {
+export function runStudioOperation(request: unknown, studioRoot = process.env.XILON_STUDIO_ROOT ?? resolve(process.cwd(), 'studio')): StudioReply {
   const unknown = (reason: string): StudioReply => ({status:'UNKNOWN',reason});
   if (!request || typeof request !== 'object' || Array.isArray(request)) return unknown('Invalid request');
   const req = request as Record<string, unknown>;
   if (typeof req.operation !== 'string' || !operations.has(req.operation)) return unknown('Unsupported operation');
+  if (!req.problem || typeof req.problem !== 'object' || Array.isArray(req.problem)) return unknown('Invalid problem');
   if (!studioRoot || !existsSync(resolve(studioRoot,'service.py'))) return unknown('Studio service not installed');
   let input: string;
   try { input = JSON.stringify(req, (_k,v) => {
