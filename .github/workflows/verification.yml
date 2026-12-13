@@ -21,7 +21,7 @@ jobs:
       - name: Studio integration and independent replay
         run: |
           python3 --version
-          for test in tests/studioBridge.test.ts tests/studioProductionIntegration.test.ts tests/unifiedOrchestrator.test.ts tests/studioCrossVerification.test.ts tests/integerCertificateVerifier.test.ts tests/rewindIntegration.test.ts; do
+          for test in tests/studioBridge.test.ts tests/studioProductionIntegration.test.ts tests/unifiedOrchestrator.test.ts tests/studioCrossVerification.test.ts tests/integerCertificateVerifier.test.ts tests/rewindIntegration.test.ts tests/binaryHypothesisRefinement.test.ts tests/persistentResearchCampaign.test.ts; do
             npx --no-install tsx "$test" || exit 1
           done
       - name: Install Lean 4.14.0
