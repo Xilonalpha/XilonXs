@@ -24,7 +24,7 @@ export function UnifiedLabView(){
     }catch(e){setError(e instanceof Error?e.message:String(e));}
     finally{setBusy(false);}
   }
-  async function discover(mode:'binary'|'divisibility'){
+  async function discover(mode:'binary'|'divisibility'|'resolution'){
     setBusy(true);setError('');setOutput('');
     try{
       const response=await fetch('/api/research/unified/discovery',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({mode})});
@@ -49,6 +49,7 @@ export function UnifiedLabView(){
       <div className="flex flex-wrap gap-2">
         <button disabled={busy} className="border rounded px-3 py-2" onClick={()=>void discover('binary')}>Ipoteze Hamming</button>
         <button disabled={busy} className="border rounded px-3 py-2" onClick={()=>void discover('divisibility')}>Certificate de divizibilitate</button>
+        <button disabled={busy} className="border rounded px-3 py-2" onClick={()=>void discover('resolution')}>Complexitatea rezoluției — PHP și Tseitin</button>
       </div>
     </div>
     <label className="block text-sm font-medium" htmlFor="unified-id">Identificator experiment</label>
