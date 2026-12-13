@@ -1,4 +1,5 @@
 import express from 'express';
+import { advanceWidthCampaign } from './src/core/adaptiveWidthCampaign';
 import { runResolutionWidthResearch } from './src/core/resolutionWidthResearch';
 import { runDivisibilityResearch } from './src/core/divisibilityResearchPipeline';
 import { refineBinaryHypotheses } from './src/core/binaryHypothesisRefinement';
@@ -234,6 +235,14 @@ async function startServer() {
     catch {res.status(404).json({error:'Run unavailable or integrity check failed'});}
   });
 
+  app.post('/api/research/unified/adaptive-width', (req,res)=>{
+    try{
+      const id=req.body?.checkpointId??null;
+      if(id!==null&&(typeof id!=='string'||!/^[a-f0-9]{64}$/.test(id)))return res.status(400).json({error:'Invalid checkpoint'});
+      const result=advanceWidthCampaign(id);
+      return res.json({checkpointId:result.checkpointId,round:result.round,pending:result.pending,rows:result.rows.map(({name,lower,upper,exactWidth})=>({name,lower,upper,exactWidth}))});
+    }catch(e){return res.status(400).json({error:e instanceof Error?e.message:String(e)});}
+  });
   app.post('/api/research/unified/discovery', (req,res)=>{
     try {
       const mode=req.body?.mode;
