@@ -22,3 +22,17 @@ export function orchestrateUnifiedProblem(input: UnifiedProblem): UnifiedResult 
       return {engine:'NONE',reason:'Unsupported problem kind'};
   }
 }
+
+import { UnifiedRunRegistry } from './unifiedRunRegistry';
+
+export function orchestrateAndRecord(input: UnifiedProblem, registry = new UnifiedRunRegistry()) {
+  const requestJson = JSON.stringify(input, (_key, value) => {
+    if (typeof value === 'number' && (!Number.isFinite(value) || (Number.isInteger(value) && !Number.isSafeInteger(value)))) throw new Error('Unsafe numeric input');
+    return value;
+  });
+  const result = orchestrateUnifiedProblem(input);
+  if (result.engine === 'NONE') return {result, runId: null};
+  const resultJson = JSON.stringify(result);
+  const runId = registry.record(result.engine, requestJson, resultJson);
+  return {result, runId};
+}
