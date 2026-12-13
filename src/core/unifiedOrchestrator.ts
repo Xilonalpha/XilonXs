@@ -1,5 +1,6 @@
 import { orchestrateAdaptiveProblem } from './adaptiveOrchestrator';
 import { runStudioOperation } from './studioBridge';
+import { verifyIntegerCertificate } from './integerCertificateVerifier';
 
 export type UnifiedProblem =
   | Parameters<typeof orchestrateAdaptiveProblem>[0]
@@ -7,7 +8,7 @@ export type UnifiedProblem =
 
 export type UnifiedResult =
   | { engine: 'XILONXS'; result: ReturnType<typeof orchestrateAdaptiveProblem> }
-  | { engine: 'STUDIO_PRODUCTION'; result: ReturnType<typeof runStudioOperation>; verification: 'NOT_INDEPENDENTLY_ESTABLISHED' }
+  | { engine: 'STUDIO_PRODUCTION'; result: ReturnType<typeof runStudioOperation>; verification: 'NOT_INDEPENDENTLY_ESTABLISHED' | 'INTEGER_CERTIFICATE_REPLAYED' | 'INTEGER_CERTIFICATE_NOT_ACCEPTED' }
   | { engine: 'NONE'; reason: string };
 
 export function orchestrateUnifiedProblem(input: UnifiedProblem): UnifiedResult {
@@ -16,8 +17,21 @@ export function orchestrateUnifiedProblem(input: UnifiedProblem): UnifiedResult 
     case 'CNF_DIMACS':
     case 'PARAMETRIC_ADDITION_CHAIN':
       return {engine:'XILONXS',result:orchestrateAdaptiveProblem(input)};
-    case 'STUDIO':
-      return {engine:'STUDIO_PRODUCTION',result:runStudioOperation(input.request),verification:'NOT_INDEPENDENTLY_ESTABLISHED'};
+    case 'STUDIO': {
+      const result = runStudioOperation(input.request);
+      let verification: 'NOT_INDEPENDENTLY_ESTABLISHED' | 'INTEGER_CERTIFICATE_REPLAYED' | 'INTEGER_CERTIFICATE_NOT_ACCEPTED' = 'NOT_INDEPENDENTLY_ESTABLISHED';
+      if(result.status==='COMPLETED'){
+        const req=input.request as {operation:string;problem:{matrix:unknown;rhs:unknown;dimension:number}};
+        if(req.operation==='exact-certificate'){
+          const out=JSON.parse(result.result);
+          if(out?.status==='CERTIFIED_INFEASIBLE'){
+            verification=verifyIntegerCertificate(req.problem.matrix,req.problem.rhs,req.problem.dimension,out.certificate)
+              ? 'INTEGER_CERTIFICATE_REPLAYED' : 'INTEGER_CERTIFICATE_NOT_ACCEPTED';
+          }
+        }
+      }
+      return {engine:'STUDIO_PRODUCTION',result,verification};
+    }
     default:
       return {engine:'NONE',reason:'Unsupported problem kind'};
   }
