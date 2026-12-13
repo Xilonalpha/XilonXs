@@ -18,6 +18,12 @@ jobs:
           cache: npm
       - name: Install dependencies
         run: npm ci
+      - name: Studio integration and independent replay
+        run: |
+          python3 --version
+          for test in tests/studioBridge.test.ts tests/studioProductionIntegration.test.ts tests/unifiedOrchestrator.test.ts tests/studioCrossVerification.test.ts tests/integerCertificateVerifier.test.ts; do
+            npx --no-install tsx "$test" || exit 1
+          done
       - name: Install Lean 4.14.0
         run: |
           curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
