@@ -24,6 +24,17 @@ export function UnifiedLabView(){
     }catch(e){setError(e instanceof Error?e.message:String(e));}
     finally{setBusy(false);}
   }
+  async function discover(mode:'binary'|'divisibility'){
+    setBusy(true);setError('');setOutput('');
+    try{
+      const response=await fetch('/api/research/unified/discovery',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({mode})});
+      const data=await response.json();
+      if(!response.ok)throw new Error(data.error||'Eroare HTTP '+response.status);
+      setOutput(JSON.stringify(data,null,2));
+      if(typeof data.runId==='string')setId(data.runId);
+    }catch(e){setError(e instanceof Error?e.message:String(e));}
+    finally{setBusy(false);}
+  }
   return <section className="space-y-5">
     <h2 className="text-xl font-semibold">Laborator matematic unificat</h2>
     <p className="text-sm text-slate-600">Execută probleme prin motoarele originale. Un rezultat COMPLETED nu implică validare matematică independentă.</p>
@@ -32,6 +43,14 @@ export function UnifiedLabView(){
     <label className="block text-sm font-medium" htmlFor="unified-input">Problemă JSON</label>
     <textarea id="unified-input" disabled={busy} className="w-full min-h-64 border rounded-lg p-3 font-mono text-sm" value={input} onChange={e=>setInput(e.target.value)}/>
     <button disabled={busy} className="bg-blue-900 text-white rounded px-4 py-2 disabled:opacity-50" onClick={()=>void execute()}>{busy?'Se procesează…':'Execută și arhivează'}</button>
+    <div className="border rounded-lg p-4 space-y-3">
+      <h3 className="font-semibold">Cercetare experimentală</h3>
+      <p className="text-sm">Ipoteze deduse din date, contraexemple și certificate exacte unde sunt disponibile. Originalitatea și validarea Lean nu sunt implicite.</p>
+      <div className="flex flex-wrap gap-2">
+        <button disabled={busy} className="border rounded px-3 py-2" onClick={()=>void discover('binary')}>Ipoteze Hamming</button>
+        <button disabled={busy} className="border rounded px-3 py-2" onClick={()=>void discover('divisibility')}>Certificate de divizibilitate</button>
+      </div>
+    </div>
     <label className="block text-sm font-medium" htmlFor="unified-id">Identificator experiment</label>
     <div className="flex flex-wrap gap-2"><input id="unified-id" disabled={busy} className="flex-1 min-w-0 border rounded p-2 font-mono text-xs" value={id} onChange={e=>setId(e.target.value)}/><button disabled={busy} className="border rounded px-3" onClick={()=>void execute(true)}>Recuperează</button></div>
     {error&&<p role="alert" className="text-red-700">{error}</p>}
