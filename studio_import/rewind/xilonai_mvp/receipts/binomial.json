@@ -1,0 +1,70 @@
+{
+  "schema": "xilon-unified/1",
+  "engine": "xilonaimate/binomial-replay",
+  "category": "INDEPENDENT_RESEARCH",
+  "scope": "Positive binary-binomial products, not the general Knuth–Stolarsky conjecture",
+  "status": "CERTIFIED",
+  "input_sha256": "e42ba37ef79e80b4ddb367ef5211822436b8239bf301e76e9b0c2440d2f23404",
+  "evidence": {
+    "nodes": 1272,
+    "control": {
+      "length": 524,
+      "small": 9,
+      "weight": 512,
+      "level": 515,
+      "edges": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          9
+        ],
+        [
+          10,
+          10
+        ]
+      ],
+      "big": [
+        10,
+        11
+      ],
+      "graph_index": 30639
+    },
+    "mode": "Python normal; pinned historical certificate only"
+  },
+  "source": "https://github.com/Xilonalpha/xilonaimate/tree/2b858962d1d8e7cc79d70c61759481dd530dfeb2"
+}

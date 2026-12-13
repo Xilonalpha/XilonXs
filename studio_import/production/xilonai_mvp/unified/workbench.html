@@ -1,0 +1,73 @@
+<!doctype html><html lang="ro"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>XILONAI | Proof Studio</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#eaf1f5;background:#0d141b;font:16px/1.5 system-ui,sans-serif}main{max-width:1120px;padding:24px;margin:auto}header{color:#7bdfc0;border-bottom:1px solid #304658;padding-bottom:15px;letter-spacing:.13em}h1{font-size:clamp(34px,6vw,57px);letter-spacing:-.05em;line-height:1.04;margin-bottom:8px}.muted{color:#a7bac8}.panels{display:grid;grid-template-columns:1fr 1fr;gap:14px}.panel{background:#172530;border:1px solid #344858;border-radius:15px;padding:18px;min-width:0}label{display:block;color:#a7bac8;margin:8px 0 5px}textarea,select,button{width:100%;font:inherit;border:1px solid #3c5165;border-radius:8px;padding:9px;color:#eaf1f5;background:#101b24}[hidden]{display:none!important}#rule-inputs textarea{min-height:102px}textarea{min-height:180px;font:13px/1.5 ui-monospace,monospace}button{cursor:pointer;background:#7bdfc0;color:#051b15;font-weight:bold;margin-top:8px}button.secondary{background:#1c3948;color:#f0f8fc}button:disabled{opacity:.55;cursor:not-allowed}pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:430px;overflow:auto;background:#101a24;border-radius:7px;padding:10px;font-size:13px}#status{color:#7bdfc0;overflow-wrap:anywhere}code{color:#b6e4ff}h2{font-size:20px}@media(max-width:750px){.panels{grid-template-columns:1fr}main{padding:16px}}
+</style>
+<body><main><header>XILONAI / PROOF STUDIO • MVP 0.2</header>
+<h1>Rezolvă, verifică, exportă dovada.</h1><p class="muted">Un singur loc pentru motoarele XILONAI. Rezultatele aplicate, cercetarea proprie și referințele externe sunt marcate separat.</p>
+<div class="panels"><section class="panel"><h2>1. Alege verificarea</h2>
+<label for="mode">Motor</label><select id="mode">
+<optgroup label="Aplicat"><option value="rule-diff">Compară regulile înainte / după</option><option value="rule-diff-replay">Verifică raportul de schimbare</option><option value="schedule">Reguli CSV · martor sau conflict</option><option value="schedule-lean">Reguli CSV · verificare suplimentară Lean</option><option value="integer">Inegalități întregi · xilonaimate</option><option value="resolution">Certificat logic CNF · XilonXs</option><option value="fir">Verifică lotul FIR din MVP 0.2</option></optgroup>
+<optgroup label="Aritmetică exactă"><option value="sparse">Aritmetică binară rară</option><option value="diophantine">Ecuație diofantică</option><option value="affine">Sistem afin întreg</option><option value="shifts">Exponenți simbolici</option><option value="shifts-start">Salvează frontiera simbolică</option><option value="shifts-resume">Reia frontiera simbolică</option></optgroup><optgroup label="Cercetare proprie"><option value="binomial">Certificat binomial · xilonaimate</option><option value="allagan">Lemă Allagan · Lean</option></optgroup>
+<optgroup label="Extern"><option value="clift-scope">Clift · verifică domeniul condiționat</option><option value="clift">Clift · referința originală</option></optgroup>
+<optgroup label="XilonXs · algoritmi noi"><option value="resolution-width">Caută și dovedește lățimea minimă</option><option value="addition-chain">Lanț de adunare BigInt</option></optgroup><optgroup label="Lotul massive"><option value="carry">Poziția biților de 1</option><option value="symbolic">Polinoame rare</option><option value="symmetry">Simetrie polinomială</option><option value="unbounded">Eliminare întreagă fără cutie</option><option value="graph-job">Graf / căutare cu reluare</option><option value="save-job">Graf / căutare + salvare SQLite</option></optgroup><optgroup label="Certificate SAT externe"><option value="sat-lrat">Verifică certificat LRAT</option><option value="sat-drat">Verifică certificat DRAT</option></optgroup><optgroup label="Lotul certified"><option value="exact-job">Certificat întreg explicit</option><option value="structural-job">Compară grafuri funcționale</option><option value="combinatorics-job">Burnside / tipuri de orbite</option><option value="orchestrate-job">Alege eliminare sau reluare</option></optgroup><optgroup label="Costuri și resurse"><option value="production">Planificare producție pe perioade</option><option value="production-replay">Verifică planul de producție</option><option value="transport">Transport cu cost minim</option><option value="transport-replay">Verifică transport</option><option value="allocation">Alocare cu cost minim</option><option value="allocation-replay">Verifică optimul alocării</option></optgroup><optgroup label="Motoare unificate"><option value="adaptive-job">Solver adaptiv</option><option value="optimize-job">Optimizare lexicografică</option><option value="pareto-job">Frontieră Pareto</option><option value="signed-job">Aritmetică binară semnată</option><option value="batch-job">Lot secvențial</option><option value="parallel-job">Lot paralel</option></optgroup></select>
+<button class="secondary" id="example">Încarcă exemplul</button>
+<div id="generic-input"><label for="input">Date CSV sau JSON</label><textarea id="input" spellcheck="false"></textarea></div>
+<div id="rule-inputs" hidden>
+<label for="before">Reguli înainte (CSV)</label><textarea id="before" spellcheck="false" rows="5"></textarea>
+<label for="after">Reguli după (CSV)</label><textarea id="after" spellcheck="false" rows="5"></textarea>
+<p>Format: <code>rule,lhs,rhs,max_gap</code>. Fiecare rând înseamnă <code>lhs − rhs ≤ max_gap</code>.</p>
+</div>
+<button id="run">Rulează verificarea</button></section>
+<section class="panel"><h2>2. Verifică rezultatul</h2><strong id="status" role="status">Alege un motor.</strong><div id="rule-summary" hidden aria-live="polite"></div><pre id="result">Rezultatul și dovada apar aici.</pre><button id="save" class="secondary" disabled>Salvează raportul JSON</button><button id="replay-diff" class="secondary" hidden>Verifică independent raportul</button><button id="resume-result" class="secondary" hidden>Reia această frontieră</button></section></div>
+<p class="muted">Rulează doar pe calculatorul tău. Unele motoare cer checkout-uri locale. Dacă lipsește un motor, interfața nu afișează un succes fals.</p></main>
+<script>
+const $=s=>document.getElementById(s); const token="%%TOKEN%%"; let last=null,change=0;
+const rawModes=new Set(["production","production-replay","transport","transport-replay","allocation","allocation-replay","adaptive-job","optimize-job","pareto-job","signed-job","batch-job","parallel-job","rule-diff","rule-diff-replay","exact-job","structural-job","combinatorics-job","orchestrate-job","sat-lrat","sat-drat","carry","symbolic","symmetry","unbounded","graph-job","save-job","resolution-width","addition-chain","schedule","schedule-lean","integer","resolution","sparse","diophantine","affine","shifts","shifts-start","shifts-resume"]);
+function reset() {
+  change++;last=null;$("rule-summary").hidden=true;$("rule-summary").textContent="";$("save").disabled=true;$("resume-result").hidden=true;$("replay-diff").hidden=true;$("status").textContent="Gata de verificare";$("result").textContent="Nicio dovadă pentru intrarea actuală.";
+}
+async function example(){
+ const m=$("mode").value; displayMode(); $("before").value="";$("after").value=""; $("example").disabled=!rawModes.has(m);$("input").disabled=!rawModes.has(m);$("input").value="";
+ reset();const snap=change;
+ if(rawModes.has(m)){
+   try{const r=await fetch("/example/"+m);const d=await r.json();if(change===snap){
+     if(m==="rule-diff"){const z=JSON.parse(d.input);$("before").value=z.before_csv;$("after").value=z.after_csv;}
+     else $("input").value=d.input;
+   }}
+   catch(e){if(change===snap)$("status").textContent=String(e);}
+ }
+}
+function displayMode(){
+ const compare=$("mode").value==="rule-diff";
+ $("generic-input").hidden=compare;$("rule-inputs").hidden=!compare;
+}
+function renderDiff(e){
+ if(!e?.verdict)return;
+ const box=$("rule-summary");box.hidden=false;
+ for(const [label,items] of [["Admise înainte, interzise acum",e.old_only_witnesses],["Admise acum, interzise înainte",e.new_only_witnesses]]){
+   const h=document.createElement("p");h.textContent=label+": "+items.length+" reguli cu martori";box.append(h);
+   for(const w of items.slice(0,3)){
+     const q=document.createElement("p");q.textContent=w.rule+" • "+Object.entries(w.values).map(([k,v])=>k+"="+v).join(", ");
+     box.append(q);
+   }
+ }
+}
+$("mode").addEventListener("change",example);
+for(const id of ["before","after"])$(id).addEventListener("input",reset);$("example").addEventListener("click",example);$("input").addEventListener("input",reset);
+$("run").addEventListener("click",async()=>{
+ reset();const snap=change;$("run").disabled=true;$("status").textContent="Verificare în curs…";
+ try {
+  const r=await fetch("/run/"+$("mode").value,{method:"POST",headers:{"X-Xilon-Session":token,"Content-Type":"text/plain"},body:$("mode").value==="rule-diff"?JSON.stringify({before_csv:$("before").value,after_csv:$("after").value}):$("input").value});
+  const v=await r.json();if(change!==snap)return;
+  last=v;$("status").textContent=v.evidence?.summary||v.status;
+  renderDiff(v.evidence);$("result").textContent=JSON.stringify(v,null,2);$("save").disabled=false;$("resume-result").hidden=!v.evidence?.resume_input;$("replay-diff").hidden=!v.evidence?.replay_input;
+ }catch(e){if(change===snap)$("status").textContent=String(e);}finally{$("run").disabled=false;}
+});
+$("replay-diff").addEventListener("click",()=>{const v=last?.evidence?.replay_input;if(!v)return;$("mode").value="rule-diff-replay";displayMode();$("input").disabled=false;$("example").disabled=false;$("input").value=JSON.stringify(v,null,2);reset();$("status").textContent="Raport încărcat. Apasă Rulează verificarea.";});
+$("resume-result").addEventListener("click",()=>{const v=last?.evidence?.resume_input;if(!v)return;$("mode").value=["bounded","orchestrate"].includes(v.operation)?"graph-job":"shifts-resume";displayMode();$("input").disabled=false;$("example").disabled=false;$("input").value=JSON.stringify(v,null,2);reset();$("status").textContent="Frontieră încărcată. Rulează verificarea.";});
+$("save").addEventListener("click",()=>{
+ if(!last)return;const u=URL.createObjectURL(new Blob([JSON.stringify(last,null,2)],{type:"application/json"}));
+ const a=document.createElement("a");a.href=u;a.download="xilon-receipt.json";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1500);
+});
+example();
+</script></body></html>

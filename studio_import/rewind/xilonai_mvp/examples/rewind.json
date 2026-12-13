@@ -1,0 +1,4 @@
+{
+  "before_csv": "rule,lhs,rhs,max_gap\na_hi,A,Z,5\na_lo,Z,A,0\nb_hi,B,Z,5\nb_lo,Z,B,0\nc_hi,C,Z,5\nc_lo,Z,C,0\n",
+  "after_csv": "rule,lhs,rhs,max_gap\na_hi,A,Z,5\na_lo,Z,A,0\nb_hi,B,Z,5\nb_lo,Z,B,0\nc_hi,C,Z,5\nc_lo,Z,C,0\na_fast,A,Z,3\na_slow,Z,A,-2\nb_fast,B,Z,3\nc_fast,C,Z,3\n"
+}

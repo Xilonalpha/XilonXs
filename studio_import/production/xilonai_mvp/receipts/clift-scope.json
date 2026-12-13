@@ -1,0 +1,17 @@
+{
+  "schema": "xilon-unified/1",
+  "engine": "clift/conditional-scope",
+  "category": "EXTERNAL_RESEARCH",
+  "scope": "Double replay of star membership in the historical restricted ledger; does not replay the theorem",
+  "status": "CONDITIONAL_SCOPE_CHECKED",
+  "input_sha256": "2f9d053f656d208294adcc444463eb5c4210e49a68522bf7ebfeb01f562f8740",
+  "evidence": {
+    "inventory": 30639,
+    "star": 2290,
+    "other": 158,
+    "open": 2448,
+    "theorem_replayed": false,
+    "independent_exclusions_added": 0
+  },
+  "source": "https://github.com/NeillClift/open-math-agents/blob/554e0aca60b41334032a737a14f9c8daa82a2a4f/research/knuth-stolarsky/lean/KnuthStolarsky.lean"
+}

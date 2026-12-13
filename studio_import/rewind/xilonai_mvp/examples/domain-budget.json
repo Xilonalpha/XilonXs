@@ -1,0 +1,35 @@
+{
+  "budget": 950,
+  "options": [
+    {
+      "id": "Stoc A",
+      "cost": 250,
+      "points": 34
+    },
+    {
+      "id": "Stoc B",
+      "cost": 330,
+      "points": 51
+    },
+    {
+      "id": "Stoc C",
+      "cost": 180,
+      "points": 20
+    },
+    {
+      "id": "Stoc D",
+      "cost": 420,
+      "points": 60
+    },
+    {
+      "id": "Stoc E",
+      "cost": 210,
+      "points": 27
+    },
+    {
+      "id": "Stoc F",
+      "cost": 380,
+      "points": 49
+    }
+  ]
+}

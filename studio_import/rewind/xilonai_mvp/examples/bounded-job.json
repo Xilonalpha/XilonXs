@@ -1,0 +1,1 @@
+{"operation":"bounded","problem":{"dimension":1,"rows":[[2,1],[-2,-1]],"box":[[0,10]]},"budget":1}

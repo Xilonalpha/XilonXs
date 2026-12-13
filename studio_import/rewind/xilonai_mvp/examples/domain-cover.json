@@ -1,0 +1,69 @@
+{
+  "required": [
+    "Android",
+    "Firefox",
+    "Chrome",
+    "Import",
+    "Export",
+    "Sincronizare"
+  ],
+  "options": [
+    {
+      "id": "A",
+      "cost": 4,
+      "covers": [
+        "Android",
+        "Import"
+      ]
+    },
+    {
+      "id": "B",
+      "cost": 5,
+      "covers": [
+        "Firefox",
+        "Chrome"
+      ]
+    },
+    {
+      "id": "C",
+      "cost": 6,
+      "covers": [
+        "Export",
+        "Sincronizare"
+      ]
+    },
+    {
+      "id": "D",
+      "cost": 8,
+      "covers": [
+        "Chrome",
+        "Import",
+        "Export"
+      ]
+    },
+    {
+      "id": "E",
+      "cost": 4,
+      "covers": [
+        "Android",
+        "Firefox"
+      ]
+    },
+    {
+      "id": "F",
+      "cost": 5,
+      "covers": [
+        "Chrome",
+        "Sincronizare"
+      ]
+    },
+    {
+      "id": "G",
+      "cost": 3,
+      "covers": [
+        "Import",
+        "Export"
+      ]
+    }
+  ]
+}

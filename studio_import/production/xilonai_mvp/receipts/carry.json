@@ -1,0 +1,17 @@
+{
+  "schema": "xilon-unified/1",
+  "engine": "mvp-0.2/carry",
+  "category": "APPLIED",
+  "scope": "Sparse nonnegative binary terms; exact positions of ones",
+  "status": "CERTIFIED",
+  "input_sha256": "07dff119fa9b43e0b41a60f8f286af670e2b15dcb11bfad357538a83bf15c43e",
+  "evidence": {
+    "positions": [
+      0,
+      1,
+      1000000000003
+    ],
+    "weight": 3
+  },
+  "source": null
+}

@@ -1,0 +1,15 @@
+{
+  "operation": "signed-binary",
+  "problem": {
+    "terms": [
+      [
+        1000000000000,
+        1
+      ],
+      [
+        0,
+        -1
+      ]
+    ]
+  }
+}

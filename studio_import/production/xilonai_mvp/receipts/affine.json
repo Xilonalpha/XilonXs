@@ -1,0 +1,49 @@
+{
+  "schema": "xilon-unified/1",
+  "engine": "mvp-0.2/affine-lattice",
+  "category": "APPLIED",
+  "scope": "Integer equalities; lattice basis via deterministic replay, feasibility cross-checked when available",
+  "status": "CERTIFIED",
+  "input_sha256": "ec63da8d34abe0afb62b520437c9757729dd46aaf7f5a2a0275f29f0f6e49301",
+  "evidence": {
+    "claim": "feasible",
+    "certificate": {
+      "kind": "point",
+      "point": [
+        -679,
+        486,
+        -193
+      ],
+      "basis": [
+        [
+          15,
+          -10,
+          4
+        ]
+      ],
+      "trace": [
+        0,
+        1
+      ]
+    },
+    "basis_verification": "deterministic replay, not an independent proof of basis completeness",
+    "independent_feasibility_check": {
+      "status": "CERTIFIED",
+      "claim": "feasible",
+      "witness": [
+        -679,
+        486,
+        -193
+      ],
+      "proof": [
+        "point",
+        [
+          -679,
+          486,
+          -193
+        ]
+      ]
+    }
+  },
+  "source": null
+}

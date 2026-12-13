@@ -1,0 +1,65 @@
+{
+  "problem": {
+    "capacity": [
+      8,
+      4,
+      6
+    ],
+    "unit_cost": [
+      100,
+      180,
+      120
+    ],
+    "demand": [
+      3,
+      6,
+      5
+    ],
+    "holding_cost": [
+      10,
+      10
+    ]
+  },
+  "certificate": {
+    "status": "OPTIMAL",
+    "certificate": {
+      "status": "OPTIMAL",
+      "flow": [
+        8,
+        1,
+        5,
+        3,
+        5,
+        0,
+        1,
+        0,
+        5,
+        3,
+        6,
+        5
+      ],
+      "potential": [
+        -180,
+        -110,
+        -180,
+        -180,
+        0,
+        0,
+        0,
+        0
+      ],
+      "cost_cents": 1630
+    },
+    "production": [
+      8,
+      1,
+      5
+    ],
+    "inventory": [
+      5,
+      0,
+      0
+    ],
+    "cost_cents": 1630
+  }
+}

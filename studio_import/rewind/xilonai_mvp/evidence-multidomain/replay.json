@@ -1,0 +1,13 @@
+{
+  "schema": "xilon-unified/1",
+  "engine": "studio/domain-replay",
+  "category": "APPLIED",
+  "scope": "Recompilare deterministă a modelului; verificare fără căutare.",
+  "status": "CERTIFIED",
+  "input_sha256": "cf57198ce916f9370e460063665ce232478691ec529ff73e4ff4d336cbbdf7af",
+  "evidence": {
+    "summary": "Certificat verificat independent de căutare.",
+    "verdict": "OPTIMAL"
+  },
+  "source": null
+}

@@ -1,0 +1,29 @@
+{
+  "schema": "xilon-unified/1",
+  "engine": "mvp-0.2/schedule",
+  "category": "APPLIED",
+  "scope": "CSV difference constraints; all variables integer",
+  "status": "CERTIFIED",
+  "input_sha256": "159b1202801161d166f29c01b30eb9aa82ac2bd3c1c2628f221c0421b94436cb",
+  "evidence": {
+    "summary": "INFEASIBLE: adding these rules gives 0 <= -2\n  delivery_by_ten: delivery - start <= 10\n  production_takes_eight: start - review <= -8\n  review_takes_four: review - delivery <= -4",
+    "certificate": {
+      "schema": "xilon-schedule/1",
+      "input_sha256": "16c6b0ac04776dfa776c1be4a93c9a9a753a1e417341336f2364c00832dae47a",
+      "kind": "conflict",
+      "rule_ids": [
+        "delivery_by_ten",
+        "production_takes_eight",
+        "review_takes_four"
+      ]
+    },
+    "checker_result": {
+      "status": "CERTIFIED",
+      "claim": "infeasible",
+      "problem_sha256": "bb266d87d9a391d7faf0f8d0adfd53e7e93efc01eed87493e9e97d4c0806b915",
+      "contradiction_rhs": -2
+    },
+    "epistemic_status": "INTERNALLY_VERIFIED"
+  },
+  "source": null
+}

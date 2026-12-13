@@ -1,0 +1,19 @@
+{
+  "schema": "xilon-unified/1",
+  "engine": "allagan/lean-scalar-bound",
+  "category": "INDEPENDENT_RESEARCH",
+  "scope": "One Allagan reduction lemma, not the global conjecture or a clean dependency rebuild",
+  "status": "FORMALLY_VERIFIED",
+  "input_sha256": "740fbf48c7b7cd7c200adf21d230691c47daef37f6270579c7e53c9e6a51fd2e",
+  "evidence": {
+    "theorem": "XILONAI.PositiveSource.global_zero_run",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "toolchain": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "trusted_compatible_donor": true
+  },
+  "source": "https://doi.org/10.5281/zenodo.25126731"
+}

@@ -1,0 +1,4 @@
+Arhive de intrare și SHA-256
+mass	0356fd6b2c046f159c2a2e4d47a35f4de790ea8851cdcb5ed4548c01b54c7ef9  XILONAI_MVP_0.2_massive.zip
+base	306364a55bccd17f317d3477538492400b46f9a65b8ceb0d7b1257186d8704c0  XILONAI-MVP-0.2-Studio-XilonXs.zip
+certified	ed7f3c45443e1e84ca42969900fdba893e1c36629d1c72b4456a1f4d746a1aaa  XILONAI_MVP_0.2_certified(1).zip

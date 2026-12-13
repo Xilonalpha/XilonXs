@@ -1,0 +1,16 @@
+{
+  "schema": "xilon-unified/1",
+  "engine": "mvp-0.2/bezout",
+  "category": "APPLIED",
+  "scope": "A single integer linear equality",
+  "status": "CERTIFIED",
+  "input_sha256": "632ff2b13a9128b1dd9469c5a9e97be1c9fa323062505df8c79d3c594de938b0",
+  "evidence": {
+    "claim": "infeasible",
+    "certificate": {
+      "kind": "divisibility",
+      "gcd": 2
+    }
+  },
+  "source": null
+}

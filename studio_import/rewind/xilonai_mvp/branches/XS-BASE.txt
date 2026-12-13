@@ -1,0 +1,2 @@
+Bază: XILONAI-MVP-0.2-Studio-reunificat.zip
+SHA-256: ffc92ef4a877fd2f3f44731adea47c80efeb5846d14eb31ce81cbbd95334ca0b

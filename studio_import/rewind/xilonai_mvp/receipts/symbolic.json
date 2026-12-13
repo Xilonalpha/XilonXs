@@ -1,0 +1,29 @@
+{
+  "schema": "xilon-unified/1",
+  "engine": "mvp-0.2/symbolic",
+  "category": "APPLIED",
+  "scope": "Sparse integer polynomials; symmetry restricted to coordinate permutations",
+  "status": "COMPUTED",
+  "input_sha256": "de5c046ed4ca904309965d38664828fa5ee00e5cd29d0ff831a335fc7da9aaa3",
+  "evidence": {
+    "canonical": [
+      [
+        [
+          0,
+          1,
+          0
+        ],
+        2
+      ],
+      [
+        [
+          1,
+          0,
+          0
+        ],
+        1
+      ]
+    ]
+  },
+  "source": null
+}

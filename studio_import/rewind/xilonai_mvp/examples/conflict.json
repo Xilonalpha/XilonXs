@@ -1,0 +1,10 @@
+{
+  "schema": "xilon-schedule/1",
+  "input_sha256": "16c6b0ac04776dfa776c1be4a93c9a9a753a1e417341336f2364c00832dae47a",
+  "kind": "conflict",
+  "rule_ids": [
+    "delivery_by_ten",
+    "production_takes_eight",
+    "review_takes_four"
+  ]
+}

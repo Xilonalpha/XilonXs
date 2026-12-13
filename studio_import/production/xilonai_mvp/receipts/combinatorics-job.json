@@ -1,0 +1,19 @@
+{
+  "schema": "xilon-unified/1",
+  "engine": "mvp-0.2/graph-job/combinatorics",
+  "category": "INDEPENDENT_RESEARCH",
+  "scope": "Finite orbit benchmark, not full Allagan completion count",
+  "status": "CERTIFIED",
+  "input_sha256": "c1ee954ef6598477a1f628872f31482354e9ede75155d9929d0fc198673a55a8",
+  "evidence": {
+    "result": {
+      "status": "EXACT",
+      "count": 506,
+      "palette_types": 5,
+      "group_order": 955514880
+    },
+    "independent_small_check": 506,
+    "scope": "parallel classes or group conjugacy types, not complete Allagan completion count"
+  },
+  "source": null
+}

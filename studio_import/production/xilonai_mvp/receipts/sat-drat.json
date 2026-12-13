@@ -1,0 +1,30 @@
+{
+  "schema": "xilon-unified/1",
+  "engine": "xilonxs/drat",
+  "category": "APPLIED",
+  "scope": "Text DIMACS and DRAT refutation; no claim without the empty clause",
+  "status": "CERTIFIED",
+  "input_sha256": "553e66cf21b24508fbe9a98ee7ce6508bdf988555f26a58e7714c7f7e08c2c5a",
+  "evidence": {
+    "xilonxs": {
+      "variables": 2,
+      "clauses": 4,
+      "checks": {
+        "verified": true,
+        "checkedSteps": 2,
+        "rupSteps": 2,
+        "ratSteps": 0,
+        "deletionSteps": 0,
+        "derivedEmptyClause": true,
+        "failureStep": null,
+        "reason": "Certificat DRAT valid (2 pași RUP, 0 pași RAT, 0 ștergeri, sintaxă complet verificată integral)."
+      }
+    },
+    "independent_checker": {
+      "status": "VERIFIED",
+      "expected_protocol_source": "https://github.com/marijnheule/drat-trim/tree/2e3b2dc0ecf938addbd779d42877b6ed69d9a985",
+      "executable_sha256": "068856c2ec65389750765c3410394b2649ef40a7b7bd42b6f10672fef01a16da"
+    }
+  },
+  "source": "https://github.com/Xilonalpha/XilonXs/tree/50c83aba7e3a8cd277486797cd32c5f1d73dc9e2"
+}

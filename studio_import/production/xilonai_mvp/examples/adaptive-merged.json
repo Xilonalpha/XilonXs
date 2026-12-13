@@ -1,0 +1,22 @@
+{
+  "operation": "adaptive",
+  "problem": {
+    "dimension": 1,
+    "box": [
+      [
+        0,
+        10
+      ]
+    ],
+    "rows": [
+      [
+        2,
+        1
+      ],
+      [
+        -2,
+        -1
+      ]
+    ]
+  }
+}

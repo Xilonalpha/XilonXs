@@ -1,0 +1,4 @@
+{
+  "before_csv": "rule,lhs,rhs,max_gap\nproduction_duration,start,review,-8\nreview_duration,review,delivery,-4\ndeadline,delivery,start,14\n",
+  "after_csv": "rule,lhs,rhs,max_gap\nproduction_duration,start,review,-8\nreview_duration,review,delivery,-3\ndeadline,delivery,start,12\n"
+}

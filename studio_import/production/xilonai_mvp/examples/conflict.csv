@@ -1,0 +1,4 @@
+rule,lhs,rhs,max_gap
+delivery_by_ten,delivery,start,10
+review_takes_four,review,delivery,-4
+production_takes_eight,start,review,-8

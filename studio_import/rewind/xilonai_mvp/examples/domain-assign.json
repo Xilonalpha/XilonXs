@@ -1,0 +1,47 @@
+{
+  "resources": [
+    "Echipa A",
+    "Echipa B",
+    "Echipa C",
+    "Echipa D",
+    "Echipa E"
+  ],
+  "tasks": [
+    "Comanda 1",
+    "Comanda 2",
+    "Comanda 3",
+    "Comanda 4"
+  ],
+  "costs": [
+    [
+      90,
+      80,
+      75,
+      70
+    ],
+    [
+      35,
+      85,
+      55,
+      65
+    ],
+    [
+      125,
+      95,
+      90,
+      95
+    ],
+    [
+      45,
+      110,
+      95,
+      115
+    ],
+    [
+      50,
+      100,
+      90,
+      100
+    ]
+  ]
+}

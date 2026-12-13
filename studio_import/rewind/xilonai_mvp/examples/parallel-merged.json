@@ -1,0 +1,44 @@
+{
+  "operation": "parallel",
+  "problem": {
+    "jobs": [
+      {
+        "operation": "adaptive",
+        "problem": {
+          "dimension": 1,
+          "box": [
+            [
+              0,
+              10
+            ]
+          ],
+          "rows": [
+            [
+              2,
+              1
+            ],
+            [
+              -2,
+              -1
+            ]
+          ]
+        }
+      },
+      {
+        "operation": "signed-binary",
+        "problem": {
+          "terms": [
+            [
+              1000000000000,
+              1
+            ],
+            [
+              0,
+              -1
+            ]
+          ]
+        }
+      }
+    ]
+  }
+}

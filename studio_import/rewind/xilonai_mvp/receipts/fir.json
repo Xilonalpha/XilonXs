@@ -1,0 +1,13 @@
+{
+  "schema": "xilon-unified/1",
+  "engine": "mvp-0.2/fir",
+  "category": "APPLIED",
+  "scope": "Frozen FIR calibration dataset, before final rounding",
+  "status": "CERTIFIED",
+  "input_sha256": "37140d4e95a9c5fd8d0e1e331d626b0fdd8e9c485fc50e4575b415b9fc026436",
+  "evidence": {
+    "filters": 12,
+    "designs": 132
+  },
+  "source": null
+}

@@ -1,0 +1,17 @@
+{
+  "schema": "xilon-unified/1",
+  "engine": "xilonaimate/integer-polyhedron",
+  "category": "APPLIED",
+  "scope": "Integer linear inequalities; no finite variable box required",
+  "status": "CERTIFIED",
+  "input_sha256": "ac4d53571441c358fc95870446e3a094ff7d1fa1db1963935e031ebfdf231501",
+  "evidence": {
+    "status": "CERTIFIED",
+    "claim": "infeasible",
+    "witness": null,
+    "proof": [
+      "empty"
+    ]
+  },
+  "source": "https://github.com/Xilonalpha/xilonaimate/tree/2b858962d1d8e7cc79d70c61759481dd530dfeb2"
+}

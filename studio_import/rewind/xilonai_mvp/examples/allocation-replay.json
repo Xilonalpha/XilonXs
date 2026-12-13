@@ -1,0 +1,1 @@
+{"problem": {"demand": 8, "resources": [{"name": "A", "capacity": 10, "unit_cost_cents": 300}, {"name": "B", "capacity": 10, "unit_cost_cents": 500}]}, "certificate": {"status": "OPTIMAL", "allocation": {"A": 8, "B": 0}, "cost_cents": 2400, "dual_price": 300}}

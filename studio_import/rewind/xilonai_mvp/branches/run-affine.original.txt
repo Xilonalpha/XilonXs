@@ -1,0 +1,30 @@
+"""Unified entry point for XILONAI MVP 0.2 integration."""
+import argparse, subprocess, sys
+from pathlib import Path
+ROOT=Path(__file__).resolve().parent
+
+def main():
+    p=argparse.ArgumentParser(); p.add_argument('module',choices=['schedule','fir-verify','fir-design','test','sparse','diophantine','affine']); p.add_argument('args',nargs=argparse.REMAINDER); a=p.parse_args()
+    if a.module in ('sparse','diophantine','affine'):
+        import json
+        data=json.loads(Path(a.args[0]).read_text())
+        if a.module=='affine':
+            from affine import reduce_system,verify
+            out=reduce_system(data['matrix'],data['rhs'],data['dimension'])
+            if not verify(data['matrix'],data['rhs'],data['dimension'],out): raise ValueError('verification failed')
+        elif a.module=='sparse':
+            from arithmetic import score
+            out=score(data['terms'])
+        else:
+            from diophantine import solve,verify
+            out=solve(data['coefficients'],data['rhs'])
+            if not verify(data['coefficients'],data['rhs'],out): raise ValueError('verification failed')
+        print(json.dumps(out)); return 0
+    if a.module=='schedule': return subprocess.call([sys.executable,str(ROOT/'schedule.py'),*a.args])
+    if a.module=='test':
+        for cwd in (ROOT,ROOT/'fir'):
+            rc=subprocess.call([sys.executable,'-m','unittest','discover','-v'],cwd=cwd)
+            if rc:return rc
+        return 0
+    return subprocess.call([sys.executable,'verify_global.py' if a.module=='fir-verify' else 'global_design.py',*a.args],cwd=ROOT/'fir')
+if __name__=='__main__':raise SystemExit(main())

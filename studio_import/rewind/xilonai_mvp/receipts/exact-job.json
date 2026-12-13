@@ -1,0 +1,31 @@
+{
+  "schema": "xilon-unified/1",
+  "engine": "mvp-0.2/graph-job/exact-certificate",
+  "category": "APPLIED",
+  "scope": "Explicit independently replayed integer cutting planes",
+  "status": "CERTIFIED",
+  "input_sha256": "7a7f2fc561a08e177008fe7d73b6ac6b13d5af16dbe356dd59649de4a4e7a39c",
+  "evidence": {
+    "result": {
+      "status": "CERTIFIED_INFEASIBLE",
+      "certificate": [
+        [
+          "floor",
+          0
+        ],
+        [
+          "floor",
+          1
+        ],
+        [
+          "add",
+          3,
+          2,
+          1,
+          1
+        ]
+      ]
+    }
+  },
+  "source": null
+}

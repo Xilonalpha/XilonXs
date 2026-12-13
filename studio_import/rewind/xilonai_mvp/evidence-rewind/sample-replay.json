@@ -1,0 +1,470 @@
+{
+  "schema": "xilon-unified/1",
+  "engine": "studio/rewind",
+  "category": "APPLIED",
+  "scope": "Minimum for all individually violable target rows, by direction; not coverage of all possible behaviors.",
+  "status": "CERTIFIED_MINIMUM",
+  "input_sha256": "a45bbf306988abea4941729d2c479dd4548feafee39c61ef130b1e28c4d55a96",
+  "evidence": {
+    "verdict": "TIGHTER",
+    "cases": [
+      {
+        "direction": "before_to_after",
+        "values": {
+          "A": 4,
+          "B": 4,
+          "C": 4,
+          "Z": 0
+        },
+        "violated_rules": [
+          "a_fast",
+          "b_fast",
+          "c_fast"
+        ],
+        "accept_before": true,
+        "accept_after": false
+      },
+      {
+        "direction": "before_to_after",
+        "values": {
+          "A": 1,
+          "B": 4,
+          "C": 4,
+          "Z": 0
+        },
+        "violated_rules": [
+          "a_slow",
+          "b_fast",
+          "c_fast"
+        ],
+        "accept_before": true,
+        "accept_after": false
+      }
+    ],
+    "effects": 4,
+    "minimum_tests": 2,
+    "summary": "4 efecte de reguli, demonstrate cu minimum 2 teste.",
+    "replay_input": {
+      "problem": {
+        "before_csv": "rule,lhs,rhs,max_gap\na_hi,A,Z,5\na_lo,Z,A,0\nb_hi,B,Z,5\nb_lo,Z,B,0\nc_hi,C,Z,5\nc_lo,Z,C,0\n",
+        "after_csv": "rule,lhs,rhs,max_gap\na_hi,A,Z,5\na_lo,Z,A,0\nb_hi,B,Z,5\nb_lo,Z,B,0\nc_hi,C,Z,5\nc_lo,Z,C,0\na_fast,A,Z,3\na_slow,Z,A,-2\nb_fast,B,Z,3\nc_fast,C,Z,3\n"
+      },
+      "certificate": {
+        "format": "xilon-rewind/1",
+        "diff": {
+          "format": "xilon-rule-diff/1",
+          "scope_sha256": "828b78cdc2480ea3bc7ad8c0140b6ab13003b84f2d9344f73ee81b10d84ea362",
+          "before": {
+            "schema": "xilon-schedule/1",
+            "input_sha256": "05d79f9d1d8d421b5431935163cd49fcc6ce079bb5afb022c60e5a6a649c8d2b",
+            "kind": "assignment",
+            "values": {
+              "A": 0,
+              "B": 0,
+              "C": 0,
+              "Z": 0
+            }
+          },
+          "after": {
+            "schema": "xilon-schedule/1",
+            "input_sha256": "50d4f7967d2d156285aa093ebe3b96a97c4835821bdad0f16400d07c29260769",
+            "kind": "assignment",
+            "values": {
+              "A": 2,
+              "B": 2,
+              "C": 2,
+              "Z": 0
+            }
+          },
+          "before_to_after": [
+            {
+              "rule_id": "a_fast",
+              "certificate": {
+                "schema": "xilon-schedule/1",
+                "input_sha256": "a720fc206a12007c65ff6c359b7a95345bbc1b8e779e6273e159555e7ffcf8b5",
+                "kind": "assignment",
+                "values": {
+                  "A": 4,
+                  "B": 4,
+                  "C": 4,
+                  "Z": 0
+                }
+              }
+            },
+            {
+              "rule_id": "a_hi",
+              "certificate": {
+                "schema": "xilon-schedule/1",
+                "input_sha256": "d4d7cb1cc686c2bde31e1f0d7a8a235ba419d6c928e480c73d9cb18281b7d1ac",
+                "kind": "conflict",
+                "rule_ids": [
+                  "__xilon_neg_1",
+                  "a_hi"
+                ]
+              }
+            },
+            {
+              "rule_id": "a_lo",
+              "certificate": {
+                "schema": "xilon-schedule/1",
+                "input_sha256": "ca437a97c5c4a492a0379df4ac2909996f7a9d9cb1404c0817732ed79ba7b33a",
+                "kind": "conflict",
+                "rule_ids": [
+                  "__xilon_neg_2",
+                  "a_lo"
+                ]
+              }
+            },
+            {
+              "rule_id": "a_slow",
+              "certificate": {
+                "schema": "xilon-schedule/1",
+                "input_sha256": "0cae84b42e3427898ca0bf2614dcdc57acbc508451ebc882699468b24c79ab73",
+                "kind": "assignment",
+                "values": {
+                  "A": 0,
+                  "B": 0,
+                  "C": 0,
+                  "Z": 0
+                }
+              }
+            },
+            {
+              "rule_id": "b_fast",
+              "certificate": {
+                "schema": "xilon-schedule/1",
+                "input_sha256": "8a81fd8b1f821b7342ccd40841d1bccf24fe1262609a9dbbb016d43abad505e3",
+                "kind": "assignment",
+                "values": {
+                  "A": 4,
+                  "B": 4,
+                  "C": 4,
+                  "Z": 0
+                }
+              }
+            },
+            {
+              "rule_id": "b_hi",
+              "certificate": {
+                "schema": "xilon-schedule/1",
+                "input_sha256": "5a3fa72585aeaf92ac2860d1df883bdb082b91dcb87e1a56c366e3e6591c44af",
+                "kind": "conflict",
+                "rule_ids": [
+                  "__xilon_neg_5",
+                  "b_hi"
+                ]
+              }
+            },
+            {
+              "rule_id": "b_lo",
+              "certificate": {
+                "schema": "xilon-schedule/1",
+                "input_sha256": "9cf7683acb8a379496695f4cda2c57ea6f2460599ae234cbdb54b79ad0b3ab07",
+                "kind": "conflict",
+                "rule_ids": [
+                  "__xilon_neg_6",
+                  "b_lo"
+                ]
+              }
+            },
+            {
+              "rule_id": "c_fast",
+              "certificate": {
+                "schema": "xilon-schedule/1",
+                "input_sha256": "7d6818f4a6089996105f57c2c2e13215508301e672eb1f85bcc1b1f9074a8cf5",
+                "kind": "assignment",
+                "values": {
+                  "A": 4,
+                  "B": 4,
+                  "C": 4,
+                  "Z": 0
+                }
+              }
+            },
+            {
+              "rule_id": "c_hi",
+              "certificate": {
+                "schema": "xilon-schedule/1",
+                "input_sha256": "bb75a7eb1b55247979ddb98b990e9657445d6ac1c1bc8afe4d4f73ed1e54a6ed",
+                "kind": "conflict",
+                "rule_ids": [
+                  "__xilon_neg_8",
+                  "c_hi"
+                ]
+              }
+            },
+            {
+              "rule_id": "c_lo",
+              "certificate": {
+                "schema": "xilon-schedule/1",
+                "input_sha256": "94c0018ce2b0813a8fc0ed86f372c5cf8cd0e24ce77284ce6394ffefb8fd5662",
+                "kind": "conflict",
+                "rule_ids": [
+                  "__xilon_neg_9",
+                  "c_lo"
+                ]
+              }
+            }
+          ],
+          "after_to_before": [
+            {
+              "rule_id": "a_hi",
+              "certificate": {
+                "schema": "xilon-schedule/1",
+                "input_sha256": "b1bfc232360951848acc117b3c8a87bed0d8e13e23770db76457432301149893",
+                "kind": "conflict",
+                "rule_ids": [
+                  "__xilon_neg_0",
+                  "a_fast"
+                ]
+              }
+            },
+            {
+              "rule_id": "a_lo",
+              "certificate": {
+                "schema": "xilon-schedule/1",
+                "input_sha256": "afb6e96168d85e56aedb077c783f9c5236a1e91e96b9473e30e262a64f36a9d9",
+                "kind": "conflict",
+                "rule_ids": [
+                  "__xilon_neg_1",
+                  "a_slow"
+                ]
+              }
+            },
+            {
+              "rule_id": "b_hi",
+              "certificate": {
+                "schema": "xilon-schedule/1",
+                "input_sha256": "ed240e8335a3e60a44b3eaafa3fa8a4fc37102016551b1aa3b44be3a6a25dcab",
+                "kind": "conflict",
+                "rule_ids": [
+                  "__xilon_neg_2",
+                  "b_fast"
+                ]
+              }
+            },
+            {
+              "rule_id": "b_lo",
+              "certificate": {
+                "schema": "xilon-schedule/1",
+                "input_sha256": "4cf40ad33290858de027c1029fa77100623c8c9b6307e459cd87ef86ddeee7c9",
+                "kind": "conflict",
+                "rule_ids": [
+                  "__xilon_neg_3",
+                  "b_lo"
+                ]
+              }
+            },
+            {
+              "rule_id": "c_hi",
+              "certificate": {
+                "schema": "xilon-schedule/1",
+                "input_sha256": "d71522d263faaa91e579176b662e4611fe8062f7499209b2d9ef3a23e471c8e1",
+                "kind": "conflict",
+                "rule_ids": [
+                  "__xilon_neg_4",
+                  "c_fast"
+                ]
+              }
+            },
+            {
+              "rule_id": "c_lo",
+              "certificate": {
+                "schema": "xilon-schedule/1",
+                "input_sha256": "f5296f77a80e8ef603c3faef7e3b8f9868c921300f8a7135c680c259bd883264",
+                "kind": "conflict",
+                "rule_ids": [
+                  "__xilon_neg_5",
+                  "c_lo"
+                ]
+              }
+            }
+          ]
+        },
+        "directions": {
+          "before_to_after": {
+            "subsets": [
+              {
+                "schema": "xilon-schedule/1",
+                "input_sha256": "dc3c4b9e6199581d52d9703c96b5abc8018d0c157fc6a789fbef0252ab0cd6ce",
+                "kind": "assignment",
+                "values": {
+                  "A": 4,
+                  "B": 4,
+                  "C": 4,
+                  "Z": 0
+                }
+              },
+              {
+                "schema": "xilon-schedule/1",
+                "input_sha256": "00d08f920e06efdbd4d97426127e561107dbea2b9194ecbc1f8b4e28ef507eb7",
+                "kind": "assignment",
+                "values": {
+                  "A": 0,
+                  "B": 0,
+                  "C": 0,
+                  "Z": 0
+                }
+              },
+              {
+                "schema": "xilon-schedule/1",
+                "input_sha256": "ec339d89dd6f31c629443acbb658c4cfa89e4188af95b5580604983ef085e5c6",
+                "kind": "conflict",
+                "rule_ids": [
+                  "__rewind_neg_0",
+                  "__rewind_neg_1"
+                ]
+              },
+              {
+                "schema": "xilon-schedule/1",
+                "input_sha256": "83e586034d047bc5e91e6f3795574ce6430ad99bc48f035344a55cbba450d6a6",
+                "kind": "assignment",
+                "values": {
+                  "A": 4,
+                  "B": 4,
+                  "C": 4,
+                  "Z": 0
+                }
+              },
+              {
+                "schema": "xilon-schedule/1",
+                "input_sha256": "3db39b966cced80286703cfafa0c7ecc718eb6fdcd8f457c7d41984c6c32beb6",
+                "kind": "assignment",
+                "values": {
+                  "A": 4,
+                  "B": 4,
+                  "C": 4,
+                  "Z": 0
+                }
+              },
+              {
+                "schema": "xilon-schedule/1",
+                "input_sha256": "2c7dca0920c9b99452785b972e7b7fd8c0398b415f4efcd7aa7a271cd159dc75",
+                "kind": "assignment",
+                "values": {
+                  "A": 1,
+                  "B": 4,
+                  "C": 4,
+                  "Z": 0
+                }
+              },
+              {
+                "schema": "xilon-schedule/1",
+                "input_sha256": "faa1f1934cdaac823a5b1e406ac44bc90c938c6cc9e08b034bc662e2ef435ebf",
+                "kind": "conflict",
+                "rule_ids": [
+                  "__rewind_neg_0",
+                  "__rewind_neg_1"
+                ]
+              },
+              {
+                "schema": "xilon-schedule/1",
+                "input_sha256": "6a355f4c36be88b01a81e7e3d86a184f37900c13f17333dff49eebf006b7b192",
+                "kind": "assignment",
+                "values": {
+                  "A": 4,
+                  "B": 4,
+                  "C": 4,
+                  "Z": 0
+                }
+              },
+              {
+                "schema": "xilon-schedule/1",
+                "input_sha256": "7d8b78e287b7cb7045162c8bf3d9faa0448ef296b1f4a4e0c49f9b6c63f5564b",
+                "kind": "assignment",
+                "values": {
+                  "A": 4,
+                  "B": 4,
+                  "C": 4,
+                  "Z": 0
+                }
+              },
+              {
+                "schema": "xilon-schedule/1",
+                "input_sha256": "46cb4d6d342a0098010782d8aefdd76f6558e32369761838e8d798bc34c1d462",
+                "kind": "assignment",
+                "values": {
+                  "A": 1,
+                  "B": 4,
+                  "C": 4,
+                  "Z": 0
+                }
+              },
+              {
+                "schema": "xilon-schedule/1",
+                "input_sha256": "083174da198131fe7a4e4b4cfdb77cf4a0f97f06f4fae92f3788911426e9969c",
+                "kind": "conflict",
+                "rule_ids": [
+                  "__rewind_neg_0",
+                  "__rewind_neg_1"
+                ]
+              },
+              {
+                "schema": "xilon-schedule/1",
+                "input_sha256": "090c93f093c36d0c041f4dc29d1a9d34ea34990465e295bae593288d89c8e3d3",
+                "kind": "assignment",
+                "values": {
+                  "A": 4,
+                  "B": 4,
+                  "C": 4,
+                  "Z": 0
+                }
+              },
+              {
+                "schema": "xilon-schedule/1",
+                "input_sha256": "d74610706a72ed4a50ba500150e88a78901aa7b4dbc32c11fc0c8656c898b7a9",
+                "kind": "assignment",
+                "values": {
+                  "A": 4,
+                  "B": 4,
+                  "C": 4,
+                  "Z": 0
+                }
+              },
+              {
+                "schema": "xilon-schedule/1",
+                "input_sha256": "ac7d64c4fdfd61151978c81d4fafd0c00233d0ea919a7bdf071ec1f15a63626e",
+                "kind": "assignment",
+                "values": {
+                  "A": 1,
+                  "B": 4,
+                  "C": 4,
+                  "Z": 0
+                }
+              },
+              {
+                "schema": "xilon-schedule/1",
+                "input_sha256": "85fce7c0bd2af940eb567b66152faadec1c91f7a40e901cd1dadf78b08fbf006",
+                "kind": "conflict",
+                "rule_ids": [
+                  "__rewind_neg_0",
+                  "__rewind_neg_1"
+                ]
+              }
+            ],
+            "selected": [
+              1,
+              14
+            ]
+          },
+          "after_to_before": {
+            "subsets": [],
+            "selected": []
+          }
+        }
+      }
+    },
+    "xilonxs": {
+      "status": "VERIFIED_RUP",
+      "checks": {
+        "before_to_after": {
+          "solver": "UNSAT",
+          "rup": true,
+          "steps": 1
+        }
+      },
+      "scope": "Lower bound only; feasibility of masks verified by the integer checker."
+    }
+  },
+  "source": null
+}

@@ -1,0 +1,1 @@
+{"input":[[1],[-1]],"trace":[{"clause":[1],"axiom":true},{"clause":[-1],"axiom":true},{"clause":[],"axiom":false,"left":0,"right":1,"pivot":1}],"width":1}

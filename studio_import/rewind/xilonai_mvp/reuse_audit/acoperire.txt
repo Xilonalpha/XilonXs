@@ -1,0 +1,5 @@
+Commit: 2b858962d1d8e7cc79d70c61759481dd530dfeb2
+Arbore Git: 25633f122561feef6106a0e3c62f79068486e288
+1.485 intrări blob în inventarul Git; 543 surse direct vizibile cu hash potrivit. 110 fișiere .md verificate ca integritate.
+32 căi ZIP, 25 arhive ZIP distincte ca octeți; toate indexate. 634 căi de fișiere sursă direct în ZIP, 368 conținuturi sursă distincte.
+Nu am reluat toate experimentele, nu am despachetat recursiv arhive din arhive și nu am tratat certificatele comprimate segmentate drept cod.

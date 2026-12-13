@@ -1,0 +1,38 @@
+{
+  "schema": "xilon-unified/1",
+  "engine": "mvp-0.2/graph-job/structural",
+  "category": "APPLIED",
+  "scope": "Isomorphism confined to functional digraphs",
+  "status": "CERTIFIED",
+  "input_sha256": "6ea76412e6f0bf6f1525ca288c5cd64fbda8cb90c0cebeaed7d861bf44962912",
+  "evidence": {
+    "result": {
+      "equivalent": false,
+      "left": [
+        [
+          "()",
+          "()",
+          "()",
+          "()",
+          "()",
+          "()"
+        ]
+      ],
+      "right": [
+        [
+          "()",
+          "()"
+        ],
+        [
+          "()",
+          "()",
+          "()",
+          "()"
+        ]
+      ]
+    },
+    "independent_small_orbit_check": true,
+    "scope": "functional digraphs only"
+  },
+  "source": null
+}

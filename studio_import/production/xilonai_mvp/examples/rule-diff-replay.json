@@ -1,0 +1,108 @@
+{
+  "problem": {
+    "before_csv": "rule,lhs,rhs,max_gap\nproduction_duration,start,review,-8\nreview_duration,review,delivery,-4\ndeadline,delivery,start,14\n",
+    "after_csv": "rule,lhs,rhs,max_gap\nproduction_duration,start,review,-8\nreview_duration,review,delivery,-3\ndeadline,delivery,start,12\n"
+  },
+  "certificate": {
+    "format": "xilon-rule-diff/1",
+    "scope_sha256": "dc5f52a260cc43cde5406e6b724e3327a8cdecb38262ca296da0373354091185",
+    "before": {
+      "schema": "xilon-schedule/1",
+      "input_sha256": "ebcc49b7259b674b2f69e997c7f9fd955b33fffac4fb0aab399b5ea27ba27417",
+      "kind": "assignment",
+      "values": {
+        "delivery": 12,
+        "review": 8,
+        "start": 0
+      }
+    },
+    "after": {
+      "schema": "xilon-schedule/1",
+      "input_sha256": "c18fd65c37617c003cb94128cb1e330fea2a87b50e93639043f4e586de8f0333",
+      "kind": "assignment",
+      "values": {
+        "delivery": 11,
+        "review": 8,
+        "start": 0
+      }
+    },
+    "before_to_after": [
+      {
+        "rule_id": "deadline",
+        "certificate": {
+          "schema": "xilon-schedule/1",
+          "input_sha256": "dc6098b531cc7a995d091dc2e89f9e58aed56f261a8d51d59fb31d3808e6a103",
+          "kind": "assignment",
+          "values": {
+            "delivery": 13,
+            "review": 9,
+            "start": 0
+          }
+        }
+      },
+      {
+        "rule_id": "production_duration",
+        "certificate": {
+          "schema": "xilon-schedule/1",
+          "input_sha256": "9a7a83319362ed9cca8b4f6cce218412ccda5e51ffba11389c318cf067283730",
+          "kind": "conflict",
+          "rule_ids": [
+            "__xilon_neg_1",
+            "production_duration"
+          ]
+        }
+      },
+      {
+        "rule_id": "review_duration",
+        "certificate": {
+          "schema": "xilon-schedule/1",
+          "input_sha256": "e12d85f1a6567d206c733b2461e55ef54f6fa97fb5a9189a1022a4f903cf7ac1",
+          "kind": "conflict",
+          "rule_ids": [
+            "__xilon_neg_2",
+            "review_duration"
+          ]
+        }
+      }
+    ],
+    "after_to_before": [
+      {
+        "rule_id": "deadline",
+        "certificate": {
+          "schema": "xilon-schedule/1",
+          "input_sha256": "c05741605da585bf6a94f590cb95fe18bfe8bf96cb18f84a22f7e18f6db61328",
+          "kind": "conflict",
+          "rule_ids": [
+            "__xilon_neg_0",
+            "deadline"
+          ]
+        }
+      },
+      {
+        "rule_id": "production_duration",
+        "certificate": {
+          "schema": "xilon-schedule/1",
+          "input_sha256": "b78b8374bd5a34876cba86e207538202d691e7205031683869de3a439b990c0e",
+          "kind": "conflict",
+          "rule_ids": [
+            "__xilon_neg_1",
+            "production_duration"
+          ]
+        }
+      },
+      {
+        "rule_id": "review_duration",
+        "certificate": {
+          "schema": "xilon-schedule/1",
+          "input_sha256": "89783241c2636bd700a8b96cd423af3bf93f654aecd3c3e7d574feb2d6b4e6c3",
+          "kind": "assignment",
+          "values": {
+            "delivery": 11,
+            "review": 8,
+            "start": 0
+          }
+        }
+      }
+    ]
+  }
+}

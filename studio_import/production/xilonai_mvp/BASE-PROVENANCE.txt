@@ -1,0 +1,3 @@
+Base: XILONAI_MVP_0.2_integrat.zip
+SHA-256: 129731ef643db0578dca8f243fc37b9076398af12da7249cd7441cc40cfbdf5f
+The downloaded source archive was not modified. New integration is a separate working copy.

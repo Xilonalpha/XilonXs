@@ -1,0 +1,1 @@
+{"operation":"optimize","problem":{"constraints":{"dimension":2,"box":[[0,10],[0,10]],"rows":[[-1,-1,-8]]},"objectives":[[3,5],[-1,0]]}}

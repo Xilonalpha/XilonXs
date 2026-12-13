@@ -1,0 +1,441 @@
+{
+  "archive_sha256": "acd65524b95108a7ba08c1e512ffc6d028e9ba86a2a898b4462f71953e0f8467",
+  "scope": "PSPLIB j30 precedence/durations only. Deadlines are inserted for the experiment; resource capacities omitted.",
+  "tests": 48,
+  "median_engine_ms": 55.941,
+  "max_engine_ms": 78.97,
+  "details": [
+    {
+      "instance": "j301_1.sm",
+      "critical": 38,
+      "rules": 49,
+      "case": "tight",
+      "after_deadline": 39,
+      "verdict": "TIGHTER",
+      "ms": 75.691
+    },
+    {
+      "instance": "j301_1.sm",
+      "critical": 38,
+      "rules": 49,
+      "case": "impossible",
+      "after_deadline": 37,
+      "verdict": "AFTER_INFEASIBLE",
+      "ms": 38.781
+    },
+    {
+      "instance": "j301_2.sm",
+      "critical": 42,
+      "rules": 49,
+      "case": "tight",
+      "after_deadline": 43,
+      "verdict": "TIGHTER",
+      "ms": 71.807
+    },
+    {
+      "instance": "j301_2.sm",
+      "critical": 42,
+      "rules": 49,
+      "case": "impossible",
+      "after_deadline": 41,
+      "verdict": "AFTER_INFEASIBLE",
+      "ms": 36.827
+    },
+    {
+      "instance": "j301_3.sm",
+      "critical": 43,
+      "rules": 49,
+      "case": "tight",
+      "after_deadline": 44,
+      "verdict": "TIGHTER",
+      "ms": 71.861
+    },
+    {
+      "instance": "j301_3.sm",
+      "critical": 43,
+      "rules": 49,
+      "case": "impossible",
+      "after_deadline": 42,
+      "verdict": "AFTER_INFEASIBLE",
+      "ms": 36.989
+    },
+    {
+      "instance": "j301_4.sm",
+      "critical": 55,
+      "rules": 49,
+      "case": "tight",
+      "after_deadline": 56,
+      "verdict": "TIGHTER",
+      "ms": 74.837
+    },
+    {
+      "instance": "j301_4.sm",
+      "critical": 55,
+      "rules": 49,
+      "case": "impossible",
+      "after_deadline": 54,
+      "verdict": "AFTER_INFEASIBLE",
+      "ms": 37.08
+    },
+    {
+      "instance": "j301_5.sm",
+      "critical": 31,
+      "rules": 49,
+      "case": "tight",
+      "after_deadline": 32,
+      "verdict": "TIGHTER",
+      "ms": 72.208
+    },
+    {
+      "instance": "j301_5.sm",
+      "critical": 31,
+      "rules": 49,
+      "case": "impossible",
+      "after_deadline": 30,
+      "verdict": "AFTER_INFEASIBLE",
+      "ms": 36.914
+    },
+    {
+      "instance": "j301_6.sm",
+      "critical": 38,
+      "rules": 49,
+      "case": "tight",
+      "after_deadline": 39,
+      "verdict": "TIGHTER",
+      "ms": 77.426
+    },
+    {
+      "instance": "j301_6.sm",
+      "critical": 38,
+      "rules": 49,
+      "case": "impossible",
+      "after_deadline": 37,
+      "verdict": "AFTER_INFEASIBLE",
+      "ms": 36.871
+    },
+    {
+      "instance": "j302_1.sm",
+      "critical": 34,
+      "rules": 49,
+      "case": "tight",
+      "after_deadline": 35,
+      "verdict": "TIGHTER",
+      "ms": 73.804
+    },
+    {
+      "instance": "j302_1.sm",
+      "critical": 34,
+      "rules": 49,
+      "case": "impossible",
+      "after_deadline": 33,
+      "verdict": "AFTER_INFEASIBLE",
+      "ms": 35.715
+    },
+    {
+      "instance": "j302_2.sm",
+      "critical": 46,
+      "rules": 49,
+      "case": "tight",
+      "after_deadline": 47,
+      "verdict": "TIGHTER",
+      "ms": 71.664
+    },
+    {
+      "instance": "j302_2.sm",
+      "critical": 46,
+      "rules": 49,
+      "case": "impossible",
+      "after_deadline": 45,
+      "verdict": "AFTER_INFEASIBLE",
+      "ms": 36.917
+    },
+    {
+      "instance": "j302_3.sm",
+      "critical": 43,
+      "rules": 49,
+      "case": "tight",
+      "after_deadline": 44,
+      "verdict": "TIGHTER",
+      "ms": 72.249
+    },
+    {
+      "instance": "j302_3.sm",
+      "critical": 43,
+      "rules": 49,
+      "case": "impossible",
+      "after_deadline": 42,
+      "verdict": "AFTER_INFEASIBLE",
+      "ms": 35.335
+    },
+    {
+      "instance": "j302_4.sm",
+      "critical": 42,
+      "rules": 49,
+      "case": "tight",
+      "after_deadline": 43,
+      "verdict": "TIGHTER",
+      "ms": 73.69
+    },
+    {
+      "instance": "j302_4.sm",
+      "critical": 42,
+      "rules": 49,
+      "case": "impossible",
+      "after_deadline": 41,
+      "verdict": "AFTER_INFEASIBLE",
+      "ms": 35.881
+    },
+    {
+      "instance": "j302_5.sm",
+      "critical": 51,
+      "rules": 49,
+      "case": "tight",
+      "after_deadline": 52,
+      "verdict": "TIGHTER",
+      "ms": 70.399
+    },
+    {
+      "instance": "j302_5.sm",
+      "critical": 51,
+      "rules": 49,
+      "case": "impossible",
+      "after_deadline": 50,
+      "verdict": "AFTER_INFEASIBLE",
+      "ms": 36.782
+    },
+    {
+      "instance": "j302_6.sm",
+      "critical": 47,
+      "rules": 49,
+      "case": "tight",
+      "after_deadline": 48,
+      "verdict": "TIGHTER",
+      "ms": 71.349
+    },
+    {
+      "instance": "j302_6.sm",
+      "critical": 47,
+      "rules": 49,
+      "case": "impossible",
+      "after_deadline": 46,
+      "verdict": "AFTER_INFEASIBLE",
+      "ms": 35.934
+    },
+    {
+      "instance": "j303_1.sm",
+      "critical": 72,
+      "rules": 49,
+      "case": "tight",
+      "after_deadline": 73,
+      "verdict": "TIGHTER",
+      "ms": 74.026
+    },
+    {
+      "instance": "j303_1.sm",
+      "critical": 72,
+      "rules": 49,
+      "case": "impossible",
+      "after_deadline": 71,
+      "verdict": "AFTER_INFEASIBLE",
+      "ms": 36.276
+    },
+    {
+      "instance": "j303_2.sm",
+      "critical": 39,
+      "rules": 49,
+      "case": "tight",
+      "after_deadline": 40,
+      "verdict": "TIGHTER",
+      "ms": 72.631
+    },
+    {
+      "instance": "j303_2.sm",
+      "critical": 39,
+      "rules": 49,
+      "case": "impossible",
+      "after_deadline": 38,
+      "verdict": "AFTER_INFEASIBLE",
+      "ms": 36.469
+    },
+    {
+      "instance": "j303_3.sm",
+      "critical": 57,
+      "rules": 49,
+      "case": "tight",
+      "after_deadline": 58,
+      "verdict": "TIGHTER",
+      "ms": 71.538
+    },
+    {
+      "instance": "j303_3.sm",
+      "critical": 57,
+      "rules": 49,
+      "case": "impossible",
+      "after_deadline": 56,
+      "verdict": "AFTER_INFEASIBLE",
+      "ms": 34.99
+    },
+    {
+      "instance": "j303_4.sm",
+      "critical": 98,
+      "rules": 49,
+      "case": "tight",
+      "after_deadline": 99,
+      "verdict": "TIGHTER",
+      "ms": 71.19
+    },
+    {
+      "instance": "j303_4.sm",
+      "critical": 98,
+      "rules": 49,
+      "case": "impossible",
+      "after_deadline": 97,
+      "verdict": "AFTER_INFEASIBLE",
+      "ms": 34.882
+    },
+    {
+      "instance": "j303_5.sm",
+      "critical": 46,
+      "rules": 49,
+      "case": "tight",
+      "after_deadline": 47,
+      "verdict": "TIGHTER",
+      "ms": 78.665
+    },
+    {
+      "instance": "j303_5.sm",
+      "critical": 46,
+      "rules": 49,
+      "case": "impossible",
+      "after_deadline": 45,
+      "verdict": "AFTER_INFEASIBLE",
+      "ms": 41.483
+    },
+    {
+      "instance": "j303_6.sm",
+      "critical": 53,
+      "rules": 49,
+      "case": "tight",
+      "after_deadline": 54,
+      "verdict": "TIGHTER",
+      "ms": 77.902
+    },
+    {
+      "instance": "j303_6.sm",
+      "critical": 53,
+      "rules": 49,
+      "case": "impossible",
+      "after_deadline": 52,
+      "verdict": "AFTER_INFEASIBLE",
+      "ms": 39.008
+    },
+    {
+      "instance": "j304_1.sm",
+      "critical": 49,
+      "rules": 49,
+      "case": "tight",
+      "after_deadline": 50,
+      "verdict": "TIGHTER",
+      "ms": 77.168
+    },
+    {
+      "instance": "j304_1.sm",
+      "critical": 49,
+      "rules": 49,
+      "case": "impossible",
+      "after_deadline": 48,
+      "verdict": "AFTER_INFEASIBLE",
+      "ms": 39.42
+    },
+    {
+      "instance": "j304_2.sm",
+      "critical": 60,
+      "rules": 49,
+      "case": "tight",
+      "after_deadline": 61,
+      "verdict": "TIGHTER",
+      "ms": 78.97
+    },
+    {
+      "instance": "j304_2.sm",
+      "critical": 60,
+      "rules": 49,
+      "case": "impossible",
+      "after_deadline": 59,
+      "verdict": "AFTER_INFEASIBLE",
+      "ms": 37.592
+    },
+    {
+      "instance": "j304_3.sm",
+      "critical": 47,
+      "rules": 49,
+      "case": "tight",
+      "after_deadline": 48,
+      "verdict": "TIGHTER",
+      "ms": 77.182
+    },
+    {
+      "instance": "j304_3.sm",
+      "critical": 47,
+      "rules": 49,
+      "case": "impossible",
+      "after_deadline": 46,
+      "verdict": "AFTER_INFEASIBLE",
+      "ms": 40.305
+    },
+    {
+      "instance": "j304_4.sm",
+      "critical": 57,
+      "rules": 49,
+      "case": "tight",
+      "after_deadline": 58,
+      "verdict": "TIGHTER",
+      "ms": 76.095
+    },
+    {
+      "instance": "j304_4.sm",
+      "critical": 57,
+      "rules": 49,
+      "case": "impossible",
+      "after_deadline": 56,
+      "verdict": "AFTER_INFEASIBLE",
+      "ms": 38.941
+    },
+    {
+      "instance": "j304_5.sm",
+      "critical": 59,
+      "rules": 49,
+      "case": "tight",
+      "after_deadline": 60,
+      "verdict": "TIGHTER",
+      "ms": 75.288
+    },
+    {
+      "instance": "j304_5.sm",
+      "critical": 59,
+      "rules": 49,
+      "case": "impossible",
+      "after_deadline": 58,
+      "verdict": "AFTER_INFEASIBLE",
+      "ms": 36.615
+    },
+    {
+      "instance": "j304_6.sm",
+      "critical": 45,
+      "rules": 49,
+      "case": "tight",
+      "after_deadline": 46,
+      "verdict": "TIGHTER",
+      "ms": 76.617
+    },
+    {
+      "instance": "j304_6.sm",
+      "critical": 45,
+      "rules": 49,
+      "case": "impossible",
+      "after_deadline": 44,
+      "verdict": "AFTER_INFEASIBLE",
+      "ms": 36.621
+    }
+  ]
+}

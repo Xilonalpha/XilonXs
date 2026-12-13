@@ -1,0 +1,55 @@
+{
+  "schema": "xilon-unified/1",
+  "engine": "mvp-0.2/graph-job/orchestrate",
+  "category": "APPLIED",
+  "scope": "Bounded integer search with explicit elimination and checkpoint",
+  "status": "CERTIFIED",
+  "input_sha256": "c13f31183337170c4f355072baf89881177d5c3de662f2fde6ea1225ad01543d",
+  "evidence": {
+    "result": {
+      "status": "CERTIFIED_INFEASIBLE",
+      "certificate": [
+        [
+          "floor",
+          0
+        ],
+        [
+          "floor",
+          1
+        ],
+        [
+          "add",
+          5,
+          4,
+          1,
+          1
+        ]
+      ]
+    },
+    "method": "explicit_integer_rows",
+    "proof_problem": {
+      "matrix": [
+        [
+          2
+        ],
+        [
+          -2
+        ],
+        [
+          1
+        ],
+        [
+          -1
+        ]
+      ],
+      "rhs": [
+        1,
+        -1,
+        10,
+        0
+      ],
+      "dimension": 1
+    }
+  },
+  "source": null
+}

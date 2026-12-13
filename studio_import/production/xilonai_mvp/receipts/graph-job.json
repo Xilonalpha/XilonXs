@@ -1,0 +1,25 @@
+{
+  "schema": "xilon-unified/1",
+  "engine": "mvp-0.2/graph-job/graph",
+  "category": "APPLIED",
+  "scope": "Shortest paths with nonnegative weights",
+  "status": "CERTIFIED",
+  "input_sha256": "ec2794b1eac46636f44d048b049f8e143c4f6cfff29af4a601b4e312a1a689c8",
+  "evidence": {
+    "result": {
+      "distance": [
+        0,
+        3,
+        2,
+        7
+      ],
+      "parent": [
+        null,
+        2,
+        1,
+        3
+      ]
+    }
+  },
+  "source": null
+}

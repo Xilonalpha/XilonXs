@@ -1,0 +1,436 @@
+{
+  "kind": "xilon-xs-pair-budget-pilot/1",
+  "before_commit": "0a74dd221a9f0efb49094cbcd017377879565b1a",
+  "after_commit": "50c83aba7e3a8cd277486797cd32c5f1d73dc9e2",
+  "runtime_runs": 28,
+  "observed": [
+    {
+      "fixture": "n8",
+      "budget": 1,
+      "before": {
+        "status": "UNKNOWN",
+        "pairs": 2,
+        "unit_check": false,
+        "trace_check": null
+      },
+      "after": {
+        "status": "REFUTED",
+        "pairs": 1,
+        "unit_check": true,
+        "trace_check": true
+      }
+    },
+    {
+      "fixture": "n8",
+      "budget": 28,
+      "before": {
+        "status": "UNKNOWN",
+        "pairs": 29,
+        "unit_check": false,
+        "trace_check": null
+      },
+      "after": {
+        "status": "REFUTED",
+        "pairs": 1,
+        "unit_check": true,
+        "trace_check": true
+      }
+    },
+    {
+      "fixture": "n8",
+      "budget": 29,
+      "before": {
+        "status": "REFUTED",
+        "pairs": 29,
+        "unit_check": true,
+        "trace_check": null
+      },
+      "after": {
+        "status": "REFUTED",
+        "pairs": 1,
+        "unit_check": true,
+        "trace_check": true
+      }
+    },
+    {
+      "fixture": "n8",
+      "budget": 30,
+      "before": {
+        "status": "REFUTED",
+        "pairs": 29,
+        "unit_check": true,
+        "trace_check": null
+      },
+      "after": {
+        "status": "REFUTED",
+        "pairs": 1,
+        "unit_check": true,
+        "trace_check": true
+      }
+    },
+    {
+      "fixture": "n32",
+      "budget": 1,
+      "before": {
+        "status": "UNKNOWN",
+        "pairs": 2,
+        "unit_check": false,
+        "trace_check": null
+      },
+      "after": {
+        "status": "REFUTED",
+        "pairs": 1,
+        "unit_check": true,
+        "trace_check": true
+      }
+    },
+    {
+      "fixture": "n32",
+      "budget": 496,
+      "before": {
+        "status": "UNKNOWN",
+        "pairs": 497,
+        "unit_check": false,
+        "trace_check": null
+      },
+      "after": {
+        "status": "REFUTED",
+        "pairs": 1,
+        "unit_check": true,
+        "trace_check": true
+      }
+    },
+    {
+      "fixture": "n32",
+      "budget": 497,
+      "before": {
+        "status": "REFUTED",
+        "pairs": 497,
+        "unit_check": true,
+        "trace_check": null
+      },
+      "after": {
+        "status": "REFUTED",
+        "pairs": 1,
+        "unit_check": true,
+        "trace_check": true
+      }
+    },
+    {
+      "fixture": "n32",
+      "budget": 498,
+      "before": {
+        "status": "REFUTED",
+        "pairs": 497,
+        "unit_check": true,
+        "trace_check": null
+      },
+      "after": {
+        "status": "REFUTED",
+        "pairs": 1,
+        "unit_check": true,
+        "trace_check": true
+      }
+    },
+    {
+      "fixture": "n128",
+      "budget": 1,
+      "before": {
+        "status": "UNKNOWN",
+        "pairs": 2,
+        "unit_check": false,
+        "trace_check": null
+      },
+      "after": {
+        "status": "REFUTED",
+        "pairs": 1,
+        "unit_check": true,
+        "trace_check": true
+      }
+    },
+    {
+      "fixture": "n128",
+      "budget": 8128,
+      "before": {
+        "status": "UNKNOWN",
+        "pairs": 8129,
+        "unit_check": false,
+        "trace_check": null
+      },
+      "after": {
+        "status": "REFUTED",
+        "pairs": 1,
+        "unit_check": true,
+        "trace_check": true
+      }
+    },
+    {
+      "fixture": "n128",
+      "budget": 8129,
+      "before": {
+        "status": "REFUTED",
+        "pairs": 8129,
+        "unit_check": true,
+        "trace_check": null
+      },
+      "after": {
+        "status": "REFUTED",
+        "pairs": 1,
+        "unit_check": true,
+        "trace_check": true
+      }
+    },
+    {
+      "fixture": "n128",
+      "budget": 8130,
+      "before": {
+        "status": "REFUTED",
+        "pairs": 8129,
+        "unit_check": true,
+        "trace_check": null
+      },
+      "after": {
+        "status": "REFUTED",
+        "pairs": 1,
+        "unit_check": true,
+        "trace_check": true
+      }
+    },
+    {
+      "fixture": "control",
+      "budget": 1,
+      "before": {
+        "status": "REFUTED",
+        "pairs": 1,
+        "unit_check": true,
+        "trace_check": null
+      },
+      "after": {
+        "status": "REFUTED",
+        "pairs": 1,
+        "unit_check": true,
+        "trace_check": true
+      }
+    },
+    {
+      "fixture": "control",
+      "budget": 29,
+      "before": {
+        "status": "REFUTED",
+        "pairs": 1,
+        "unit_check": true,
+        "trace_check": null
+      },
+      "after": {
+        "status": "REFUTED",
+        "pairs": 1,
+        "unit_check": true,
+        "trace_check": true
+      }
+    }
+  ],
+  "thresholds": {
+    "8": {
+      "before": 29,
+      "after": 1
+    },
+    "32": {
+      "before": 497,
+      "after": 1
+    },
+    "128": {
+      "before": 8129,
+      "after": 1
+    }
+  },
+  "rewind": {
+    "effects": 3,
+    "minimum_budget_settings": 1,
+    "chosen_budget": 1,
+    "scope": "Three declared fixture requirements, not exhaustive XilonXs behavior.",
+    "replay_input": {
+      "problem": {
+        "before_csv": "rule,lhs,rhs,max_gap\ngaseste_dovada_n8,origine,buget_perechi,-29\ngaseste_dovada_n32,origine,buget_perechi,-497\ngaseste_dovada_n128,origine,buget_perechi,-8129\n",
+        "after_csv": "rule,lhs,rhs,max_gap\ngaseste_dovada_n8,origine,buget_perechi,-1\ngaseste_dovada_n32,origine,buget_perechi,-1\ngaseste_dovada_n128,origine,buget_perechi,-1\n"
+      },
+      "certificate": {
+        "format": "xilon-rewind/1",
+        "diff": {
+          "format": "xilon-rule-diff/1",
+          "scope_sha256": "0e9fefb5afc6baccbc2e6e8b64ae319d11395d4d53f9bd88bbb379d730146a9c",
+          "before": {
+            "schema": "xilon-schedule/1",
+            "input_sha256": "313250ccde892e28d6146e8f56e3a9bc5c66156a750bdc6902fde0135661f081",
+            "kind": "assignment",
+            "values": {
+              "buget_perechi": 8129,
+              "origine": 0
+            }
+          },
+          "after": {
+            "schema": "xilon-schedule/1",
+            "input_sha256": "48282e95ddbe4074c74438122a24b2b075a3e7b9b2d9a59a1c2b826bd76e3ef6",
+            "kind": "assignment",
+            "values": {
+              "buget_perechi": 1,
+              "origine": 0
+            }
+          },
+          "before_to_after": [
+            {
+              "rule_id": "gaseste_dovada_n128",
+              "certificate": {
+                "schema": "xilon-schedule/1",
+                "input_sha256": "276336b748865543c58db3b4721a35b38a739912d6b253942137600e8055a569",
+                "kind": "conflict",
+                "rule_ids": [
+                  "__xilon_neg_0",
+                  "gaseste_dovada_n128"
+                ]
+              }
+            },
+            {
+              "rule_id": "gaseste_dovada_n32",
+              "certificate": {
+                "schema": "xilon-schedule/1",
+                "input_sha256": "3c2d734a1f583eed4f48ba5d955ae565dbb5e3c3bb6bb4a57aa1bf647a9c82b2",
+                "kind": "conflict",
+                "rule_ids": [
+                  "__xilon_neg_1",
+                  "gaseste_dovada_n128"
+                ]
+              }
+            },
+            {
+              "rule_id": "gaseste_dovada_n8",
+              "certificate": {
+                "schema": "xilon-schedule/1",
+                "input_sha256": "4cc35ede7c98afff4e2e65b716a7c740264e4609463538f92033e37745dbe87d",
+                "kind": "conflict",
+                "rule_ids": [
+                  "__xilon_neg_2",
+                  "gaseste_dovada_n128"
+                ]
+              }
+            }
+          ],
+          "after_to_before": [
+            {
+              "rule_id": "gaseste_dovada_n128",
+              "certificate": {
+                "schema": "xilon-schedule/1",
+                "input_sha256": "2e2a5b5bfbf740116a942fdef51aba2d78290dd90ed7a95a73309f35d7a91774",
+                "kind": "assignment",
+                "values": {
+                  "buget_perechi": 1,
+                  "origine": 0
+                }
+              }
+            },
+            {
+              "rule_id": "gaseste_dovada_n32",
+              "certificate": {
+                "schema": "xilon-schedule/1",
+                "input_sha256": "cf88dcf534061158c5a3ae3b4ffd5863507c13f10f6b4236caafca24acb2094f",
+                "kind": "assignment",
+                "values": {
+                  "buget_perechi": 1,
+                  "origine": 0
+                }
+              }
+            },
+            {
+              "rule_id": "gaseste_dovada_n8",
+              "certificate": {
+                "schema": "xilon-schedule/1",
+                "input_sha256": "058c82ec872edf88216eabdba1c1c4fca28b555ca471787a0fd34a412504b667",
+                "kind": "assignment",
+                "values": {
+                  "buget_perechi": 1,
+                  "origine": 0
+                }
+              }
+            }
+          ]
+        },
+        "directions": {
+          "before_to_after": {
+            "subsets": [],
+            "selected": []
+          },
+          "after_to_before": {
+            "subsets": [
+              {
+                "schema": "xilon-schedule/1",
+                "input_sha256": "9ceadac61f48236e82e7fe15e55e7857ac261bccf93590c0c815a9a03b6c4b61",
+                "kind": "assignment",
+                "values": {
+                  "buget_perechi": 1,
+                  "origine": 0
+                }
+              },
+              {
+                "schema": "xilon-schedule/1",
+                "input_sha256": "ccc87a639c35a43914d70f4c3e38f64004ab83f19c1ab02805f012d4029b18e7",
+                "kind": "assignment",
+                "values": {
+                  "buget_perechi": 1,
+                  "origine": 0
+                }
+              },
+              {
+                "schema": "xilon-schedule/1",
+                "input_sha256": "d910c802460cfd39fb3ee91d55159f47d49a01659c07dd5683e5d0d938c46720",
+                "kind": "assignment",
+                "values": {
+                  "buget_perechi": 1,
+                  "origine": 0
+                }
+              },
+              {
+                "schema": "xilon-schedule/1",
+                "input_sha256": "690725aae4548bd4199d14273a2085db4ae0aa9d166bdf4b555c4c527940cab6",
+                "kind": "assignment",
+                "values": {
+                  "buget_perechi": 1,
+                  "origine": 0
+                }
+              },
+              {
+                "schema": "xilon-schedule/1",
+                "input_sha256": "c347632a59672557903b2b41093989aa0b608257258a7df401d7b11457909f9b",
+                "kind": "assignment",
+                "values": {
+                  "buget_perechi": 1,
+                  "origine": 0
+                }
+              },
+              {
+                "schema": "xilon-schedule/1",
+                "input_sha256": "1d4b6418d9a8c2bf2bd2d0bde84693d8e7938dfada2747692bd45ccd486ebb36",
+                "kind": "assignment",
+                "values": {
+                  "buget_perechi": 1,
+                  "origine": 0
+                }
+              },
+              {
+                "schema": "xilon-schedule/1",
+                "input_sha256": "9c87fcebdffafb5bdefdcdb40bd11e2f94123813aa79d3e58b53e4328e299041",
+                "kind": "assignment",
+                "values": {
+                  "buget_perechi": 1,
+                  "origine": 0
+                }
+              }
+            ],
+            "selected": [
+              7
+            ]
+          }
+        }
+      }
+    }
+  },
+  "note": "UNKNOWN means no result at that budget, not satisfiable. Pair counts are not wall-clock measurements."
+}

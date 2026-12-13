@@ -1,0 +1,21 @@
+test_bad_certificate (test_kernel.KernelTests.test_bad_certificate) ... ok
+test_bool (test_kernel.KernelTests.test_bool) ... ok
+test_contradiction (test_kernel.KernelTests.test_contradiction) ... ok
+test_dimension (test_kernel.KernelTests.test_dimension) ... ok
+test_negative (test_kernel.KernelTests.test_negative) ... ok
+test_unknown (test_kernel.KernelTests.test_unknown) ... ok
+test_unknown_tag (test_kernel.KernelTests.test_unknown_tag) ... ok
+test_zero_row (test_kernel.KernelTests.test_zero_row) ... ok
+test_large (test_propagation.PropagationTests.test_large) ... ok
+test_random (test_propagation.PropagationTests.test_random) ... ok
+test_tamper (test_propagation.PropagationTests.test_tamper) ... ok
+test_budget (test_solver.SolverTests.test_budget) ... ok
+test_hash (test_solver.SolverTests.test_hash) ... ok
+test_integer_only (test_solver.SolverTests.test_integer_only) ... ok
+test_random (test_solver.SolverTests.test_random) ... ok
+test_tamper (test_solver.SolverTests.test_tamper) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 0.220s
+
+OK

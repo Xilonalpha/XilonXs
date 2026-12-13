@@ -1,0 +1,16 @@
+{
+  "schema": "xilon-unified/1",
+  "engine": "mvp-0.2/sparse-dyadic",
+  "category": "APPLIED",
+  "scope": "Exact sign; Hamming weight only for nonnegative coefficients",
+  "status": "CERTIFIED",
+  "input_sha256": "2950941fc7eb6c50cacef5822e823a3754dd3c8cd1c4074098ab1997b040c41b",
+  "evidence": {
+    "result": {
+      "sign": 1,
+      "weight": 3
+    },
+    "independent_sparse_replay": true
+  },
+  "source": null
+}

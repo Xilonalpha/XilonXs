@@ -1,0 +1,3 @@
+20.000 comparații: semn și, pentru sume pozitive, pondere, concordante cu aritmetica directă.
+Decalaj de 10^12: 1 + 12·2^B are 3 biți unu; 2·2^B − 2^(B+1) − 1 are semnul −; ambele în 1.2265e-05 s.
+Modulul întreg face diferența între 2x=2·10^80+1 (imposibil) și 2x=2·10^80+2 (martor întreg).

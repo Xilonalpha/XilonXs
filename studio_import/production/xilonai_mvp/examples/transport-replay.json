@@ -1,0 +1,44 @@
+{
+  "problem": {
+    "supply": [
+      5,
+      4
+    ],
+    "demand": [
+      3,
+      6
+    ],
+    "cost": [
+      [
+        2,
+        4
+      ],
+      [
+        5,
+        1
+      ]
+    ]
+  },
+  "certificate": {
+    "status": "OPTIMAL",
+    "flow": [
+      5,
+      4,
+      3,
+      2,
+      0,
+      4,
+      3,
+      6
+    ],
+    "potential": [
+      -4,
+      -4,
+      -1,
+      0,
+      0,
+      0
+    ],
+    "cost_cents": 18
+  }
+}
