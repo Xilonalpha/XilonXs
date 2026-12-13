@@ -3,7 +3,7 @@ import { useState } from 'react';
 const examples = {
   STUDIO: {kind:'STUDIO',request:{operation:'sparse',problem:{terms:[[0,1],[128,1]]}}},
   XILONXS: {kind:'PARAMETRIC_ADDITION_CHAIN',schema:'2^k-1'},
-  REWIND: {kind:'REWIND',mode:'rewind',request:{}}
+  REWIND: {kind:'REWIND',mode:'rewind',request:{"before_csv":"rule,lhs,rhs,max_gap\na_hi,A,Z,5\na_lo,Z,A,0\nb_hi,B,Z,5\nb_lo,Z,B,0\nc_hi,C,Z,5\nc_lo,Z,C,0\n","after_csv":"rule,lhs,rhs,max_gap\na_hi,A,Z,5\na_lo,Z,A,0\nb_hi,B,Z,5\nb_lo,Z,B,0\nc_hi,C,Z,5\nc_lo,Z,C,0\na_fast,A,Z,3\na_slow,Z,A,-2\nb_fast,B,Z,3\nc_fast,C,Z,3\n"}}
 };
 export function UnifiedLabView(){
   const [input,setInput]=useState(JSON.stringify(examples.STUDIO,null,2));
@@ -28,7 +28,7 @@ export function UnifiedLabView(){
     <h2 className="text-xl font-semibold">Laborator matematic unificat</h2>
     <p className="text-sm text-slate-600">Execută probleme prin motoarele originale. Un rezultat COMPLETED nu implică validare matematică independentă.</p>
     <div className="flex flex-wrap gap-2">{Object.entries(examples).map(([name,value])=><button key={name} disabled={busy} className="border rounded px-3 py-2" onClick={()=>setInput(JSON.stringify(value,null,2))}>{name}</button>)}</div>
-    <p className="text-xs text-slate-500">Pentru Rewind, completează obiectul request cu regulile originale și modificate.</p>
+    <p className="text-xs text-slate-500">Exemplul Rewind folosește regulile originale din suita de referință; le poți modifica în editor.</p>
     <label className="block text-sm font-medium" htmlFor="unified-input">Problemă JSON</label>
     <textarea id="unified-input" disabled={busy} className="w-full min-h-64 border rounded-lg p-3 font-mono text-sm" value={input} onChange={e=>setInput(e.target.value)}/>
     <button disabled={busy} className="bg-blue-900 text-white rounded px-4 py-2 disabled:opacity-50" onClick={()=>void execute()}>{busy?'Se procesează…':'Execută și arhivează'}</button>
