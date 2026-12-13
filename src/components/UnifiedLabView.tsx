@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useRef } from 'react';
 
 const examples = {
   STUDIO: {kind:'STUDIO',request:{operation:'sparse',problem:{terms:[[0,1],[128,1]]}}},
@@ -11,6 +11,24 @@ export function UnifiedLabView(){
   const [id,setId]=useState('');
   const [busy,setBusy]=useState(false);
   const [error,setError]=useState('');
+  const stop=useRef(false);
+  const [checkpoint,setCheckpoint]=useState('');
+  const [adaptive,setAdaptive]=useState(false);
+  async function runAdaptive(){
+    stop.current=false;setAdaptive(true);setBusy(true);setError('');
+    let current=checkpoint||null;
+    try{
+      do{
+        const response=await fetch('/api/research/unified/adaptive-width',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({checkpointId:current})});
+        const data=await response.json();
+        if(!response.ok)throw new Error(data.error||'HTTP '+response.status);
+        current=data.checkpointId;setCheckpoint(data.checkpointId);setId(data.checkpointId);
+        setOutput(JSON.stringify(data,null,2));
+        if(data.pending===0)break;
+      }while(!stop.current);
+    }catch(e){setError(e instanceof Error?e.message:String(e));}
+    finally{setAdaptive(false);setBusy(false);}
+  }
   async function execute(retrieve=false){
     setBusy(true);setError('');setOutput('');
     try{
@@ -50,6 +68,14 @@ export function UnifiedLabView(){
         <button disabled={busy} className="border rounded px-3 py-2" onClick={()=>void discover('binary')}>Ipoteze Hamming</button>
         <button disabled={busy} className="border rounded px-3 py-2" onClick={()=>void discover('divisibility')}>Certificate de divizibilitate</button>
         <button disabled={busy} className="border rounded px-3 py-2" onClick={()=>void discover('resolution')}>Complexitatea rezoluției — PHP și Tseitin</button>
+      </div>
+    </div>
+    <div className="border rounded-lg p-4 space-y-3">
+      <h3 className="font-semibold">Campanie adaptivă autonomă</h3>
+      <input aria-label="Checkpoint campanie" disabled={busy} className="w-full border rounded p-2 font-mono text-xs" placeholder="Checkpoint SHA-256 (gol pentru campanie nouă)" value={checkpoint} onChange={e=>setCheckpoint(e.target.value)}/>
+      <div className="flex flex-wrap gap-2">
+        <button disabled={busy} className="border rounded px-3 py-2" onClick={()=>void runAdaptive()}>{checkpoint?'Reia cercetarea':'Pornește cercetarea'}</button>
+        <button disabled={!adaptive} className="border rounded px-3 py-2" onClick={()=>{stop.current=true;}}>Oprește după runda curentă</button>
       </div>
     </div>
     <label className="block text-sm font-medium" htmlFor="unified-id">Identificator experiment</label>
