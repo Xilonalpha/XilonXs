@@ -3,7 +3,7 @@ import { resolve } from 'node:path';
 import { existsSync } from 'node:fs';
 
 const operations = new Set([
-  'multiproduct','verify-multiproduct','production','verify-production',
+  'production','verify-production',
   'transport','verify-transport','exact-certificate','verify-exact-certificate',
   'pareto','verify-pareto','optimize','verify-optimize','adaptive','verify-adaptive',
   'schedule','signed-binary','verify-signed-binary','sparse','carry','affine',
@@ -14,7 +14,7 @@ export type StudioReply =
   | { status: 'COMPLETED'; result: string }
   | { status: 'UNKNOWN'; reason: string };
 
-export function runStudioOperation(request: unknown, studioRoot = process.env.XILON_STUDIO_ROOT ?? resolve(process.cwd(), 'studio')): StudioReply {
+export function runStudioOperation(request: unknown, studioRoot = process.env.XILON_STUDIO_ROOT ?? resolve(process.cwd(), 'studio_import/production/xilonai_mvp')): StudioReply {
   const unknown = (reason: string): StudioReply => ({status:'UNKNOWN',reason});
   if (!request || typeof request !== 'object' || Array.isArray(request)) return unknown('Invalid request');
   const req = request as Record<string, unknown>;
