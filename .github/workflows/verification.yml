@@ -32,8 +32,24 @@ jobs:
       - name: Install external verifiers
         run: |
           sudo apt-get update
-          sudo apt-get install -y z3 cadical kissat python3 g++
+          set -euo pipefail
+          sudo apt-get install -y z3 cadical kissat cvc5 python3 g++ gcc make git
+          verifier_src="$(mktemp -d)"
+          git clone https://github.com/marijnheule/drat-trim.git "$verifier_src"
+          git -C "$verifier_src" checkout --detach 2e3b2dc0ecf938addbd779d42877b6ed69d9a985
+          make -C "$verifier_src" drat-trim lrat-check
+          sudo install -m 0755 "$verifier_src/drat-trim" "$verifier_src/lrat-check" /usr/local/bin/
           g++ -O2 -std=c++17 scripts/cpp_verifier.cpp -o scripts/cpp_verifier
+      - name: Validate external verifiers
+        run: |
+          set -euo pipefail
+          for tool in z3 cadical kissat cvc5 drat-trim lrat-check; do
+            command -v "$tool" || { echo "::error::Missing verifier: $tool"; exit 1; }
+          done
+          z3 --version
+          cvc5 --version
+          sha256sum "$(command -v drat-trim)" "$(command -v lrat-check)"
+          test -x scripts/cpp_verifier
       - name: TypeScript check
         run: npm run lint
       - name: Lean version
